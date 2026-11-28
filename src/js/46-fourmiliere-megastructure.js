@@ -260,7 +260,7 @@
       for (let i = 0; i < nb; i++) {
         let x = z.ctr[0], y = z.ctr[1];
         for (let j = 0; j < 80; j++) { const xx = z.box[0] + hasard() * (z.box[2] - z.box[0]), yy = z.box[1] + hasard() * (z.box[3] - z.box[1]); if (dans(z.p, xx, yy)) { x = xx; y = yy; break; } }
-        drones.push({ z, c: z.c, x, y, a: hasard() * Math.PI * 2, v: .7 + hasard() * .6, t: 1, trace: [] });
+        drones.push({ z, c: z.c, x, y, a: hasard() * Math.PI * 2, v: .7 + hasard() * .6, t: 1, k: hasard() * 10, trace: [] });
       }
     });
     const vaisseau = (d) => {
@@ -270,13 +270,20 @@
         ctx.beginPath(); ctx.moveTo(d.trace[i - 1][0], d.trace[i - 1][1]); ctx.lineTo(d.trace[i][0], d.trace[i][1]); ctx.stroke();
       }
       ctx.globalAlpha = al;
-      ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.a); ctx.scale(d.t, d.t);
-      const g = ctx.createRadialGradient(-6, 0, 0, -6, 0, 7); g.addColorStop(0, d.c); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(-6, 0, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#e6eef8'; ctx.strokeStyle = d.c; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(-6, -5.5); ctx.lineTo(-3, 0); ctx.lineTo(-6, 5.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      /* v1.74 : modèle « navette delta » choisi par le joueur (ancien modèle : flèche claire) : ailes en delta, cockpit vitré,
+         deux réacteurs qui pulsent, feux de position rouge (bâbord) / vert (tribord) qui clignotent */
+      ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.a); ctx.scale(d.t * .85, d.t * .85);
+      const k = d.k || 0, p = .7 + .3 * Math.sin(image * .3 + k);
+      halo(-8, -3, 6 * p, d.c, .9 * al); halo(-8, 3, 6 * p, d.c, .9 * al);
+      ctx.fillStyle = '#1c2a3e'; ctx.strokeStyle = d.c; ctx.lineWidth = .9;
+      ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-2, -9); ctx.lineTo(-7, -9); ctx.lineTo(-5, -3); ctx.lineTo(-8, -3); ctx.lineTo(-8, 3); ctx.lineTo(-5, 3); ctx.lineTo(-7, 9); ctx.lineTo(-2, 9); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d9e6f5'; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(0, -2.6); ctx.lineTo(-6, -2); ctx.lineTo(-6, 2); ctx.lineTo(0, 2.6); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = d.c; ctx.globalAlpha = .9 * al; ctx.beginPath(); ctx.ellipse(4, 0, 2.6, 1.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = al;
+      if (Math.floor(image / 12 + k) % 3 === 0) { halo(-6, -9, 3.5, '#ff4d5e', al); halo(-6, 9, 3.5, '#4ade80', al); }
       ctx.restore(); ctx.globalAlpha = 1;
     };
+    // halo lumineux (dégradé radial) : réacteurs et feux de position des navettes
+    const halo = (x, y, r, c, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
     const avancer = (d) => {
       d.a += (hasard() - .5) * .25;
       let nx = d.x + Math.cos(d.a) * d.v, ny = d.y + Math.sin(d.a) * d.v, n = 0;
@@ -289,7 +296,7 @@
     const vols = [];
     // v1.68 : les attaques partent en formation vers un point de l'espace (coin bas droit) ; v1.74 : réticule rouge retiré (demande du joueur)
     const CIBLE = [1172, 872];
-    mouvements().forEach((m, i) => { if (m) for (let j = 0; j < Math.min(5, m.nb); j++) vols.push({ cle: m.cle, rang: j, c: m.c, t: 1.5, x: port.ctr[0], y: port.ctr[1], a: 0, alpha: 0, phase: -(m.cle === 'attaque' ? j * 22 : j * 140 + i * 60) - 1, trace: [] }); });
+    mouvements().forEach((m, i) => { if (m) for (let j = 0; j < Math.min(5, m.nb); j++) vols.push({ cle: m.cle, rang: j, k: j * 1.7 + i, c: m.c, t: 1.5, x: port.ctr[0], y: port.ctr[1], a: 0, alpha: 0, phase: -(m.cle === 'attaque' ? j * 22 : j * 140 + i * 60) - 1, trace: [] }); });
     const voler = (v) => {
       v.phase++;
       if (v.phase < 0) return;
