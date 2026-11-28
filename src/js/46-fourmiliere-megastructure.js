@@ -171,16 +171,39 @@
           const h = tr.querySelector('h2'); if (!h) return;
           const nom = h.textContent.replace(/\s+/g, ' ').trim(); if (/^ouvri/i.test(nom)) return;
           const q = h.nextElementSibling; if (!q || !/^span$/i.test(q.tagName)) return;
-          r.unites.push({ nom, n: num(q.textContent) });
+          /* v1.74 : caractéristiques de l'unité affichées sur la ligne (éléments .vie / .degat_…) : Vie, Attaque, Défense de base,
+             puis les mêmes avec les bonus de Bouclier et d'Armes (ex. JSN 8 / 3 / 2 puis 15.2 / 6.6 / 4.4) */
+          const cs = [...tr.querySelectorAll('[class*="vie"],[class*="degat"]')].filter(e => !e.children.length && /^\s*\d+(?:[.,]\d+)?\s*$/.test(e.textContent))
+            .map(e => parseFloat(e.textContent.replace(',', '.')));
+          r.unites.push({ nom, n: num(q.textContent), base: cs.length >= 3 ? cs.slice(0, 3) : null, bonus: cs.length >= 6 ? cs.slice(3, 6) : null });
         });
         return r;
       }),
       // convois (commerce.php) : ouvrières, terrain de chasse, bonus de l'étable à pucerons (même calcul que la page Convois)
-      convois: () => lirePage('commerce.php', 600e3).then(cm => {
+      // v1.74 : relue toutes les 2 min (au lieu de 10) pour voir arriver les nouveaux convois
+      convois: () => lirePage('commerce.php', 120e3).then(cm => {
         const v = (id) => { const e = cm.getElementById(id); return e ? Math.floor(parseFloat(e.textContent)) || 0 : 0; };
         let bonus = 0; for (const sc of cm.querySelectorAll('script')) { const m = sc.textContent.match(/function\s+maj_input_convoi[\s\S]*?var\s+bonus\s*=\s*(\d+(?:\.\d+)?)/); if (m) { bonus = parseFloat(m[1]); break; } }
         const tot = v('nb_ouvrieres'), tdc = v('quantite_tdc');
-        return { tot, tdc: Math.min(tot, tdc), dispo: Math.max(0, tot - Math.min(tot, tdc)), cap: 10 * (1 + 0.05 * bonus), bonus };
+        /* v1.74 : convois en route vers le joueur. L'affichage du Compte + est cassé côté jeu ; la page Convois les liste :
+           <span class="gras">- Vous allez recevoir 0<img pomme> et 2 592 000 <img bois> de <a>Habanero</a> dans 36m 17s</span> - <small><em>Retour le 28 nov. à16h45</em></small>
+           (« Retour le » = heure d'arrivée). L'heure est convertie en date pour un compte à rebours qui reste juste malgré la mise en cache. */
+        const MOIS = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'];
+        const quand = (t) => {
+          const m = t.match(/(\d{1,2})\s+([a-zéû]+)\.?\s*à\s*(\d{1,2})h(\d{2})/i); if (!m) return null;
+          const mo = MOIS.findIndex(x => m[2].toLowerCase().startsWith(x.slice(0, 3))); if (mo < 0) return null;
+          const n = new Date(), d = new Date(n.getFullYear(), mo, +m[1], +m[3], +m[4]);
+          if (d - n > 180 * 864e5) d.setFullYear(d.getFullYear() - 1); else if (n - d > 180 * 864e5) d.setFullYear(d.getFullYear() + 1);
+          return d.getTime();
+        };
+        const arrivees = [...cm.querySelectorAll('#centre span')].filter(sp => /allez recevoir/i.test(sp.textContent)).map(sp => {
+          const imgs = [...sp.querySelectorAll('img')], av = (img) => { let t = ''; for (let n = img && img.previousSibling; n && n.nodeType === 3; n = n.previousSibling) t = n.textContent + t; return num(t.split(/recevoir|et/i).pop()); };
+          let nx = sp.nextSibling; while (nx && !(nx.nodeType === 1 && /^(small|em)$/i.test(nx.tagName))) nx = nx.nextSibling;
+          const de = sp.querySelector('a'), dans = (sp.textContent.match(/dans\s+(.+?)\s*$/) || [])[1] || '';
+          return { de: de ? de.textContent.trim() : '?', nour: av(imgs.find(i => /pomme|nourri/i.test(i.src + i.alt))), mat: av(imgs.find(i => /bois|mat/i.test(i.src + i.alt))),
+            quand: nx ? quand(nx.textContent) : null, heure: nx ? (nx.textContent.match(/(\d{1,2})h(\d{2})/) || [''])[0] : '', dans };
+        });
+        return { tot, tdc: Math.min(tot, tdc), dispo: Math.max(0, tot - Math.min(tot, tdc)), cap: 10 * (1 + 0.05 * bonus), bonus, arrivees };
       }),
     };
     // v1.70 : Compte + actif = sa boîte porte les lignes de suivi (ponte, construction, chasse, attaque, convoi…)
@@ -264,10 +287,9 @@
     // sorties du port spatial : un vaisseau par mouvement en cours (5 au plus par type), qui part vers l'espace et revient
     const port = ZONES.find(z => z.id === 'port');
     const vols = [];
-    // v1.68 : les attaques partent en formation vers une cible (réticule rouge dans l'espace, coin bas droit)
+    // v1.68 : les attaques partent en formation vers un point de l'espace (coin bas droit) ; v1.74 : réticule rouge retiré (demande du joueur)
     const CIBLE = [1172, 872];
     mouvements().forEach((m, i) => { if (m) for (let j = 0; j < Math.min(5, m.nb); j++) vols.push({ cle: m.cle, rang: j, c: m.c, t: 1.5, x: port.ctr[0], y: port.ctr[1], a: 0, alpha: 0, phase: -(m.cle === 'attaque' ? j * 22 : j * 140 + i * 60) - 1, trace: [] }); });
-    const attaques = vols.some(v => v.cle === 'attaque');
     const voler = (v) => {
       v.phase++;
       if (v.phase < 0) return;
@@ -283,15 +305,6 @@
       else if (p < 240) { v.alpha = 0; v.trace = []; }
       else { v.x -= v.dx; v.y -= v.dy; v.a = Math.atan2(-v.dy, -v.dx); v.alpha = Math.min(1, (p - 240) / 40, (420 - p) / 25); }
       v.trace.push([v.x, v.y]); if (v.trace.length > 14) v.trace.shift();
-    };
-    // v1.68 : réticule de la cible des attaques (tourne lentement, pulse)
-    const reticule = (f) => {
-      const r = 15 + Math.sin(f * .12) * 2;
-      ctx.save(); ctx.translate(CIBLE[0], CIBLE[1]); ctx.strokeStyle = '#ff4d5e'; ctx.lineWidth = 1.6; ctx.globalAlpha = .85;
-      ctx.rotate(f * .02); ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.rotate(-f * .02); ctx.beginPath();
-      [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([a, b]) => { ctx.moveTo(a * (r - 6), b * (r - 6)); ctx.lineTo(a * (r + 6), b * (r + 6)); });
-      ctx.stroke(); ctx.fillStyle = '#ff4d5e'; ctx.beginPath(); ctx.arc(0, 0, 2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     };
     // v1.68 : étoiles filantes, de temps en temps, dans les bandes d'espace (haut et bord gauche de l'image)
     const filantes = [];
@@ -352,7 +365,6 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       if (image % 3 === 0) planete();
       etoiles();
-      if (attaques) reticule(image);
       drones.forEach(vaisseau); vols.forEach(v => { if (v.alpha > 0) vaisseau(v); });
     };
     // Mouvement réduit demandé par le système, ou test automatisé (navigateur piloté : captures comparées) : scène figée.
@@ -437,13 +449,28 @@
           : `<div class="fz-fp-sous">Unités présentes</div><p class="fz-fp-note">Page Armée : ${comptePlus ? 'page Reine illisible' : 'sans Compte +'}, les unités en déplacement ne sont pas comptées.</p>`;
         h += us.length ? '<table class="fz-fp-armee">' + us.map(u => { const hit = UNIT_COLORS.find(([re]) => re.test(u.nom)); return `<tr style="color:${hit ? hit[1] : 'inherit'}"><td>${esc(u.nom)}</td><td>${fmt(u.n)}</td></tr>`; }).join('')
           + `<tr class="fz-fp-tot"><td>Total</td><td>${fmt(us.reduce((s, u) => s + u.n, 0))}</td></tr></table>` : '<p class="fz-fp-note">Aucune unité.</p>';
-        if (a.vie) {
+        // v1.74 : bouton de copie de l'armée affichée (même format que « Copier mon armée » de la page Reine)
+        if (us.length) h += `<button type="button" class="fz-fp-copie" data-armee="${esc(JSON.stringify(us.map(u => ({ nom: u.nom, n: u.n }))))}">⧉ Copier l'armée</button>`;
+        /* v1.74 : avec l'armée totale (Compte +), statistiques recalculées sur toutes les unités : caractéristiques de la page Reine
+           (avec bonus de Bouclier et d'Armes), ou à défaut celles de base (RC_STATS) × (1 + 10 % par niveau). Les statistiques de la
+           page Armée ne comptent que les unités présentes. */
+        let st = a.vie ? { base: a.vie.base, vie: a.vie.base + a.vie.bouc, att: a.att, def: a.def } : null;
+        if (rn) {
+          const nb = a.vie ? a.vie.nivBouc : 0, na = a.nivArme || 0;
+          st = rn.reduce((t, u) => {
+            const b = u.base || rcStats(u.nom); if (!b) return t;
+            const k = u.bonus || [b[0] * (1 + .1 * nb), b[1] * (1 + .1 * na), b[2] * (1 + .1 * na)];
+            t.base += u.n * b[0]; t.vie += u.n * k[0]; t.att += u.n * k[1]; t.def += u.n * k[2]; return t;
+          }, { base: 0, vie: 0, att: 0, def: 0 });
+        }
+        if (st) {
           // vie si toute l'armée était au même endroit : base + bouclier + bonus du lieu (Dôme 10 % + 5 %/niv, Loge 30 % + 15 %/niv, sur la base)
-          const v = (bonus) => a.vie.base + a.vie.bouc + a.vie.base * bonus;
+          const v = (bonus) => st.vie + st.base * bonus, nd = a.nivDome || 0, nl = a.nivLoge || 0;
           h += '<div class="fz-fp-sous">Statistiques</div>'
-            + val(ico('icone_coeur') + 'Vie sur le terrain de chasse', fmt(v(0))) + val(ico('icone_coeur') + `Vie au Dôme (${a.nivDome})`, fmt(v(a.nivDome ? .10 + .05 * a.nivDome : 0)))
-            + val(ico('icone_coeur') + `Vie en Loge (${a.nivLoge})`, fmt(v(a.nivLoge ? .30 + .15 * a.nivLoge : 0)))
-            + val(ico('icone_degat_attaque') + 'Dégâts en attaque', fmt(a.att)) + val(ico('icone_degat_defense') + 'Dégâts en défense', fmt(a.def)) + val(ico('icone_pomme') + 'Consommation journalière', fmt(a.conso));
+            + val(ico('icone_coeur') + 'Vie sur le terrain de chasse', fmt(v(0))) + val(ico('icone_coeur') + `Vie au Dôme (${nd})`, fmt(v(nd ? .10 + .05 * nd : 0)))
+            + val(ico('icone_coeur') + `Vie en Loge (${nl})`, fmt(v(nl ? .30 + .15 * nl : 0)))
+            + val(ico('icone_degat_attaque') + 'Dégâts en attaque', fmt(st.att)) + val(ico('icone_degat_defense') + 'Dégâts en défense', fmt(st.def))
+            + val(ico('icone_pomme') + (rn ? 'Consommation journalière (unités présentes)' : 'Consommation journalière'), fmt(a.conso || 0));
         }
         return h;
       },
@@ -457,6 +484,12 @@
           return `<div class="fz-fp-mouv" style="--fz-zone:${m.c}"><div class="fz-fp-mt"><b>${esc(m.titre)}</b><span><b>${m.nb}${max}</b>${m.tps ? ' · ' + esc(m.tps) : ''}</span></div>`
             + (m.det.length ? `<table>${m.det.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>` : '') + '</div>';
         }).join('');
+        // v1.74 : convois en route vers le joueur (page Convois), compte à rebours d'après l'heure d'arrivée ; arrivés = retirés
+        const rebours = (ms) => { const m = Math.max(0, Math.round(ms / 6e4)); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `${m} min`; };
+        const arr = cv && cv.arrivees ? cv.arrivees.filter(a => a.quand == null || a.quand > Date.now()) : [];
+        if (arr.length) h += `<div class="fz-fp-mouv" style="--fz-zone:#4ade80"><div class="fz-fp-mt"><b>Convois en route vers toi</b><span><b>${arr.length}</b></span></div><table>`
+          + arr.map(a => `<tr><td>${esc(a.de)}</td><td>${a.nour ? ico('icone_pomme') + fmt(a.nour) + ' ' : ''}${a.mat ? ico('icone_bois') + fmt(a.mat) : ''}</td><td>${a.quand ? `${esc(a.heure)} · ${rebours(a.quand - Date.now())}` : esc(a.dans)}</td></tr>`).join('')
+          + '</table></div>';
         if (cv && cv.tot) h += '<div class="fz-fp-sous">Capacité des convois</div>' + val(ico('icone_ouvriere') + 'Ouvrières disponibles', fmt(cv.dispo))
           + val(ico('icone_pomme') + ico('icone_bois') + 'Livrable sans découvrir le TdC', fmt(cv.dispo * cv.cap)) + val(ico('icone_pomme') + ico('icone_bois') + 'Livrable avec 100 % des ouvrières', fmt(cv.tot * cv.cap))
           + `<p class="fz-fp-note">${cv.cap.toLocaleString('fr-FR')} ressources par ouvrière (Étable à pucerons niv. ${cv.bonus})</p>`;
@@ -468,6 +501,15 @@
     const html = (z, epingle) => `<div class="fz-fp-titre">${esc(z.titre)}${epingle ? `<a class="fz-fp-page" href="${z.page}" title="Ouvrir la page">›</a><button type="button" class="fz-fp-x" title="Fermer">×</button>` : ''}</div><div class="fz-fp-corps">${RENDU[z.id]()}</div>`;
 
     const dock = document.createElement('div'); dock.className = 'fz-fourmi-dock'; scene.after(dock);
+    // v1.74 : bouton « Copier l'armée » des panneaux (contenu redessiné régulièrement : clic écouté sur le document)
+    document.addEventListener('click', async (e) => {
+      const b = e.target.closest && e.target.closest('.fz-fp-copie'); if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      let list = []; try { list = JSON.parse(b.dataset.armee || '[]'); } catch (err) {}
+      const txt = armyText(list); if (!txt) return;
+      await copyText(txt); b.classList.add('fz-ok'); b.textContent = 'Armée copiée ✓';
+      setTimeout(() => { b.classList.remove('fz-ok'); b.textContent = '⧉ Copier l\'armée'; }, 2000);
+    }, true);
     const etroit = () => W * k < 600; // petit écran : les panneaux épinglés s'empilent sous la scène
     const epingles = []; // zones épinglées, dans l'ordre d'ouverture
     const chevauche = (a, b) => a.l < b.l + b.w + 6 && b.l < a.l + a.w + 6 && a.t < b.t + b.h + 6 && b.t < a.t + a.h + 6;

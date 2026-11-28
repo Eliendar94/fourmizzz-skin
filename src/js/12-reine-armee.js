@@ -28,14 +28,23 @@
   };
   // v1.44 : page Reine — bouton « Copier mon armée » (unités de combat, hors ouvrières, au format « 386 838 Jeunes Soldates Naines, … »)
   const pluralUnit = (name) => name.split(' ').map(w => /^d[’']/i.test(w) ? (/s$/i.test(w) ? w : w + 's') : (/^(de|du|des)$/i.test(w) || /s$/i.test(w) ? w : w + 's')).join(' ');
-  function armyCopyText() {
-    const parts = [];
-    document.querySelectorAll('#centre tr.ligneAmelioration').forEach(tr => {
-      const h = tr.querySelector('h2'); if (!h) return; const name = h.textContent.trim(); if (/^ouvri/i.test(name)) return;
-      const n = parseInt(((h.nextElementSibling && h.nextElementSibling.textContent) || '').replace(/[^\d]/g, ''), 10) || 0;
-      if (n > 0) parts.push(`${n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ')} ${n > 1 ? pluralUnit(name) : name}`);
-    });
+  // v1.74 : mise en forme commune (page Reine et zone Troupes de Ma Fourmilière) : liste [{ nom, n }] → « 386 838 Jeunes Soldates Naines, … »
+  const armyText = (list) => {
+    const parts = list.filter(u => u.n > 0 && !/^ouvri/i.test(u.nom)).map(u => `${u.n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ')} ${u.n > 1 ? pluralUnit(u.nom) : u.nom}`);
     return parts.length ? parts.join(', ') + '.' : '';
+  };
+  // copie dans le presse-papier (repli : zone de texte temporaire et execCommand pour les navigateurs sans API Clipboard)
+  async function copyText(txt) {
+    try { await navigator.clipboard.writeText(txt); }
+    catch (err) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  }
+  function armyCopyText() {
+    const list = [];
+    document.querySelectorAll('#centre tr.ligneAmelioration').forEach(tr => {
+      const h = tr.querySelector('h2'); if (!h) return;
+      list.push({ nom: h.textContent.trim(), n: parseInt(((h.nextElementSibling && h.nextElementSibling.textContent) || '').replace(/[^\d]/g, ''), 10) || 0 });
+    });
+    return armyText(list);
   }
   function armyCopyButton() {
     if (!/reine/i.test(location.pathname) || document.querySelector('#centre .fz-copy-army')) return;
@@ -47,8 +56,7 @@
     b.addEventListener('click', async (e) => {
       e.preventDefault(); const txt = armyCopyText(); const lbl = b.querySelector('.fz-copy-lbl');
       if (!txt) { lbl.textContent = 'Aucune unité de combat'; setTimeout(() => { lbl.textContent = 'Copier mon armée'; }, 2000); return; }
-      try { await navigator.clipboard.writeText(txt); }
-      catch (err) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+      await copyText(txt);
       b.classList.add('fz-ok'); lbl.textContent = 'Armée copiée ✓';
       setTimeout(() => { b.classList.remove('fz-ok'); lbl.textContent = 'Copier mon armée'; }, 2000);
     });
