@@ -659,7 +659,7 @@ Colonies: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.8"/><circle
 Carte: '<path d="M3 6l6-2.5 6 2.5 6-2.5v14.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 3.5V18M15 6v14.5"/>',
 Commerce: '<path d="M3 10l5-3h8l5 3v5l-5 3H8l-5-3z"/><path d="M10.5 12.5h4M12.5 10.5l2 2-2 2"/>',
 Messagerie: '<rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M2.5 6.5l9.5 7 9.5-7"/>',
-MaFourmiliere: '<path d="M3 20h18M5 20v-6a7 7 0 0 1 14 0v6"/><path d="M9.5 20v-4h5v4M12 7V4.5M10.5 4.5h3"/>',
+MaFourmiliere: '<ellipse cx="12" cy="13" rx="9" ry="4.2"/><circle cx="12" cy="13" r="2.2"/><path d="M12 10.8V3.5M10 5h4M5.6 11.2l4.4 1M18.4 11.2l-4.4 1M12 15.2v2"/>',
 Chat: '<path d="M4 5h16v10.5H9.5L5 19.5v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
 Forum: '<path d="M3 4h12v8.5H8L4.5 15.5V12.5H3z"/><path d="M17.5 8H21v8.5h-1.5v3l-3-3H10V15"/>',
 ForumExt: '<path d="M4 5h11v9H8.5L5 17.5V14H4z"/><path d="M15.5 13.5L21 8M17 8h4v4"/>',
@@ -692,6 +692,11 @@ Livre: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-
 Dev: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/>',
 topProfil: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"/>',
 };
+function renommerMaFourmiliere() {
+document.querySelectorAll('#menu a.boutonMaFourmiliere').forEach(a => {
+[...a.childNodes].forEach(n => { if (n.nodeType === 3 && /ma fourmili/i.test(n.textContent)) n.textContent = 'Ma station spatiale'; });
+});
+}
 const menuIconCss = (accent) => {
 const uri = (body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body.replace(/"C"/g, `"${accent}"`)}</svg>`)}")`;
 const rule = (sel, body, size) => `${sel}{background:${uri(body)} center/${size}px ${size}px no-repeat!important;}`;
@@ -1299,6 +1304,7 @@ if (cfg.enabled) document.querySelectorAll('#centre img[src*="nouveau_sujet_gauc
 if (cfg.enabled && cfg.buildBtn && document.getElementById('formulaireChoixArmee')) { enhanceAttackButtons(); setInterval(enhanceAttackButtons, 1000); }
 if (cfg.enabled && document.querySelector('#centre .boite_membre')) { colorTravelTime(); easterEggXatak(); }
 if (cfg.enabled) compteplusPoster();
+if (cfg.enabled) renommerMaFourmiliere();
 if (cfg.enabled) { markCancelLinks(); setInterval(markCancelLinks, 2000); }
 if (cfg.enabled && document.querySelector('#centre > h4 + table.tableau_leger')) {
 const tick = () => { formatPonteTimes(); };
