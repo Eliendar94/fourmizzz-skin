@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin perso
 // @namespace    fourmizzz-skin
-// @version      1.74
+// @version      1.75
 // @description  Thème personnalisable pour Fourmizzz (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -1646,27 +1646,79 @@ const nb = z.drones || Math.max(...z.bat.map(n => NIV[n] ? palier(n) : 2));
 for (let i = 0; i < nb; i++) {
 let x = z.ctr[0], y = z.ctr[1];
 for (let j = 0; j < 80; j++) { const xx = z.box[0] + hasard() * (z.box[2] - z.box[0]), yy = z.box[1] + hasard() * (z.box[3] - z.box[1]); if (dans(z.p, xx, yy)) { x = xx; y = yy; break; } }
-drones.push({ z, c: z.c, x, y, a: hasard() * Math.PI * 2, v: .7 + hasard() * .6, t: 1, k: hasard() * 10, trace: [] });
+drones.push({ z, m: 'D', c: z.c, x, y, a: hasard() * Math.PI * 2, v: .7 + hasard() * .6, t: 1, k: hasard() * 10, trace: [] });
 }
 });
-const vaisseau = (d) => {
-const al = d.alpha == null ? 1 : d.alpha;
-for (let i = 1; i < d.trace.length; i++) {
-ctx.globalAlpha = i / d.trace.length * .5 * al; ctx.strokeStyle = d.c; ctx.lineWidth = 1.6 * d.t;
-ctx.beginPath(); ctx.moveTo(d.trace[i - 1][0], d.trace[i - 1][1]); ctx.lineTo(d.trace[i][0], d.trace[i][1]); ctx.stroke();
-}
-ctx.globalAlpha = al;
-ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.a); ctx.scale(d.t * .85, d.t * .85);
+const zDome = ZONES.find(z => z.id === 'dome');
+if (zDome) drones.push({ z: zDome, m: 'R', c: '#ffd25a', x: zDome.ctr[0], y: zDome.ctr[1], a: hasard() * Math.PI * 2, v: .45, t: 1.3, k: 3, trace: [] });
+const halo = (x, y, r, c, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+const MODELE = {
+B: (d, al) => {
 const k = d.k || 0, p = .7 + .3 * Math.sin(image * .3 + k);
 halo(-8, -3, 6 * p, d.c, .9 * al); halo(-8, 3, 6 * p, d.c, .9 * al);
-ctx.fillStyle = '#1c2a3e'; ctx.strokeStyle = d.c; ctx.lineWidth = .9;
+ctx.globalAlpha = al; ctx.fillStyle = '#1c2a3e'; ctx.strokeStyle = d.c; ctx.lineWidth = .9;
 ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-2, -9); ctx.lineTo(-7, -9); ctx.lineTo(-5, -3); ctx.lineTo(-8, -3); ctx.lineTo(-8, 3); ctx.lineTo(-5, 3); ctx.lineTo(-7, 9); ctx.lineTo(-2, 9); ctx.closePath(); ctx.fill(); ctx.stroke();
 ctx.fillStyle = '#d9e6f5'; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(0, -2.6); ctx.lineTo(-6, -2); ctx.lineTo(-6, 2); ctx.lineTo(0, 2.6); ctx.closePath(); ctx.fill();
-ctx.fillStyle = d.c; ctx.globalAlpha = .9 * al; ctx.beginPath(); ctx.ellipse(4, 0, 2.6, 1.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = al;
+ctx.fillStyle = d.c; ctx.globalAlpha = .9 * al; ctx.beginPath(); ctx.ellipse(4, 0, 2.6, 1.4, 0, 0, Math.PI * 2); ctx.fill();
 if (Math.floor(image / 12 + k) % 3 === 0) { halo(-6, -9, 3.5, '#ff4d5e', al); halo(-6, 9, 3.5, '#4ade80', al); }
+},
+D: (d, al, reine) => {
+const c = d.c, corps = reine ? '#4a3510' : '#20314a', aile = reine ? 'rgba(255,220,130,' : 'rgba(200,230,255,';
+halo(-11, 0, 6, c, .9 * al);
+const b = Math.sin(image * .55 + (d.k || 0)) * .5;
+ctx.globalAlpha = al; ctx.fillStyle = aile + '.28)'; ctx.strokeStyle = aile + '.6)'; ctx.lineWidth = .7;
+[-1, 1].forEach(s => { ctx.save(); ctx.rotate(s * (.9 + b)); ctx.beginPath(); ctx.ellipse(-5, 0, 7.5, 2.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); });
+ctx.strokeStyle = c; ctx.lineWidth = .8;
+ctx.beginPath(); ctx.moveTo(8, -1); ctx.quadraticCurveTo(12, -4, 14, -6); ctx.moveTo(8, 1); ctx.quadraticCurveTo(12, 4, 14, 6); ctx.stroke();
+ctx.fillStyle = corps; ctx.strokeStyle = c; ctx.lineWidth = .9;
+ctx.beginPath(); ctx.ellipse(-7, 0, 5, 3.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+ctx.beginPath(); ctx.ellipse(0, 0, 3.2, 2.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+ctx.beginPath(); ctx.ellipse(6, 0, 2.8, 2.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+ctx.fillStyle = c; ctx.beginPath(); ctx.arc(7.4, -1.2, .9, 0, Math.PI * 2); ctx.arc(7.4, 1.2, .9, 0, Math.PI * 2); ctx.fill();
+ctx.globalAlpha = .7 * al; ctx.fillRect(-10, -.5, 6, 1);
+},
+R: (d, al) => {
+halo(0, 0, 16 + 2 * Math.sin(image * .08), 'rgba(255,210,90,.55)', al);
+MODELE.D(d, al, true);
+ctx.globalAlpha = al; ctx.fillStyle = '#ffd25a'; ctx.strokeStyle = '#fff3c4'; ctx.lineWidth = .5;
+ctx.save(); ctx.translate(6.2, 0);
+ctx.beginPath(); ctx.moveTo(-1.6, -3.2); ctx.lineTo(1.2, -3.2); ctx.lineTo(3.6, -4.2); ctx.lineTo(2.2, -1.6); ctx.lineTo(4.2, 0); ctx.lineTo(2.2, 1.6); ctx.lineTo(3.6, 4.2); ctx.lineTo(1.2, 3.2); ctx.lineTo(-1.6, 3.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+ctx.fillStyle = '#ff4d5e'; ctx.beginPath(); ctx.arc(.4, 0, .9, 0, Math.PI * 2); ctx.fill();
+ctx.restore();
+},
+E: (d, al) => {
+halo(-6, 0, 6, d.c, .9 * al);
+ctx.globalAlpha = al; ctx.fillStyle = '#d9e6f5'; ctx.strokeStyle = d.c; ctx.lineWidth = .9;
+ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(3, -4); ctx.lineTo(-4, -4); ctx.lineTo(-4, 4); ctx.lineTo(3, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+ctx.fillStyle = d.c; ctx.fillRect(1, -1.5, 3, 3);
+},
+};
+const remorques = (d, al) => {
+const pts = []; let acc = 0, cible = 8.5 * d.t;
+for (let j = d.trace.length - 1; j > 0 && pts.length < 3; j--) {
+acc += Math.hypot(d.trace[j][0] - d.trace[j - 1][0], d.trace[j][1] - d.trace[j - 1][1]);
+if (acc >= cible) { pts.push([d.trace[j - 1], d.trace[j]]); cible += 8.5 * d.t; }
+}
+for (let i = pts.length; i >= 1; i--) {
+const [q, p] = pts[i - 1];
+ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.atan2(p[1] - q[1], p[0] - q[0])); ctx.scale(d.t, d.t);
+ctx.globalAlpha = al; ctx.fillStyle = i % 2 ? '#2c4462' : '#3a2f52'; ctx.strokeStyle = d.c; ctx.lineWidth = .8;
+ctx.fillRect(-4, -3.2, 7, 6.4); ctx.strokeRect(-4, -3.2, 7, 6.4);
+ctx.globalAlpha = .6 * al; ctx.beginPath(); ctx.moveTo(-2, -3.2); ctx.lineTo(-2, 3.2); ctx.moveTo(1, -3.2); ctx.lineTo(1, 3.2); ctx.stroke();
+ctx.restore();
+}
+};
+const vaisseau = (d) => {
+const al = d.alpha == null ? 1 : d.alpha;
+if (d.m === 'E') remorques(d, al);
+else for (let i = Math.max(1, d.trace.length - 14); i < d.trace.length; i++) {
+ctx.globalAlpha = (i - d.trace.length + 14) / 14 * .5 * al; ctx.strokeStyle = d.c; ctx.lineWidth = 1.6 * d.t;
+ctx.beginPath(); ctx.moveTo(d.trace[i - 1][0], d.trace[i - 1][1]); ctx.lineTo(d.trace[i][0], d.trace[i][1]); ctx.stroke();
+}
+ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.a); ctx.scale(d.t * .85, d.t * .85);
+MODELE[d.m](d, al);
 ctx.restore(); ctx.globalAlpha = 1;
 };
-const halo = (x, y, r, c, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
 const avancer = (d) => {
 d.a += (hasard() - .5) * .25;
 let nx = d.x + Math.cos(d.a) * d.v, ny = d.y + Math.sin(d.a) * d.v, n = 0;
@@ -1676,23 +1728,32 @@ d.trace.push([d.x, d.y]); if (d.trace.length > 10) d.trace.shift();
 };
 const port = ZONES.find(z => z.id === 'port');
 const vols = [];
-const CIBLE = [1172, 872];
-mouvements().forEach((m, i) => { if (m) for (let j = 0; j < Math.min(5, m.nb); j++) vols.push({ cle: m.cle, rang: j, k: j * 1.7 + i, c: m.c, t: 1.5, x: port.ctr[0], y: port.ctr[1], a: 0, alpha: 0, phase: -(m.cle === 'attaque' ? j * 22 : j * 140 + i * 60) - 1, trace: [] }); });
+const COIN = [1172, 872], CYCLE = 300, TRAJET = 180;
+const ajouterVols = (cle, m, c, nb, sens, i) => {
+for (let j = 0; j < Math.min(5, nb); j++) vols.push({ cle, m, c, sens, rang: j, k: j * 1.7 + i, t: m === 'E' ? 1.4 : 1.5, x: port.ctr[0], y: port.ctr[1], a: 0, alpha: 0,
+phase: -(cle === 'attaque' ? j * 22 : j * 70 + i * 45) - 1, trace: [] });
+};
+mouvements().forEach((mv, i) => {
+if (!mv || !mv.nb) return;
+if (mv.cle === 'convoi') ajouterVols('convoi', 'E', '#5aa8ff', mv.nb, 'sortie', i);
+else ajouterVols(mv.cle, 'B', mv.cle === 'chasse' ? '#4ade80' : '#ff4d5e', mv.nb, 'sortie', i);
+});
+charger('convois').then(() => { const n = ((D.convois && D.convois.arrivees) || []).filter(a => a.quand == null || a.quand > Date.now()).length; if (n) ajouterVols('recu', 'E', '#5aa8ff', n, 'entree', 3); });
 const voler = (v) => {
 v.phase++;
 if (v.phase < 0) return;
-if (v.phase % 420 === 0) {
-v.x = port.ctr[0]; v.y = port.ctr[1]; v.trace = [];
-if (v.cle === 'attaque') {
-const a = Math.atan2(CIBLE[1] - v.y, CIBLE[0] - v.x) + ((v.rang % 2 ? 1 : -1) * Math.ceil(v.rang / 2)) * .035, d = Math.hypot(CIBLE[0] - v.x, CIBLE[1] - v.y) / 180;
-v.dx = Math.cos(a) * d; v.dy = Math.sin(a) * d;
-} else { const a = .15 + hasard() * 1.2; v.dx = Math.cos(a) * 2.4; v.dy = Math.sin(a) * 2.4; }
+const p = v.phase % CYCLE;
+if (p === 0) {
+const ecart = ((v.rang % 2 ? 1 : -1) * Math.ceil(v.rang / 2)) * 14;
+const [a, b] = v.sens === 'entree' ? [COIN, port.ctr] : [port.ctr, COIN];
+const L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L;
+v.x = a[0] + (v.sens === 'entree' ? nx * ecart : 0); v.y = a[1] + (v.sens === 'entree' ? ny * ecart : 0);
+v.dx = (b[0] + (v.sens === 'entree' ? 0 : nx * ecart) - v.x) / TRAJET; v.dy = (b[1] + (v.sens === 'entree' ? 0 : ny * ecart) - v.y) / TRAJET;
+v.trace = [];
 }
-const p = v.phase % 420;
-if (p < 180) { v.x += v.dx; v.y += v.dy; v.a = Math.atan2(v.dy, v.dx); v.alpha = Math.min(1, (180 - p) / 40); }
-else if (p < 240) { v.alpha = 0; v.trace = []; }
-else { v.x -= v.dx; v.y -= v.dy; v.a = Math.atan2(-v.dy, -v.dx); v.alpha = Math.min(1, (p - 240) / 40, (420 - p) / 25); }
-v.trace.push([v.x, v.y]); if (v.trace.length > 14) v.trace.shift();
+if (p < TRAJET) { v.x += v.dx; v.y += v.dy; v.a = Math.atan2(v.dy, v.dx); v.alpha = Math.min(1, p / 25, (TRAJET - p) / 30); }
+else { v.alpha = 0; return; }
+v.trace.push([v.x, v.y]); if (v.trace.length > (v.m === 'E' ? 60 : 14)) v.trace.shift();
 };
 const filantes = [];
 let prochaine = 60;
