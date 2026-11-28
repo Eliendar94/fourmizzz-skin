@@ -18,7 +18,8 @@
     Carte: '<path d="M3 6l6-2.5 6 2.5 6-2.5v14.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 3.5V18M15 6v14.5"/>',
     Commerce: '<path d="M3 10l5-3h8l5 3v5l-5 3H8l-5-3z"/><path d="M10.5 12.5h4M12.5 10.5l2 2-2 2"/>',
     Messagerie: '<rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M2.5 6.5l9.5 7 9.5-7"/>',
-    MaFourmiliere: '<path d="M3 20h18M5 20v-6a7 7 0 0 1 14 0v6"/><path d="M9.5 20v-4h5v4M12 7V4.5M10.5 4.5h3"/>',
+    // v1.74 : « Ma Fourmilière » devient « Ma station spatiale » : station en anneau (moyeu, rayons, antenne)
+    MaFourmiliere: '<ellipse cx="12" cy="13" rx="9" ry="4.2"/><circle cx="12" cy="13" r="2.2"/><path d="M12 10.8V3.5M10 5h4M5.6 11.2l4.4 1M18.4 11.2l-4.4 1M12 15.2v2"/>',
     // Alliance
     Chat: '<path d="M4 5h16v10.5H9.5L5 19.5v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
     Forum: '<path d="M3 4h12v8.5H8L4.5 15.5V12.5H3z"/><path d="M17.5 8H21v8.5h-1.5v3l-3-3H10V15"/>',
@@ -56,6 +57,12 @@
     // Bouton « Profil » en haut à droite de la barre
     topProfil: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"/>',
   };
+  // v1.74 : libellé du sous-menu « Ma Fourmilière » → « Ma station spatiale » (le lien et son icône restent ceux du jeu)
+  function renommerMaFourmiliere() {
+    document.querySelectorAll('#menu a.boutonMaFourmiliere').forEach(a => {
+      [...a.childNodes].forEach(n => { if (n.nodeType === 3 && /ma fourmili/i.test(n.textContent)) n.textContent = 'Ma station spatiale'; });
+    });
+  }
   const menuIconCss = (accent) => {
     const uri = (body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body.replace(/"C"/g, `"${accent}"`)}</svg>`)}")`;
     const rule = (sel, body, size) => `${sel}{background:${uri(body)} center/${size}px ${size}px no-repeat!important;}`;

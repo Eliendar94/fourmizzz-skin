@@ -8,6 +8,7 @@
     if (cfg.enabled && cfg.buildBtn && document.getElementById('formulaireChoixArmee')) { enhanceAttackButtons(); setInterval(enhanceAttackButtons, 1000); }
     if (cfg.enabled && document.querySelector('#centre .boite_membre')) { colorTravelTime(); easterEggXatak(); }
     if (cfg.enabled) compteplusPoster();
+    if (cfg.enabled) renommerMaFourmiliere(); // v1.74
     if (cfg.enabled) { markCancelLinks(); setInterval(markCancelLinks, 2000); } // certaines listes changent sans recharger la page
     if (cfg.enabled && document.querySelector('#centre > h4 + table.tableau_leger')) {
       // v1.14 : plus de couleur par type d'unité dans le tableau des pontes en cours (couleur uniforme demandée)
