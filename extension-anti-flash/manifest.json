@@ -1,14 +1,22 @@
 {
   "manifest_version": 3,
   "name": "Fourmizzz — anti-flash du skin",
-  "version": "1.0",
-  "description": "Masque la page du jeu jusqu'à ce que le skin Fourmizzz (Tampermonkey) soit appliqué. CSS seul, aucun script.",
+  "version": "1.1",
+  "description": "Pose le CSS du skin Fourmizzz gardé en cache avant le premier affichage, masque le contenu jusqu'à l'arrivée du skin (Tampermonkey) et ajoute un fondu entre les pages. Aucune requête, aucune action de jeu.",
   "content_scripts": [
     {
-      "matches": ["https://*.fourmizzz.fr/*", "https://fourmizzz.fr/*"],
-      "css": ["anti-flash.css"],
+      "matches": [
+        "https://*.fourmizzz.fr/*",
+        "https://fourmizzz.fr/*"
+      ],
+      "css": [
+        "anti-flash.css"
+      ],
       "run_at": "document_start",
-      "all_frames": false
+      "all_frames": false,
+      "js": [
+        "cache.js"
+      ]
     }
   ]
 }
