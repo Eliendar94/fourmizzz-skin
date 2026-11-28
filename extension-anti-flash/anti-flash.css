@@ -1,13 +1,19 @@
-/* v1.69 : extension « anti-flash ». Chrome applique ce CSS avant le premier affichage, ce que Tampermonkey ne garantit pas.
-   Tant que le skin n'a pas posé sa balise <style id="fz-skin">, la page reste transparente sur le fond du thème Futuriste.
-   Le skin construit tout le reste dans la même tâche que cette balise (la page est déjà lue quand Tampermonkey le lance),
-   donc la page réapparaît directement habillée.
-   Sécurité : si le skin ne se lance pas (désactivé, désinstallé, erreur), l'animation rend la page visible après 1,5 s.
+/* Extension « anti-flash » (v1.0 : skin v1.69 ; v1.1 : skin v1.73). Chrome applique ce CSS avant le premier affichage,
+   ce que Tampermonkey ne garantit pas.
+   - Sans copie du skin en cache (première visite) : toute la page reste transparente sur le fond du thème Futuriste
+     tant que le skin n'a pas posé sa balise <style id="fz-skin">.
+   - Avec la copie (cache.js, <style id="fz-skin-cache">) : fond, menu et boîtes s'affichent tout de suite habillés ;
+     seul le contenu central (#centre, construit en partie par le JS du skin) attend le skin.
+   Le skin construit le reste dans la même tâche que sa balise, donc le contenu réapparaît directement habillé.
+   Sécurité : si le skin ne se lance pas (désactivé, désinstallé, erreur), l'animation rend tout visible après 1,5 s.
    (Pas de !important sur opacity : une animation ne peut pas passer outre une déclaration !important.) */
 html{background:#05070d!important;}
-html:not(:has(> style#fz-skin)):not(:has(> head > style#fz-skin)) > body{
+html:not(:has(> style#fz-skin, > head > style#fz-skin, > style#fz-skin-cache, > head > style#fz-skin-cache)) > body,
+html:has(> style#fz-skin-cache, > head > style#fz-skin-cache):not(:has(> style#fz-skin, > head > style#fz-skin)) #centre{
   opacity:0;
   pointer-events:none;
   animation:fz-anti-flash-secours 0s linear 1.5s forwards;
 }
 @keyframes fz-anti-flash-secours{to{opacity:1;pointer-events:auto;}}
+/* v1.1 : fondu enchaîné d'une page à l'autre (Chrome 126+) : l'ancienne page se fond dans la nouvelle au lieu d'une coupure. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}

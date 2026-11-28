@@ -5,3 +5,7 @@
    opacity (et non visibility/display) : la mise en page et le focus restent normaux pour le jeu et les scripts tiers. */
 html.fz-voile body{opacity:0!important;pointer-events:none!important;}
 html.fz-apparition body{transition:opacity .12s ease-out!important;}
+/* v1.73 : fondu enchaîné entre deux pages du jeu (transition de vue entre documents, Chrome 126+ ; ignoré ailleurs).
+   Il faut que les deux pages le demandent : l'extension anti-flash le déclare aussi, car sur certains Chrome ce CSS-ci
+   arrive après le premier affichage de la nouvelle page. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}
