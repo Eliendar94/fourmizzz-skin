@@ -4,6 +4,8 @@
     document.querySelectorAll('#centre tr.ligneAmelioration').forEach(tr => {
       const h = tr.querySelector('h2'); if (!h || tr.classList.contains('fz-u-ouv') || tr.classList.contains('fz-u-mil')) return;
       tr.classList.add(/^\s*ouvri.re\s*$/i.test(h.textContent) ? 'fz-u-ouv' : 'fz-u-mil');
+      // v1.82 : unité débloquée (le jeu affiche son bouton de ponte) ou non, pour la couleur du nom et du survol
+      tr.classList.add(tr.querySelector('td.td_icone_ponte input[type=image], .icone_ponte input[type=image]') ? 'fz-u-ok' : 'fz-u-verrou');
     });
   }
   // Page Reine : bouton de destination de ponte coloré selon le lieu (TdC rouge, Dôme jaune orangé, Loge vert)
