@@ -26,6 +26,12 @@ ul.menu_colonne li a span{text-align:center;height:26px;width:24px;display:block
 #boiteInfo{top:20px;}#boiteComptePlus{top:200px;}
 .titre_colonne_cliquable{position:absolute;top:0;display:block;white-space:nowrap;overflow:hidden;width:220px;height:25px;padding-top:10px;z-index:3;}
 .contenu_boite_info,.contenu_boite_compte_plus{padding-top:10px;font-size:.8em;position:absolute;top:25px;padding-bottom:5px;width:220px;}
+#tableau_boite_info,.boite_compte_plus table{border-collapse:collapse;margin:auto;width:210px;}
+#boite_info_message{display:inline-block;width:100%;height:105px;white-space:nowrap;text-align:left;}
+#tableau_message{float:right;border-collapse:collapse;}#tableau_message td{height:23px;}#tableau_message img{position:relative;top:2px;}
+.ligne_boite_info{text-align:left;position:relative;display:block;height:25px;width:150px;padding-left:5px;}.ligne_boite_info div,.ligne_boite_info img{position:absolute;}
+.texte_ligne_boite_info{left:40px;top:2px;white-space:nowrap;}
+.jauge{width:95%;top:18px;height:4px;border:1px solid #454738;background-color:#676b51;}.jauge_nourriture{position:absolute;top:0;background-color:#cc3d3f;height:100%;}.jauge_materiaux{position:absolute;top:0;background-color:#ad572f;height:100%;}
 @media screen and (max-width:61em){
 #centre{margin:0 5px;padding-top:53px;}
 #gauche{display:none;}
@@ -78,7 +84,10 @@ ul.menu_colonne{width:100%;}
 </nav>
 <div id="menuBoite">
 <div id="boiteInfo" class="boite_info"><a class="titre_colonne_cliquable" href="Membre.php"><span>Naruto94</span></a>
-<div class="contenu_boite_info"><table id="tableau_boite_info"><tr><td><span class="ligne_boite_info"><span class="texte_ligne_boite_info">12 345 ouvrières</span></span></td></tr><tr><td><span class="ligne_boite_info"><span class="texte_ligne_boite_info">1 000 nourriture</span></span></td></tr><tr><td><span class="ligne_boite_info"><span class="texte_ligne_boite_info">2 000 matériaux</span></span></td></tr></table></div></div>
+<div class="contenu_boite_info"><table id="tableau_boite_info"><tr><td class="lien tooltip_boite_info" title="Votre terrain emploie 55% de vos ouvrières"><a class="ligne_boite_info" href="Ressources.php"><img class="icone_ouvriere_boite_info" alt="Ouvrière" src="images/icone/icone_ouvriere.png" width="40" height="24"><div class="texte_ligne_boite_info">463 346</div></a></td><td rowspan="4" style="padding:0px;"><a href="messagerie.php" id="boite_info_message" class="lien" title=""><table id="tableau_message"><tr><td colspan="2" style="height:15px;"></td></tr><tr><td><img alt="Message" src="images/icone/icone_enveloppe.png" width="20" height="14"></td><td id="NonLuMess" style="width:13px;">0</td></tr><tr><td><img alt="Rapport de Combat" src="images/icone/icone_enveloppe_combat.png" width="20" height="14"></td><td id="NonLuRapComb">0</td></tr><tr><td><img alt="Rapport de Chasse" src="images/icone/icone_enveloppe_chasse.png" width="20" height="14"></td><td id="NonLuRapChass">0</td></tr></table></a></td></tr>
+<tr><td class="lien tooltip_boite_info" title="Votre entrepôt de nourriture est rempli à 38%"><a class="ligne_boite_info" href="Reine.php"><div class="jauge"><div class="jauge_nourriture" style="width:38%;"></div></div><img class="icone_nourriture_boite_info" alt="Nourriture" src="images/icone/icone_pomme.png" height="25"><div class="texte_ligne_boite_info">3 694 349</div></a></td></tr>
+<tr><td class="lien tooltip_boite_info" title="Votre entrepôt de matériaux est rempli à 93%"><a class="ligne_boite_info" href="construction.php"><div class="jauge"><div class="jauge_materiaux" style="width:93%;"></div></div><img class="icone_materiaux_boite_info" alt="Materiaux" src="images/icone/icone_bois.png" width="28"><div class="texte_ligne_boite_info">3 488 300</div></a></td></tr>
+<tr><td class="lien" id="boite_info_tdc" title=""><a class="ligne_boite_info" href="Ressources.php"><div class="jauge"><div class="jauge_nourriture" style="width:100%;"></div><div class="jauge_materiaux" style="width:80%;"></div></div><img class="icone_terrain_boite_info" alt="Terrain" src="images/icone/icone_tdc.png" width="25" height="25"><div class="texte_ligne_boite_info">253 947</div></a></td></tr></table></div></div>
 <div id="boiteComptePlus" class="boite_compte_plus"><span class="titre_colonne_cliquable">Compte +</span>
 <div class="contenu_boite_compte_plus"><table><tr><td><a href="compteplus.php">Simulateur de chasse</a></td></tr><tr><td><a href="compteplus.php">Bloc-notes</a></td></tr></table></div></div>
 </div>
