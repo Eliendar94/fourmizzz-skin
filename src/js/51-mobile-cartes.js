@@ -14,6 +14,8 @@
   // (déclarations de fonction : remontées dans la portée commune, appelée depuis onReady dans 42-demarrage.js)
   const FZ_MQ_CARTES = window.matchMedia('screen and (max-width: 61em)');
   const FZ_LABO = /laboratoire/i.test(location.pathname);
+  // clics qui gardent leur rôle (liens, boutons, champs, valeurs cliquables et curseur du jeu) : pas de fiche
+  const FZ_FICHE_IGNORE = 'a, button, input, select, textarea, label, .cliquable3, .cliquable, .slider, .ui-slider, [onclick]';
   const FZ_ICO = {
     temps: '<svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg>',
     mat: '<svg viewBox="0 0 24 24"><path d="M3 15l9-5 9 5-9 5z"/><path d="M3 10l9-5 9 5"/></svg>',
@@ -103,9 +105,14 @@
       // Les cartes sont prévues pour la vraie largeur de l'écran : on rend au navigateur sa largeur naturelle sur ces deux pages.
       fzViewportEcran();
     }
-    if (!FZ_MQ_CARTES.matches) return;
     document.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
       if (!tr.querySelector('.photo_batiment, .photo_recherche')) return;
+      // v1.80 : la fiche s'ouvre aussi sur ordinateur (clic sur la case), où la mise en page d'origine est gardée
+      if (!tr.dataset.fzFiche) {
+        tr.dataset.fzFiche = '1';
+        tr.addEventListener('click', (e) => { if (!e.target.closest(FZ_FICHE_IGNORE) && !String(getSelection()).trim()) ficheOuvrir(tr); });
+      }
+      if (!FZ_MQ_CARTES.matches) return;
       const l = fzLireLigne(tr), td = tr.querySelector('td.desciption_amelioration'); if (!td) return;
       tr.classList.add('fz-carte');
       let box = td.querySelector(':scope > .fz-carte-infos');
@@ -116,10 +123,6 @@
       if (l.att && !l.vers) h += ligne('att', `dans ${l.att}`);
       if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
       const off = tr.querySelector('.fz-build-wrap.fz-off > .fz-build-btn'); if (off && off.dataset.raison !== l.raison) off.dataset.raison = l.raison;
-      if (!tr.dataset.fzFiche) {
-        tr.dataset.fzFiche = '1';
-        tr.addEventListener('click', (e) => { if (FZ_MQ_CARTES.matches && !e.target.closest('a, button, input, select, textarea, label')) ficheOuvrir(tr); });
-      }
     });
   }
   let fzCartesInit = false;

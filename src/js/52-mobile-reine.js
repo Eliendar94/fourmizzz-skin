@@ -71,12 +71,17 @@
   let fzReineInit = false;
   function cartesReine() {
     if (!fzReineInit) { fzReineInit = true; fzViewportEcran(); }
-    if (!FZ_MQ_CARTES.matches) return;
     document.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
       if (!tr.querySelector('.photo_unite')) return;
       const u = fzLireUnite(tr), td = tr.querySelector('td.desciption_amelioration'); if (!td || !u.nom) return;
-      tr.classList.add('fz-carte', 'fz-carte-unite', u.ok ? 'fz-u-ok' : 'fz-u-verrou');
       if (!fzUniteT.has(tr) && u.t) fzUniteT.set(tr, { t: u.t, nour: u.nour });
+      // la fiche s'ouvre aussi sur ordinateur (clic sur la case), où la mise en page d'origine est gardée
+      if (!tr.dataset.fzFiche) {
+        tr.dataset.fzFiche = '1';
+        tr.addEventListener('click', (e) => { if (!e.target.closest(FZ_FICHE_IGNORE) && !String(getSelection()).trim()) ficheUnite(tr); });
+      }
+      if (!FZ_MQ_CARTES.matches) return;
+      tr.classList.add('fz-carte', 'fz-carte-unite', u.ok ? 'fz-u-ok' : 'fz-u-verrou');
       const photo = tr.querySelector('.photo_unite');
       const cel = photo.parentElement; // cadenas à côté de la photo (qui est grisée), pas dedans
       if (!u.ok && cel && !cel.querySelector(':scope > .fz-cadenas')) { const c = document.createElement('span'); c.className = 'fz-cadenas'; c.innerHTML = FZ_ICO_CADENAS; cel.appendChild(c); }
@@ -88,12 +93,6 @@
       if (!u.ok) h += ligne('temps', `${fzDec(r.t)} s <small>/ unité</small>`) + ligne('nour', `${fzDec(r.nour)} <small>/ unité</small>`); // débloquée : le formulaire du jeu les affiche
       if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
       const off = tr.querySelector('.fz-build-wrap.fz-off > .fz-build-btn'); if (off && !off.dataset.raison) off.dataset.raison = 'Prérequis manquants';
-      if (!tr.dataset.fzFiche) {
-        tr.dataset.fzFiche = '1';
-        tr.addEventListener('click', (e) => {
-          if (FZ_MQ_CARTES.matches && !e.target.closest('a, button, input, select, textarea, label, .cliquable3, .slider, .ui-slider')) ficheUnite(tr);
-        });
-      }
     });
   }
 
@@ -168,18 +167,28 @@
     };
     rendre(fzNivLire(), null);
     Promise.all([fzNivReine(), u.ouv ? null : fzLireGarnisons()]).then(([niv, garn]) => { if (f.dataset.ligne === u.nom) rendre(niv || {}, garn); });
-    // pied : bouton relais du bouton de ponte d'origine (quantité et destination réglées sur la carte)
+    // pied : bouton relais du bouton de ponte d'origine, puis (v1.80) case de quantité : ce que le joueur tape est recopié
+    // dans le champ « nombre » du jeu, qui recalcule lui-même durée et nourriture (son gestionnaire keyup), sans rien envoyer
     const pied = f.querySelector('.fz-fiche-pied');
     pied.innerHTML = '<div class="fz-build-wrap fz-ponte-wrap"></div><p></p>';
     const bw = pied.firstChild, info = pied.lastChild;
+    const champ = tr.querySelector('input[id^="input_cout_nombre"]'), cache = tr.querySelector('input[id^="nombre_de_ponte"]');
     const majInfo = () => {
-      const nb = tr.querySelector('span[id^="cout_nombre"]'), du = tr.querySelector('span[id^="cout_temps"]'), de = tr.querySelector('span[id^="texte_destination"]');
-      info.textContent = u.ok ? `${(nb ? nb.textContent : '1').trim()} unité(s) · ${(du ? du.textContent : '').trim()}${de ? ' · vers ' + de.textContent.trim() : ''} — à régler sur la carte` : 'Débloquez les prérequis pour pondre cette unité';
+      const du = tr.querySelector('span[id^="cout_temps"]'), no = tr.querySelector('span[id^="cout_nourriture"]'), de = tr.querySelector('span[id^="texte_destination"]');
+      info.textContent = u.ok ? `Durée ${(du ? du.textContent : '').trim()} · nourriture ${(no ? no.textContent : '').trim()}${de ? ' · vers ' + de.textContent.trim() : ''}` : 'Débloquez les prérequis pour pondre cette unité';
     };
     if (u.pondre) {
       const a = document.createElement('a'); a.href = '#'; a.className = 'fz-build-btn fz-ponte'; a.textContent = 'Pondre';
       a.addEventListener('click', (e) => { e.preventDefault(); u.pondre.click(); }); // relais du clic du joueur vers le bouton du jeu
       bw.appendChild(a);
+      if (champ && cache) {
+        const q = document.createElement('label'); q.className = 'fz-fiche-qte';
+        q.innerHTML = '<span>Quantité</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="ex. 20 000, 100k, 0.1M">';
+        const inp = q.querySelector('input'); inp.value = fzNb(fzNum(cache.value) || 1);
+        inp.addEventListener('input', () => { champ.value = inp.value; champ.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true })); majInfo(); });
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } }); // Entrée ne lance pas la ponte
+        bw.after(q);
+      }
     } else {
       const s = document.createElement('span'); s.className = 'fz-build-btn fz-disabled'; s.textContent = 'Prérequis manquants'; bw.classList.add('fz-off'); bw.appendChild(s);
     }
