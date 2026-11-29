@@ -16,7 +16,7 @@ html body #centre tr.ligneAmelioration.fz-carte.fz-u-verrou h2{color:#ff5d6c!imp
 html body #centre tr.fz-carte-unite .photo_unite .fz-army-badge{left:auto!important;right:0!important;padding:3px 7px 4px 13px!important;font-size:10.5px!important;letter-spacing:.02em!important;clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px))!important;}
 
 /* colonne de droite : armée finale (champ du jeu), résumé, puis formulaire de ponte et bouton */
-html body #centre tr.fz-carte-unite > td.desciption_amelioration{padding:8px 9px 0!important;}
+html body #centre tr.ligneAmelioration.fz-carte-unite.fz-carte:has(.photo_unite) > td.desciption_amelioration:is(*,:has(.fz-desc-btn)){padding:8px 9px 0!important;}
 html body #centre tr.ligneAmelioration.fz-carte.fz-u-ok > td.desciption_amelioration > span[id^="cout_armee"]:not([style*="none"]),
 html body #centre tr.ligneAmelioration.fz-carte.fz-u-ok > td.desciption_amelioration > input[id^="input_cout_armee"]:not([style*="none"]){display:block!important;}
 html body #centre tr.fz-carte-unite span[id^="cout_armee"]{height:auto!important;margin:0 0 5px;font:600 12.5px/1.2 "Exo 2","Segoe UI",sans-serif;color:#fff;font-variant-numeric:tabular-nums;}
@@ -43,7 +43,7 @@ html body #centre tr.fz-carte-unite td.cout_ponte > div > span{gap:6px!important
 html body #centre tr.fz-carte-unite td.cout_ponte > div > span img{width:15px!important;height:15px!important;flex-basis:15px!important;}
 html body #centre tr.fz-carte-unite td.cout_ponte input{max-width:100%;box-sizing:border-box;}
 /* destination : pastille sous les champs (elle était posée à gauche du bouton sur ordinateur) */
-html body #centre tr.ligneAmelioration.fz-carte-unite td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:static!important;display:inline-flex!important;width:fit-content;height:26px;margin:6px 0 0!important;padding:0 9px!important;font-size:10px!important;}
+html body #centre tr.ligneAmelioration.fz-carte-unite td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:static!important;display:inline-flex!important;width:fit-content;height:26px;margin:6px auto 0 0!important;padding:0 9px!important;font-size:10px!important;}
 html body #centre tr.fz-carte-unite .fz-build-wrap > .fz-build-btn.fz-ponte{height:34px!important;}
 
 /* pontes en cours : une ligne du jeu = un bloc de 3 lignes (unités et temps restant, garnison et fin, durée), Annuler à droite ;
