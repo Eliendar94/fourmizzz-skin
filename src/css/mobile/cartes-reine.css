@@ -11,7 +11,8 @@ html body #centre .fz-cadenas{display:grid;place-items:center;position:absolute;
 html body #centre .fz-cadenas svg{width:13px;height:13px;fill:none;stroke:#ffb020;stroke-width:2;stroke-linecap:round;}
 /* nom : vert si débloquée, rouge sinon */
 html body #centre tr.ligneAmelioration.fz-carte.fz-u-ok h2{color:#4ade80!important;text-shadow:0 1px 3px #000,0 0 calc(8px*var(--fz-glow)) rgba(74,222,128,.6)!important;}
-html body #centre tr.ligneAmelioration.fz-carte.fz-u-verrou h2{color:#ff5d6c!important;text-shadow:0 1px 3px #000,0 0 calc(8px*var(--fz-glow)) rgba(255,93,108,.5)!important;}
+html body #centre tr.ligneAmelioration.fz-carte.fz-u-verrou h2{color:#ff4d5e!important;text-shadow:0 1px 3px #000,0 0 calc(8px*var(--fz-glow)) rgba(255,93,108,.5)!important;}
+html body #centre tr.ligneAmelioration.fz-carte.fz-u-ouv h2{color:#f4f8fc!important;text-shadow:0 1px 3px #000,0 0 calc(8px*var(--fz-glow)) rgba(235,245,255,.5)!important;} /* v1.82 : ouvrière en blanc */
 /* vignette d'armée en coin, comme la vignette de niveau des bâtiments */
 html body #centre tr.fz-carte-unite .photo_unite .fz-army-badge{left:auto!important;right:0!important;padding:3px 7px 4px 13px!important;font-size:10.5px!important;letter-spacing:.02em!important;clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px))!important;}
 
@@ -67,7 +68,8 @@ html body #centre #fz-fiche.fz-fiche-reine .fz-fiche-photo{aspect-ratio:456/300;
 html body #centre #fz-fiche .fz-fiche-photo .fz-army-badge{position:absolute;top:0;right:0;z-index:2;padding:4px 9px 5px 15px;font:700 12px "Orbitron","Segoe UI",sans-serif;color:#fff;background:linear-gradient(180deg,rgba(6,14,28,.94),rgba(4,10,20,.9));clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px));}
 html body #centre #fz-fiche .fz-fiche-photo .fz-army-badge i{font-style:normal;margin-left:3px;color:#d98a8a;}
 html body #centre #fz-fiche .fz-fiche-photo .fz-army-badge em{font-style:normal;margin-left:3px;font-size:10.5px;color:#9ccfa8;}
-html body #centre #fz-fiche h3.fz-ko{color:#ff5d6c!important;text-shadow:0 0 calc(8px*var(--fz-glow)) rgba(255,93,108,.55)!important;}
+html body #centre #fz-fiche h3.fz-ko{color:#ff4d5e!important;text-shadow:0 0 calc(8px*var(--fz-glow)) rgba(255,93,108,.55)!important;}
+html body #centre #fz-fiche h3.fz-ouv{color:#f4f8fc!important;text-shadow:0 0 calc(8px*var(--fz-glow)) rgba(235,245,255,.5)!important;} /* v1.82 */
 html body #centre #fz-fiche .fz-fiche-req{display:grid;gap:5px;font-size:13px;}
 html body #centre #fz-fiche .fz-fiche-niv td small{font:500 11px "Exo 2","Segoe UI",sans-serif;color:#8aa0bb;}
 html body #centre #fz-fiche .fz-fiche-niv td.fz-plus{color:#4ade80!important;}

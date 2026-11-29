@@ -104,7 +104,7 @@
     f.dataset.ligne = u.nom; clearInterval(fzFicheTimer);
     const photo = tr.querySelector('.photo_unite'), corps = f.querySelector('.fz-fiche-corps');
     corps.innerHTML = `<div class="fz-fiche-photo"></div>
-      <div class="fz-fiche-titre"><h3 class="${u.ok ? 'fz-ok' : 'fz-ko'}"></h3><p></p></div>
+      <div class="fz-fiche-titre"><h3 class="${u.ouv ? 'fz-ouv' : u.ok ? 'fz-ok' : 'fz-ko'}"></h3><p></p></div>
       <div class="fz-fiche-reqs"></div><div class="fz-fiche-ponte"></div><div class="fz-fiche-stats"></div><div class="fz-fiche-armee"></div>`;
     const ph = corps.querySelector('.fz-fiche-photo');
     ph.style.backgroundImage = photo ? getComputedStyle(photo).backgroundImage : 'none';
