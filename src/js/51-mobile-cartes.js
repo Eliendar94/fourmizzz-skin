@@ -107,7 +107,7 @@
     }
     document.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
       if (!tr.querySelector('.photo_batiment, .photo_recherche')) return;
-      // v1.80 : la fiche s'ouvre aussi sur ordinateur (clic sur la case), où la mise en page d'origine est gardée
+      // v1.81 : la fiche s'ouvre aussi sur ordinateur (clic sur la case), où la mise en page d'origine est gardée
       if (!tr.dataset.fzFiche) {
         tr.dataset.fzFiche = '1';
         tr.addEventListener('click', (e) => { if (!e.target.closest(FZ_FICHE_IGNORE) && !String(getSelection()).trim()) ficheOuvrir(tr); });

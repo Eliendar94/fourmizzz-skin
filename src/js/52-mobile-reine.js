@@ -75,7 +75,7 @@
       if (!tr.querySelector('.photo_unite')) return;
       const u = fzLireUnite(tr), td = tr.querySelector('td.desciption_amelioration'); if (!td || !u.nom) return;
       if (!fzUniteT.has(tr) && u.t) fzUniteT.set(tr, { t: u.t, nour: u.nour });
-      // la fiche s'ouvre aussi sur ordinateur (clic sur la case), où la mise en page d'origine est gardée
+      // v1.81 : la fiche s'ouvre aussi sur ordinateur (clic sur la case), où la mise en page d'origine est gardée
       if (!tr.dataset.fzFiche) {
         tr.dataset.fzFiche = '1';
         tr.addEventListener('click', (e) => { if (!e.target.closest(FZ_FICHE_IGNORE) && !String(getSelection()).trim()) ficheUnite(tr); });
@@ -167,7 +167,7 @@
     };
     rendre(fzNivLire(), null);
     Promise.all([fzNivReine(), u.ouv ? null : fzLireGarnisons()]).then(([niv, garn]) => { if (f.dataset.ligne === u.nom) rendre(niv || {}, garn); });
-    // pied : bouton relais du bouton de ponte d'origine, puis (v1.80) case de quantité : ce que le joueur tape est recopié
+    // pied : bouton relais du bouton de ponte d'origine, puis (v1.81) case de quantité : ce que le joueur tape est recopié
     // dans le champ « nombre » du jeu, qui recalcule lui-même durée et nourriture (son gestionnaire keyup), sans rien envoyer
     const pied = f.querySelector('.fz-fiche-pied');
     pied.innerHTML = '<div class="fz-build-wrap fz-ponte-wrap"></div><p></p>';
