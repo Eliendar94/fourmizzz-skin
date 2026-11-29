@@ -1,0 +1,10 @@
+/* v1.76 : chantier en cours sur téléphone (photos de 75 px) — ruban plus fin, temps seul, « 1/2 » sous la vignette du niveau */
+@media screen and (max-width:41em){
+html body #centre .fz-chantier-ruban{bottom:3px;height:16px;background-size:25.46px 16px;}
+html body #centre .fz-chantier-etiq{bottom:3px;height:16px;padding:0 3px;}
+html body #centre .fz-chantier-etiq span{display:none;}
+html body #centre .fz-chantier-etiq b{font-size:9.5px;letter-spacing:0;}
+html body #centre .fz-chantier-file{top:21px;padding:1px 6px 2px 3px;gap:3px;font-size:9.5px;line-height:13px;letter-spacing:0;clip-path:none;}
+html body #centre .fz-chantier-file span{display:none;}
+html body #centre .fz-chantier-file i{width:6px;height:6px;}
+}
