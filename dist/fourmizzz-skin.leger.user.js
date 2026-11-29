@@ -2460,7 +2460,11 @@ if (!fzNivEnCours) fzNivEnCours = fetch(FZ_SIMU.page, { credentials: 'same-origi
 return fzNivEnCours;
 };
 function cartesMobiles() {
-if (!fzCartesInit) { fzCartesInit = true; fzNivNoter(document); }
+if (!fzCartesInit) {
+fzCartesInit = true; fzNivNoter(document);
+const vp = document.querySelector('meta[name="viewport"]');
+if (vp && /width=\d/.test(vp.content)) vp.content = 'width=device-width, initial-scale=1';
+}
 if (!FZ_MQ_CARTES.matches) return;
 document.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
 if (!tr.querySelector('.photo_batiment, .photo_recherche')) return;

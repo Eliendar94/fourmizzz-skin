@@ -8,6 +8,7 @@
   //    le lien d'origine du jeu (aucune action automatique).
   // Les niveaux +2 / +3 sont estimés : coûts ×2 par niveau, temps ×1,6 (bâtiments) ou ×1,7 (recherches) par niveau,
   // relevés sur les valeurs du jeu ; simulation : −10 % de temps par niveau d'Architecture / Salle d'analyse (×0,9).
+  // Sur téléphone, la largeur de 550 px imposée par le jeu est remplacée par la largeur de l'écran (voir cartesMobiles).
   // Le niveau d'Architecture (lu au Laboratoire) et de la Salle d'analyse (lue en Construction) est gardé dans
   // localStorage.fzNivSimu ; s'il manque ou date de plus d'une heure, la page voisine est lue en GET.
   // (déclarations de fonction : remontées dans la portée commune, appelée depuis onReady dans 42-demarrage.js)
@@ -88,7 +89,13 @@
 
   // Cartes : classe + résumé (mis à jour à chaque passage, l'attente change)
   function cartesMobiles() {
-    if (!fzCartesInit) { fzCartesInit = true; fzNivNoter(document); }
+    if (!fzCartesInit) {
+      fzCartesInit = true; fzNivNoter(document);
+      // Sur téléphone, le jeu impose <meta viewport width=550> : la page entière est réduite (~×0,7) et tout paraît petit.
+      // Les cartes sont prévues pour la vraie largeur de l'écran : on rend au navigateur sa largeur naturelle sur ces deux pages.
+      const vp = document.querySelector('meta[name="viewport"]');
+      if (vp && /width=\d/.test(vp.content)) vp.content = 'width=device-width, initial-scale=1';
+    }
     if (!FZ_MQ_CARTES.matches) return;
     document.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
       if (!tr.querySelector('.photo_batiment, .photo_recherche')) return;
