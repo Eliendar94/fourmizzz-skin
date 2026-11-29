@@ -66,12 +66,15 @@
   // Niveaux d'Architecture / de Salle d'analyse, pour la simulation
   const FZ_SIMU = FZ_LABO ? { cle: 'analyse', nom: "Salle d'analyse", page: '/construction.php', re: /salle d.analyse/i }
     : { cle: 'architecture', nom: 'Architecture', page: '/laboratoire.php', re: /^architecture$/i };
+  // v1.80 : aussi les niveaux utiles à la page Reine (temps de ponte, bonus de vie du Dôme et de la Loge)
+  const FZ_NIV_NOMS = [[/^architecture$/i, 'architecture'], [/salle d.analyse/i, 'analyse'], [/^couveuse/i, 'couveuse'], [/^solarium/i, 'solarium'],
+    [/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge']];
   const fzNivLire = () => { try { return JSON.parse(localStorage.getItem('fzNivSimu') || '{}'); } catch (e) { return {}; } };
   const fzNivNoter = (doc) => {
     const o = fzNivLire();
     doc.querySelectorAll('tr.ligneAmelioration').forEach((tr) => {
       const nom = ((tr.querySelector('h2') || {}).textContent || '').trim();
-      const cle = /^architecture$/i.test(nom) ? 'architecture' : /salle d.analyse/i.test(nom) ? 'analyse' : null; if (!cle) return;
+      const cle = (FZ_NIV_NOMS.find(([re]) => re.test(nom)) || [])[1]; if (!cle) return;
       const m = ((tr.querySelector('span.niveau_amelioration') || {}).textContent || '').match(/niveau\s*(\d+)(?:\s*-+>\s*(\d+))?/i);
       if (m) o[cle] = { niv: +m[1], vers: m[2] ? +m[2] : 0, t: Date.now() };
     });
@@ -87,14 +90,18 @@
     return fzNivEnCours;
   };
 
+  // Sur téléphone, le jeu impose <meta viewport width=550> : rendu à la vraie largeur de l'écran (pages à cartes seulement)
+  function fzViewportEcran() {
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp && /width=\d/.test(vp.content)) vp.content = 'width=device-width, initial-scale=1';
+  }
   // Cartes : classe + résumé (mis à jour à chaque passage, l'attente change)
   function cartesMobiles() {
     if (!fzCartesInit) {
       fzCartesInit = true; fzNivNoter(document);
       // Sur téléphone, le jeu impose <meta viewport width=550> : la page entière est réduite (~×0,7) et tout paraît petit.
       // Les cartes sont prévues pour la vraie largeur de l'écran : on rend au navigateur sa largeur naturelle sur ces deux pages.
-      const vp = document.querySelector('meta[name="viewport"]');
-      if (vp && /width=\d/.test(vp.content)) vp.content = 'width=device-width, initial-scale=1';
+      fzViewportEcran();
     }
     if (!FZ_MQ_CARTES.matches) return;
     document.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
@@ -117,10 +124,9 @@
   }
   let fzCartesInit = false;
 
-  // Fiche détaillée (portrait), dans #centre pour reprendre les styles des boutons, vignettes et rubans
-  let fzFicheTimer = 0;
-  function ficheOuvrir(tr) {
-    const l = fzLireLigne(tr), centre = document.getElementById('centre'); if (!centre) return;
+  // v1.80 : cadre de la fiche (créé une fois), partagé avec la page Reine (52-mobile-reine.js)
+  function ficheCadre() {
+    const centre = document.getElementById('centre'); if (!centre) return null;
     let voile = document.getElementById('fz-fiche-voile'), f = document.getElementById('fz-fiche');
     if (!f) {
       voile = document.createElement('div'); voile.id = 'fz-fiche-voile';
@@ -139,7 +145,20 @@
       // bouton « retour » du téléphone : ferme la fiche au lieu de quitter la page
       window.addEventListener('popstate', () => { if (f.classList.contains('fz-ouvert')) ficheFermer(true); });
     }
-    f.classList.toggle('fz-fiche-labo', FZ_LABO);
+    return f;
+  }
+  // v1.80 : montre la fiche (le bouton « retour » du téléphone la refermera)
+  function ficheMontrer(f) {
+    const voile = document.getElementById('fz-fiche-voile');
+    f.querySelector('.fz-fiche-corps').scrollTop = 0;
+    if (!f.classList.contains('fz-ouvert')) { try { history.pushState({ fzFiche: 1 }, ''); } catch (e) { /* historique indisponible */ } }
+    requestAnimationFrame(() => { voile.classList.add('fz-ouvert'); f.classList.add('fz-ouvert'); document.documentElement.classList.add('fz-fiche-ouverte'); });
+  }
+  // Fiche détaillée (portrait), dans #centre pour reprendre les styles des boutons, vignettes et rubans
+  let fzFicheTimer = 0;
+  function ficheOuvrir(tr) {
+    const l = fzLireLigne(tr), f = ficheCadre(); if (!f) return;
+    f.classList.toggle('fz-fiche-labo', FZ_LABO); f.classList.remove('fz-fiche-reine');
     const base = l.vers || l.niv;
     const photo = l.photo ? getComputedStyle(l.photo).backgroundImage : 'none';
     const corps = f.querySelector('.fz-fiche-corps');
@@ -214,9 +233,7 @@
     // le temps restant du chantier suit celui de la carte
     clearInterval(fzFicheTimer);
     fzFicheTimer = setInterval(() => { const a = tr.querySelector('.fz-chantier-etiq b'), b = ph.querySelector('.fz-chantier-etiq b'); if (a && b && a.textContent !== b.textContent) b.textContent = a.textContent; }, 1000);
-    corps.scrollTop = 0;
-    if (!f.classList.contains('fz-ouvert')) { try { history.pushState({ fzFiche: 1 }, ''); } catch (e) { /* historique indisponible */ } }
-    requestAnimationFrame(() => { voile.classList.add('fz-ouvert'); f.classList.add('fz-ouvert'); document.documentElement.classList.add('fz-fiche-ouverte'); });
+    ficheMontrer(f);
   }
   function ficheFermer(parRetour) {
     const f = document.getElementById('fz-fiche'), v = document.getElementById('fz-fiche-voile'); if (!f || !f.classList.contains('fz-ouvert')) return;

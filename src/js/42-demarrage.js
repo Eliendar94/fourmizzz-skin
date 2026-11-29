@@ -30,6 +30,7 @@
     if (cfg.enabled && document.querySelector('#centre span.niveau_amelioration')) { levelBadges(); setInterval(levelBadges, 1500); waitTimes(); setInterval(waitTimes, 1500); }
     if (cfg.enabled && document.querySelector('#centre :is(.photo_batiment,.photo_recherche)')) { chantiersEnCours(); setInterval(chantiersEnCours, 1000); } // v1.76 : ruban de chantier
     if (cfg.enabled && document.querySelector('#centre :is(.photo_batiment,.photo_recherche)')) { cartesMobiles(); setInterval(cartesMobiles, 1500); FZ_MQ_CARTES.addEventListener('change', cartesMobiles); } // v1.79 : cartes et fiche sur téléphone
+    if (cfg.enabled && document.querySelector('#centre .photo_unite')) { cartesReine(); setInterval(cartesReine, 1500); FZ_MQ_CARTES.addEventListener('change', cartesReine); } // v1.80 : unités de la Reine en cartes sur téléphone
     if (cfg.enabled) { boiteInfoCellules(); setInterval(boiteInfoCellules, 2000); } // v1.78 : jauges de la boîte d'info en cellules
     if (cfg.enabled) { terrainRing(); warehouseRings(); setTimeout(warehouseRings, 1500); setTimeout(warehouseRings, 4000); setInterval(warehouseRings, 2000); }
     if (cfg.enabled && document.getElementById('nbNourriture')) { productionTable(); setInterval(productionTable, 1000); }

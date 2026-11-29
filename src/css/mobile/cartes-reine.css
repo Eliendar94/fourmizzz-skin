@@ -1,0 +1,76 @@
+/* v1.80 : Reine sur téléphone — unités en cartes « photo à gauche » (tr.fz-carte.fz-carte-unite) et fiche de l'unité,
+   créées par src/js/52-mobile-reine.js sous 61em seulement. S'ajoute aux règles communes de mobile/cartes-construction.css. */
+#centre .fz-cadenas{display:none;}
+
+@media screen and (max-width:61em){
+/* photo d'unité : toute la hauteur de la carte ; grisée si l'unité est verrouillée */
+html body #centre tr.fz-carte-unite{min-height:156px;}
+html body #centre tr.fz-carte-unite .photo_unite{position:absolute!important;inset:0;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-size:cover!important;background-position:center!important;}
+html body #centre tr.fz-carte-unite.fz-u-verrou .photo_unite{filter:grayscale(.75) brightness(.7);}
+html body #centre .fz-cadenas{display:grid;place-items:center;position:absolute;top:6px;left:6px;z-index:3;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:rgba(4,10,20,.85);border:1px solid #ffb020;}
+html body #centre .fz-cadenas svg{width:13px;height:13px;fill:none;stroke:#ffb020;stroke-width:2;stroke-linecap:round;}
+/* nom : vert si débloquée, rouge sinon */
+html body #centre tr.ligneAmelioration.fz-carte.fz-u-ok h2{color:#4ade80!important;text-shadow:0 1px 3px #000,0 0 calc(8px*var(--fz-glow)) rgba(74,222,128,.6)!important;}
+html body #centre tr.ligneAmelioration.fz-carte.fz-u-verrou h2{color:#ff5d6c!important;text-shadow:0 1px 3px #000,0 0 calc(8px*var(--fz-glow)) rgba(255,93,108,.5)!important;}
+/* vignette d'armée en coin, comme la vignette de niveau des bâtiments */
+html body #centre tr.fz-carte-unite .photo_unite .fz-army-badge{left:auto!important;right:0!important;padding:3px 7px 4px 13px!important;font-size:10.5px!important;letter-spacing:.02em!important;clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px))!important;}
+
+/* colonne de droite : armée finale (champ du jeu), résumé, puis formulaire de ponte et bouton */
+html body #centre tr.fz-carte-unite > td.desciption_amelioration{padding:8px 9px 0!important;}
+html body #centre tr.ligneAmelioration.fz-carte.fz-u-ok > td.desciption_amelioration > :is(span[id^="cout_armee"],input[id^="input_cout_armee"]){display:block!important;}
+html body #centre tr.fz-carte-unite span[id^="cout_armee"]{height:auto!important;margin:0 0 5px;font:600 12.5px/1.2 "Exo 2","Segoe UI",sans-serif;color:#fff;font-variant-numeric:tabular-nums;}
+html body #centre tr.fz-carte-unite span[id^="cout_armee"]::before{content:"Armée finale ";font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#8aa0bb;}
+html body #centre tr.fz-carte-unite input[id^="input_cout_armee"]{width:100%!important;box-sizing:border-box;margin:0 0 5px;}
+html body #centre tr.fz-carte-unite.fz-u-ok .fz-carte-infos{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;}
+html body #centre tr.fz-carte-unite .fz-carte-infos small{font-size:10.5px;color:#8aa0bb;}
+html body #centre tr.fz-carte-unite .fz-ci-req{display:grid;gap:4px;margin-bottom:2px;font-size:12px;line-height:1.25;white-space:normal;}
+html body #centre tr.fz-carte-unite .fz-ci-req > span,html body #centre #fz-fiche .fz-fiche-req > span{display:flex;align-items:baseline;gap:6px;}
+html body #centre :is(tr.fz-carte-unite .fz-ci-req,#fz-fiche .fz-fiche-req) i{flex:none;width:7px;height:7px;border-radius:50%;transform:translateY(-1px);}
+html body #centre :is(tr.fz-carte-unite .fz-ci-req,#fz-fiche .fz-fiche-req) .fz-ok{color:#4ade80;} html body #centre :is(tr.fz-carte-unite .fz-ci-req,#fz-fiche .fz-fiche-req) .fz-ok i{background:#4ade80;}
+html body #centre :is(tr.fz-carte-unite .fz-ci-req,#fz-fiche .fz-fiche-req) .fz-ko{color:#ffb020;} html body #centre :is(tr.fz-carte-unite .fz-ci-req,#fz-fiche .fz-fiche-req) .fz-ko i{background:#ffb020;}
+
+html body #centre tr.ligneAmelioration.fz-carte-unite.fz-carte > td.cout_amelioration{display:flex!important;flex-direction:column;gap:6px;padding:4px 9px 9px!important;}
+html body #centre tr.ligneAmelioration.fz-carte-unite.fz-carte > td.cout_amelioration > .fz-build-wrap{order:2;}
+html body #centre tr.ligneAmelioration.fz-carte-unite.fz-carte.fz-u-ok > td.cout_amelioration > form{display:block!important;order:1;margin:0!important;}
+html body #centre tr.fz-carte-unite td.cout_amelioration form :is(table,tbody){display:block!important;width:100%!important;height:auto!important;}
+html body #centre tr.fz-carte-unite td.cout_amelioration form tr{display:block!important;}
+html body #centre tr.fz-carte-unite td.cout_amelioration form td{display:block!important;padding:0!important;border:0!important;}
+html body #centre tr.fz-carte-unite td.cout_amelioration form td.fz-hidden-td{display:none!important;}
+html body #centre tr.fz-carte-unite td.cout_amelioration form .slider{width:auto!important;margin:6px 8px 8px!important;}
+html body #centre tr.fz-carte-unite td.cout_ponte > div{margin:0 0 2px!important;}
+html body #centre tr.fz-carte-unite td.cout_ponte > div > span{gap:6px!important;font-size:12.5px;font-variant-numeric:tabular-nums;}
+html body #centre tr.fz-carte-unite td.cout_ponte > div > span img{width:15px!important;height:15px!important;flex-basis:15px!important;}
+html body #centre tr.fz-carte-unite td.cout_ponte input{max-width:100%;box-sizing:border-box;}
+/* destination : pastille sous les champs (elle était posée à gauche du bouton sur ordinateur) */
+html body #centre tr.ligneAmelioration.fz-carte-unite td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:static!important;display:inline-flex!important;width:fit-content;height:26px;margin:6px 0 0!important;padding:0 9px!important;font-size:10px!important;}
+html body #centre tr.fz-carte-unite .fz-build-wrap > .fz-build-btn.fz-ponte{height:34px!important;}
+
+/* ---------- fiche de l'unité ---------- */
+html body #centre #fz-fiche.fz-fiche-reine .fz-fiche-photo{aspect-ratio:456/300;}
+html body #centre #fz-fiche .fz-fiche-photo .fz-army-badge{position:absolute;top:0;right:0;z-index:2;padding:4px 9px 5px 15px;font:700 12px "Orbitron","Segoe UI",sans-serif;color:#fff;background:linear-gradient(180deg,rgba(6,14,28,.94),rgba(4,10,20,.9));clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px));}
+html body #centre #fz-fiche .fz-fiche-photo .fz-army-badge i{font-style:normal;margin-left:3px;color:#d98a8a;}
+html body #centre #fz-fiche .fz-fiche-photo .fz-army-badge em{font-style:normal;margin-left:3px;font-size:10.5px;color:#9ccfa8;}
+html body #centre #fz-fiche h3.fz-ko{color:#ff5d6c!important;text-shadow:0 0 calc(8px*var(--fz-glow)) rgba(255,93,108,.55)!important;}
+html body #centre #fz-fiche .fz-fiche-req{display:grid;gap:5px;font-size:13px;}
+html body #centre #fz-fiche .fz-fiche-niv td small{font:500 11px "Exo 2","Segoe UI",sans-serif;color:#8aa0bb;}
+html body #centre #fz-fiche .fz-fiche-niv td.fz-plus{color:#4ade80!important;}
+html body #centre #fz-fiche .fz-fiche-st td:first-child{font:600 13px "Exo 2","Segoe UI",sans-serif!important;color:#fff;}
+html body #centre #fz-fiche .fz-fiche-st tr.fz-st-lieu td{padding-top:4px;border-top-color:transparent;font-size:12.5px;}
+html body #centre #fz-fiche .fz-fiche-st tr.fz-st-lieu td:first-child{padding-left:12px;font-size:12px!important;color:#cfd8e6;}
+html body #centre #fz-fiche .fz-fiche-rang{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+html body #centre #fz-fiche .fz-fiche-rang span{padding:3px 8px;border:1px solid #2b4566;font-size:11.5px;color:#8aa0bb;}
+html body #centre #fz-fiche .fz-fiche-rang b{color:#4ade80;font-weight:600;}
+html body #centre #fz-fiche .fz-fiche-gros{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;}
+html body #centre #fz-fiche .fz-fiche-gros b{font:800 22px "Orbitron","Segoe UI",sans-serif;color:#fff;letter-spacing:.04em;}
+html body #centre #fz-fiche .fz-fiche-gros span{font-size:12.5px;color:#8aa0bb;}
+html body #centre #fz-fiche :is(.fz-fiche-repart,.fz-fiche-puiss){display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums;}
+html body #centre #fz-fiche .fz-fiche-repart.fz-4{grid-template-columns:repeat(4,1fr);}
+html body #centre #fz-fiche .fz-fiche-repart > div{padding:6px 2px;border:1px solid #23405f;background:rgba(4,10,20,.5);}
+html body #centre #fz-fiche .fz-fiche-repart small{display:block;margin-bottom:2px;font:700 8.5px "Orbitron","Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;}
+html body #centre #fz-fiche .fz-fiche-repart .fz-tdc small{color:#ff4d5e;} html body #centre #fz-fiche .fz-fiche-repart .fz-dome small{color:#ffb020;}
+html body #centre #fz-fiche .fz-fiche-repart .fz-loge small{color:#4ade80;} html body #centre #fz-fiche .fz-fiche-repart .fz-ailleurs small{color:#8aa0bb;}
+html body #centre #fz-fiche .fz-fiche-puiss{margin-top:8px;}
+html body #centre #fz-fiche .fz-fiche-puiss > div{padding:6px 2px;border:1px solid #23405f;}
+html body #centre #fz-fiche .fz-fiche-puiss small{display:block;font-size:10px;color:#8aa0bb;}
+html body #centre #fz-fiche .fz-fiche-puiss b{font-weight:600;color:#fff;}
+}
