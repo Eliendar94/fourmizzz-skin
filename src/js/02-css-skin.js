@@ -1,5 +1,5 @@
   // ---------- CSS du skin ----------
-  const SKIN_CSS = __CSS__('commun/socle.css', 'commun/formulaires-survols.css', 'commun/mise-en-page.css', 'laboratoire/scripts-tiers.css', 'compat/fmz-moderne.css', 'commun/infobulles.css');
+  const SKIN_CSS = __CSS__('commun/socle.css', 'commun/formulaires-survols.css', 'commun/mise-en-page.css', 'laboratoire/scripts-tiers.css', 'compat/fmz-moderne.css', 'commun/infobulles.css', 'commun/boite-info-cellules.css');
 
   const VOILE_CSS = __CSS__('commun/voile-chargement.css'); // v1.69 : pas de flash du skin d'origine au chargement
 

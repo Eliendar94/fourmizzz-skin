@@ -1,0 +1,28 @@
+/* v1.78 : boîte d'info (haut gauche) — jauges en cellules biseautées (proposition « Cellules » validée le 29/11).
+   Stocks : 12 cellules, nourriture verte, matériaux orange, rouge clignotant à partir de 90 %.
+   Terrain de chasse : 20 cellules, ouvrières à la nourriture (vert) puis aux matériaux (orange), terrain libre éteint,
+   avec la répartition en % dessous. Les jauges du jeu restent dans la page (cachées) : d'autres fonctions les relisent.
+   Tout est en <span> : le jeu met en position absolue chaque <div> de .ligne_boite_info. */
+#tableau_boite_info .jauge.fz-cel{top:18px!important;width:112px!important;height:7px!important;background:none!important;border:0!important;border-radius:0!important;overflow:visible!important;}
+#tableau_boite_info .jauge.fz-cel > div{visibility:hidden!important;}
+#tableau_boite_info .fz-cels{position:absolute;inset:0;display:flex;gap:2px;}
+#tableau_boite_info .fz-cels > span{--c:#4ade80;flex:1;position:relative;overflow:hidden;transform:skewX(-20deg);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);}
+#tableau_boite_info .fz-cel-m .fz-cels > span{--c:#ffb020;}
+#tableau_boite_info .fz-cel.fz-plein .fz-cels > span{--c:#ff4d5e;}
+#tableau_boite_info .fz-cels > span::after{content:"";position:absolute;inset:0;width:calc(var(--f,0)*100%);background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 0 calc(5px*var(--fz-glow,1)) var(--c);}
+#tableau_boite_info .fz-cels > span.fz-on{border-color:var(--c);}
+#tableau_boite_info .fz-cels > span.fz-tete::after{animation:fz-cel-clig 1.4s ease-in-out infinite;}
+#tableau_boite_info .fz-cel.fz-plein .fz-cels > span.fz-on::after{animation:fz-cel-alerte 1s ease-in-out infinite;}
+@keyframes fz-cel-clig{50%{filter:brightness(1.7);}}
+@keyframes fz-cel-alerte{50%{opacity:.4;}}
+/* répartition des ouvrières (terrain de chasse) : cellules pleines, vert puis orange, terrain libre éteint */
+#boite_info_tdc .ligne_boite_info{height:37px!important;}
+#tableau_boite_info .fz-rep .fz-cels > span{--c:#6f8aa6;}
+#tableau_boite_info .fz-rep .fz-cels > span.fz-n{--c:#4ade80;}
+#tableau_boite_info .fz-rep .fz-cels > span.fz-m{--c:#ffb020;}
+#tableau_boite_info .fz-rep .fz-cels > span:is(.fz-n,.fz-m){border-color:var(--c);--f:1;}
+#tableau_boite_info .fz-rep .fz-cels > span.fz-bord::after{animation:fz-cel-clig 1.2s ease-in-out infinite;}
+#tableau_boite_info .fz-rep-leg{position:absolute;left:0;right:0;top:10px;display:flex;justify-content:space-between;font:700 8px/1 "Orbitron","Segoe UI",sans-serif;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#tableau_boite_info .fz-rep-leg > span:first-child{color:#4ade80!important;text-shadow:0 0 4px #4ade80;}
+#tableau_boite_info .fz-rep-leg > span:last-child{color:#ffb020!important;text-shadow:0 0 4px #ffb020;}
+@media (prefers-reduced-motion:reduce){#tableau_boite_info .fz-cels > span::after{animation:none!important;}}
