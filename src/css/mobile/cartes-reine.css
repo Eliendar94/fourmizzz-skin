@@ -43,7 +43,7 @@ html body #centre tr.fz-carte-unite td.cout_ponte > div > span{gap:6px!important
 html body #centre tr.fz-carte-unite td.cout_ponte > div > span img{width:15px!important;height:15px!important;flex-basis:15px!important;}
 html body #centre tr.fz-carte-unite td.cout_ponte input{max-width:100%;box-sizing:border-box;}
 /* destination : pastille sous les champs (elle était posée à gauche du bouton sur ordinateur) */
-html body #centre tr.ligneAmelioration.fz-carte-unite td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:static!important;display:inline-flex!important;width:fit-content;height:26px;margin:6px auto 0 0!important;padding:0 9px!important;font-size:10px!important;}
+html body #centre tr.ligneAmelioration.fz-carte-unite td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:static!important;display:flex!important;width:fit-content;height:26px;margin:6px auto 0 0!important;padding:0 9px!important;font-size:10px!important;}
 html body #centre tr.fz-carte-unite .fz-build-wrap > .fz-build-btn.fz-ponte{height:34px!important;}
 
 /* pontes en cours : une ligne du jeu = un bloc de 3 lignes (unités et temps restant, garnison et fin, durée), Annuler à droite ;
