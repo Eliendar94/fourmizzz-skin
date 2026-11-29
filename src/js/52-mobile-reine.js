@@ -85,7 +85,7 @@
       const r = fzUniteT.get(tr) || u; const ligne = (cls, html) => `<span class="fz-ci fz-ci-${cls}">${FZ_ICO[cls]}<span>${html}</span></span>`;
       let h = '';
       if (!u.ok) h += `<span class="fz-ci-req">${u.req.map((q) => `<span class="${q.ok ? 'fz-ok' : 'fz-ko'}"><i></i>${q.txt.replace(/</g, '&lt;')}</span>`).join('')}</span>`;
-      h += ligne('temps', `${fzDec(r.t)} s <small>/ unité</small>`) + ligne('nour', `${fzDec(r.nour)} <small>/ unité</small>`);
+      if (!u.ok) h += ligne('temps', `${fzDec(r.t)} s <small>/ unité</small>`) + ligne('nour', `${fzDec(r.nour)} <small>/ unité</small>`); // débloquée : le formulaire du jeu les affiche
       if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
       const off = tr.querySelector('.fz-build-wrap.fz-off > .fz-build-btn'); if (off && !off.dataset.raison) off.dataset.raison = 'Prérequis manquants';
       if (!tr.dataset.fzFiche) {
