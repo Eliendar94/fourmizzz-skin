@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+=======
+/* v1.76 : Construction / Laboratoire — plus d'effet hologramme sur les photos (lignes, voile, teinte), en chantier ou non */
+#centre :is(.photo_batiment,.photo_recherche){filter:none!important;}
+#centre :is(.photo_batiment,.photo_recherche)::after{display:none!important;}
+>>>>>>> bd061c8a4a481e354ddfb1e7af04066d0c890379
 /* v1.76 : chantier en cours — ruban rayé qui défile en bas de la photo, temps restant au centre (sans les secondes),
    « File : 1/2 » en haut à gauche quand plusieurs chantiers se suivent. La vignette du niveau reste au-dessus (z-index 2). */
 #centre .fz-chantier{box-shadow:inset 0 0 0 1px rgba(255,200,58,.55)!important;}
