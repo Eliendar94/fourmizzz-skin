@@ -38,11 +38,8 @@ body,#centre,#centre td,#centre div,#centre span{font-family:"Exo 2",var(--fz-fo
 .ligneAmelioration:hover{border-color:var(--fz-accent)!important;box-shadow:0 0 calc(24px*var(--fz-glow)) color-mix(in srgb,var(--fz-accent) 35%,transparent),inset 0 0 calc(22px*var(--fz-glow)) color-mix(in srgb,var(--fz-accent) 10%,transparent)!important;}
 #menu{background:linear-gradient(180deg,rgba(10,25,45,.95),rgba(5,12,24,.95))!important;border-bottom:1px solid var(--fz-accent)!important;box-shadow:0 0 16px color-mix(in srgb,var(--fz-accent) 30%,transparent);border-radius:0!important;}
 #centre th{background:color-mix(in srgb,var(--fz-accent) 15%,transparent)!important;color:var(--fz-accent)!important;border-bottom:1px solid color-mix(in srgb,var(--fz-accent) 40%,transparent)!important;}
-/* Photos d'unités en hologramme */
-.photo_unite,.photo_batiment{position:relative;filter:var(--fz-photo-filter);}
-.photo_unite::after,.photo_batiment::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--fz-accent) 10%,transparent) 0 1px,transparent 1px 3px),linear-gradient(180deg,color-mix(in srgb,var(--fz-accent) 15%,transparent),transparent 40%,color-mix(in srgb,var(--fz-accent) 15%,transparent));
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fz-accent) 50%,transparent),inset 0 0 20px color-mix(in srgb,var(--fz-accent) 35%,transparent);}
+/* v1.77 : plus d'effet hologramme sur les photos (unités, bâtiments) : images d'origine, sans teinte ni lignes */
+.photo_unite,.photo_batiment{position:relative;}
 /* Icônes du jeu teintées */
 .mini_icone_ponte,.icone_ponte,#centre img[src*="icone_"]{filter:var(--fz-icon-filter);}
 /* Sliders */
