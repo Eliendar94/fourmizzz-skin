@@ -1,0 +1,32 @@
+/* v1.83 : boîte d'info (haut gauche) — jauges « Métal » (proposition 4 de l'aperçu du 29/11, mise à l'essai le 30/11,
+   à la place des cellules de la v1.78). Créées par boiteInfoJauges() (src/js/50-boite-info-metal.js).
+   Stocks : barre biseautée en métal 3 tons (clair / franc / sombre, comme a.fz-build-btn) avec reflet balayant ;
+   nourriture verte, matériaux orange, rouge clignotant à partir de 90 %.
+   Terrain de chasse : duel vert contre orange, éclair blanc à la frontière, terrain libre éteint, répartition en % dessous.
+   Les jauges du jeu restent dans la page (cachées) : d'autres fonctions les relisent. */
+#tableau_boite_info .jauge.fz-met{top:17px!important;width:112px!important;height:9px!important;background:none!important;border:0!important;border-radius:0!important;overflow:visible!important;}
+#tableau_boite_info .jauge.fz-met > div{visibility:hidden!important;}
+/* stocks */
+#tableau_boite_info .fz-met-barre{position:absolute;inset:0;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);background:color-mix(in srgb,var(--c) 14%,#05101c);}
+#tableau_boite_info .jauge.fz-met:not(.fz-duel){filter:drop-shadow(0 0 calc(4px*var(--fz-glow,1)) color-mix(in srgb,var(--c) 60%,transparent));}
+#tableau_boite_info .jauge.fz-met-n{--c:#4ade80;}
+#tableau_boite_info .jauge.fz-met-m{--c:#ffb020;}
+#tableau_boite_info .jauge.fz-met.fz-plein{--c:#ff4d5e;}
+#tableau_boite_info .fz-met-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*1%);overflow:hidden;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);background:linear-gradient(color-mix(in srgb,var(--c) 55%,#fff) 0%,var(--c) 55%,color-mix(in srgb,var(--c) 55%,#000) 100%);transition:width .6s;}
+#tableau_boite_info .fz-met-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%) no-repeat;background-size:60px 100%;animation:fz-met-reflet 2.6s ease-in-out infinite;}
+@keyframes fz-met-reflet{0%{background-position:-60px 0;}60%,100%{background-position:200px 0;}}
+#tableau_boite_info .fz-met.fz-plein .fz-met-fill{animation:fz-met-alerte 1s ease-in-out infinite;}
+@keyframes fz-met-alerte{50%{opacity:.45;}}
+/* répartition des ouvrières (terrain de chasse) : duel vert / orange, éclair blanc à la frontière */
+#boite_info_tdc .ligne_boite_info{height:37px!important;}
+#tableau_boite_info .jauge.fz-duel{top:18px!important;height:7px!important;}
+#tableau_boite_info .fz-duel-piste{position:absolute;inset:0;display:flex;background:color-mix(in srgb,#6f8aa6 14%,#05101c);}
+#tableau_boite_info .fz-duel-piste > .fz-dn{width:calc(var(--n,0)*1%);background:linear-gradient(90deg,color-mix(in srgb,#4ade80 40%,#000),#4ade80);box-shadow:0 0 calc(5px*var(--fz-glow,1)) rgba(74,222,128,.7);transition:width .6s;}
+#tableau_boite_info .fz-duel-piste > .fz-dm{width:calc(var(--m,0)*1%);background:linear-gradient(90deg,#ffb020,color-mix(in srgb,#ffb020 40%,#000));box-shadow:0 0 calc(5px*var(--fz-glow,1)) rgba(255,176,32,.7);transition:width .6s;}
+#tableau_boite_info .fz-eclair{position:absolute;top:-3px;bottom:-3px;left:calc(var(--n,0)*1%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px #fff,0 0 calc(10px*var(--fz-glow,1)) #fff;animation:fz-met-pulse 1.2s ease-in-out infinite;transition:left .6s;}
+#tableau_boite_info .fz-sans-eclair > .fz-eclair{display:none;}
+@keyframes fz-met-pulse{50%{box-shadow:0 0 2px #fff,0 0 4px #fff;opacity:.7;}}
+#tableau_boite_info .fz-rep-leg{position:absolute;left:0;right:0;top:11px;display:flex;justify-content:space-between;font:700 8px/1 "Orbitron","Segoe UI",sans-serif;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#tableau_boite_info .fz-rep-leg > span:first-child{color:#4ade80!important;text-shadow:0 0 4px #4ade80;}
+#tableau_boite_info .fz-rep-leg > span:last-child{color:#ffb020!important;text-shadow:0 0 4px #ffb020;}
+@media (prefers-reduced-motion:reduce){#tableau_boite_info :is(.fz-met-fill,.fz-met-fill::after,.fz-eclair){animation:none!important;}}

@@ -21,7 +21,8 @@
     mat: '<svg viewBox="0 0 24 24"><path d="M3 15l9-5 9 5-9 5z"/><path d="M3 10l9-5 9 5"/></svg>',
     nour: '<svg viewBox="0 0 24 24"><path d="M12 7c-4-3-8 0-8 5s3 9 6 9c1 0 1.5-.5 2-.5s1 .5 2 .5c3 0 6-4 6-9s-4-8-8-5z"/><path d="M12 7c0-2 1-4 3-4"/></svg>',
     ouv: '<svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><ellipse cx="12" cy="12" rx="2.5" ry="3"/><ellipse cx="12" cy="18.5" rx="3" ry="3"/><path d="M9 11L4 8M15 11l5-3M9 13l-5 2M15 13l5 2"/></svg>',
-    att: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+    att: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    stock: '<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-6h10v6M7 17h10"/></svg>' // v1.83 : entrepôt
   };
   const fzSec = (t) => { let s = 0; for (const m of String(t).matchAll(/(\d+)\s*([JjHhms])/g)) s += +m[1] * ({ j: 86400, h: 3600, m: 60, s: 1 })[m[2].toLowerCase()]; return s; };
   const fzDuree = (s, sec) => {
@@ -121,6 +122,9 @@
       const cout = (cls, v) => v && (v.n || cls !== 'ouv') ? ligne(cls, `<span${v.rouge ? ' class="fz-rouge"' : ''}>${fzCourt(v.n)}</span>`) : '';
       let h = (l.t ? ligne('temps', fzDuree(l.t)) : '') + cout('mat', l.mat) + cout('nour', l.nour) + cout('ouv', l.ouv);
       if (l.att && !l.vers) h += ligne('att', `dans ${l.att}`);
+      // v1.83 : entrepôts de nourriture et de matériaux — capacité actuelle (lue dans la description, masquée sur la carte)
+      const cap = /^entrep[oô]t de (nourriture|mat)/i.test(l.nom) && l.desc && l.desc.textContent.match(/capacit[ée] actuelle\s*:\s*([\d\s\u00a0.]+)/i);
+      if (cap) h += ligne('stock', `<span class="fz-ci-cap-${/nourr/i.test(l.nom) ? 'nour' : 'mat'}">${fzCourt(+cap[1].replace(/\D/g, ''))}</span> <small>capacité</small>`);
       if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
       const off = tr.querySelector('.fz-build-wrap.fz-off > .fz-build-btn'); if (off && off.dataset.raison !== l.raison) off.dataset.raison = l.raison;
     });
