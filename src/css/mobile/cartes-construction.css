@@ -109,9 +109,10 @@ html body #centre #fz-fiche .fz-fiche-poignee{cursor:default;}
 html body #centre #fz-fiche .fz-fiche-poignee::before{display:none;}
 html body #centre #fz-fiche .fz-fiche-pied{padding-bottom:12px;}
 }
-/* v1.83 : petit bouton d'un script tiers posé après le nom (h2 ~ button, icône fourmi : requête vers un autre outil du joueur).
+/* v1.83 : position imposée (!important) car le script tiers pose ses propres top / left / décalage en ligne, qui le faisaient sortir de la carte.
+   v1.83 : petit bouton d'un script tiers posé après le nom (h2 ~ button, icône fourmi : requête vers un autre outil du joueur).
    La v1.79 le masquait avec le reste de la description : on le remet, en haut à droite de la carte. */
 @media screen and (max-width:61em){
-html body #centre tr.ligneAmelioration.fz-carte.fz-carte.fz-carte > td.desciption_amelioration > h2 ~ button:not(.fz-desc-btn){display:inline-flex!important;align-items:center;justify-content:center;position:absolute!important;top:6px;right:6px;z-index:4;min-width:34px;min-height:30px;margin:0!important;}
+html body #centre tr.ligneAmelioration.fz-carte.fz-carte.fz-carte > td.desciption_amelioration > h2 ~ button:not(.fz-desc-btn){display:inline-flex!important;align-items:center;justify-content:center;position:absolute!important;top:6px!important;right:6px!important;left:auto!important;bottom:auto!important;transform:none!important;translate:none!important;float:none!important;box-sizing:border-box!important;z-index:4;min-width:34px;min-height:30px;max-width:calc(100% - 12px);margin:0!important;}
 html body #centre tr.ligneAmelioration.fz-carte > td.desciption_amelioration:has(> h2 ~ button:not(.fz-desc-btn)) > .fz-carte-infos{padding-right:40px;}
 }
