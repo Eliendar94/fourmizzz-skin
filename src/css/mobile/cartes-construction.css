@@ -109,3 +109,9 @@ html body #centre #fz-fiche .fz-fiche-poignee{cursor:default;}
 html body #centre #fz-fiche .fz-fiche-poignee::before{display:none;}
 html body #centre #fz-fiche .fz-fiche-pied{padding-bottom:12px;}
 }
+/* v1.83 : petit bouton d'un script tiers posé après le nom (h2 ~ button, icône fourmi : requête vers un autre outil du joueur).
+   La v1.79 le masquait avec le reste de la description : on le remet, en haut à droite de la carte. */
+@media screen and (max-width:61em){
+html body #centre tr.ligneAmelioration.fz-carte.fz-carte.fz-carte > td.desciption_amelioration > h2 ~ button:not(.fz-desc-btn){display:inline-flex!important;align-items:center;justify-content:center;position:absolute!important;top:6px;right:6px;z-index:4;min-width:34px;min-height:30px;margin:0!important;}
+html body #centre tr.ligneAmelioration.fz-carte > td.desciption_amelioration:has(> h2 ~ button:not(.fz-desc-btn)) > .fz-carte-infos{padding-right:40px;}
+}
