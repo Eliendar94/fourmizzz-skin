@@ -104,3 +104,14 @@ html body #centre #fz-fiche .fz-fiche-qte span{flex:none;font:700 10px "Orbitron
 html body #centre #fz-fiche .fz-fiche-qte input{flex:1;min-width:0;height:40px;box-sizing:border-box;margin:0;padding:0 12px;border:1px solid rgba(255,176,32,.6)!important;border-radius:2px;background:rgba(4,10,20,.8)!important;color:#fff!important;font:600 16px "Exo 2","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;text-align:right;outline:none;}
 html body #centre #fz-fiche .fz-fiche-qte input:focus{border-color:#ffc83a!important;box-shadow:0 0 calc(8px*var(--fz-glow)) rgba(255,176,32,.45);}
 html body #centre #fz-fiche .fz-fiche-qte input::placeholder{color:#5d7390;font-size:13px;}
+/* v1.83 : case de quantité sur la carte, vide avec un exemple grisé, à la place du « 1 » à toucher du jeu */
+@media screen and (max-width:61em){
+html body #centre tr.fz-carte-unite td.cout_ponte span[id^="bouton_cout_nombre"],html body #centre tr.fz-carte-unite td.cout_ponte input[id^="input_cout_nombre"]{display:none!important;}
+html body #centre tr.fz-carte-unite .fz-carte-qte{display:flex;flex-direction:column;gap:3px;margin:0 0 6px;}
+html body #centre tr.fz-carte-unite .fz-carte-qte span{flex:none;text-align:left;font:700 9px "Orbitron","Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffc83a;}
+html body #centre tr.fz-carte-unite .fz-carte-qte input{flex:1;min-width:0;width:auto!important;height:34px!important;box-sizing:border-box;margin:0;padding:0 10px;border:1px solid rgba(255,176,32,.6)!important;border-radius:2px;background:rgba(4,10,20,.8)!important;color:#fff!important;font:600 16px "Exo 2","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;text-align:right;outline:none;}
+html body #centre tr.fz-carte-unite .fz-carte-qte input:focus{border-color:#ffc83a!important;box-shadow:0 0 calc(8px*var(--fz-glow)) rgba(255,176,32,.45);}
+html body #centre tr.fz-carte-unite .fz-carte-qte input::placeholder{color:#5d7390;font-size:13px;}
+}
+/* hors téléphone (fiche ouverte sur ordinateur) la case de la carte n'existe pas ; si la fenêtre s'élargit, on la cache */
+@media screen and (min-width:61.0001em){#centre .fz-carte-qte{display:none!important;}}

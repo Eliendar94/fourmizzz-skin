@@ -39,6 +39,29 @@
       bouclier: titre(/bouclier\D*(\d+)/i), armes: titre(/armes\D*(\d+)/i)
     };
   }
+  // v1.83 : case « Quantité » vide par défaut, avec un exemple grisé (ex. 100K, 100000) qui s'efface quand on écrit.
+  // Ce que le joueur tape est recopié dans le champ « nombre » du jeu, qui recalcule lui-même durée et nourriture
+  // (son gestionnaire keyup), sans rien envoyer. « 100K », « 0,1M », « 100 000 » sont convertis en nombre entier ;
+  // case vidée = retour à 1 unité, comme à l'ouverture de la page.
+  const fzQteTexte = (t) => {
+    const s = String(t).replace(/\s/g, '').replace(',', '.'), m = s.match(/^(\d+(?:\.\d+)?)([kmg]?)$/i);
+    return m ? String(Math.round(+m[1] * ({ k: 1e3, m: 1e6, g: 1e9 }[m[2].toLowerCase()] || 1))) : s.toLowerCase();
+  };
+  function fzCaseQte(tr, cls, apres) {
+    const champ = tr.querySelector('input[id^="input_cout_nombre"]'); if (!champ) return null;
+    const q = document.createElement('label'); q.className = cls;
+    q.innerHTML = '<span>Quantité</span><input type="text" autocomplete="off" enterkeyhint="done" placeholder="ex. 100K, 100000">';
+    // reprend ce que le joueur a déjà tapé dans l'autre case (carte ↔ fiche), sinon vide
+    const inp = q.querySelector('input'), autre = tr.querySelector('.fz-carte-qte input');
+    inp.value = autre ? autre.value : '';
+    inp.addEventListener('input', () => {
+      champ.value = inp.value.trim() ? fzQteTexte(inp.value) : '1';
+      champ.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true }));
+      if (apres) apres(inp);
+    });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } }); // Entrée ne lance pas la ponte
+    return q;
+  }
   // temps de la 1re unité affiché quand le nombre vaut 1 (relu une fois, avant que le joueur ne change le nombre)
   const fzUniteT = new WeakMap();
 
@@ -93,6 +116,9 @@
       if (!u.ok) h += ligne('temps', `${fzDec(r.t)} s <small>/ unité</small>`) + ligne('nour', `${fzDec(r.nour)} <small>/ unité</small>`); // débloquée : le formulaire du jeu les affiche
       if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
       const off = tr.querySelector('.fz-build-wrap.fz-off > .fz-build-btn'); if (off && !off.dataset.raison) off.dataset.raison = 'Prérequis manquants';
+      // v1.83 : case de quantité toujours visible sur la carte (le jeu n'affiche qu'un « 1 » à toucher)
+      const bn = u.ok && tr.querySelector('td.cout_ponte span[id^="bouton_cout_nombre"]');
+      if (bn && !tr.querySelector('.fz-carte-qte')) { const q = fzCaseQte(tr, 'fz-carte-qte'); if (q) bn.parentElement.before(q); }
     });
   }
 
@@ -167,12 +193,10 @@
     };
     rendre(fzNivLire(), null);
     Promise.all([fzNivReine(), u.ouv ? null : fzLireGarnisons()]).then(([niv, garn]) => { if (f.dataset.ligne === u.nom) rendre(niv || {}, garn); });
-    // pied : bouton relais du bouton de ponte d'origine, puis (v1.81) case de quantité : ce que le joueur tape est recopié
-    // dans le champ « nombre » du jeu, qui recalcule lui-même durée et nourriture (son gestionnaire keyup), sans rien envoyer
+    // pied : bouton relais du bouton de ponte d'origine, puis (v1.81) case de quantité (fzCaseQte)
     const pied = f.querySelector('.fz-fiche-pied');
     pied.innerHTML = '<div class="fz-build-wrap fz-ponte-wrap"></div><p></p>';
     const bw = pied.firstChild, info = pied.lastChild;
-    const champ = tr.querySelector('input[id^="input_cout_nombre"]'), cache = tr.querySelector('input[id^="nombre_de_ponte"]');
     const majInfo = () => {
       const du = tr.querySelector('span[id^="cout_temps"]'), no = tr.querySelector('span[id^="cout_nourriture"]'), de = tr.querySelector('span[id^="texte_destination"]');
       info.textContent = u.ok ? `Durée ${(du ? du.textContent : '').trim()} · nourriture ${(no ? no.textContent : '').trim()}${de ? ' · vers ' + de.textContent.trim() : ''}` : 'Débloquez les prérequis pour pondre cette unité';
@@ -181,14 +205,9 @@
       const a = document.createElement('a'); a.href = '#'; a.className = 'fz-build-btn fz-ponte'; a.textContent = 'Pondre';
       a.addEventListener('click', (e) => { e.preventDefault(); u.pondre.click(); }); // relais du clic du joueur vers le bouton du jeu
       bw.appendChild(a);
-      if (champ && cache) {
-        const q = document.createElement('label'); q.className = 'fz-fiche-qte';
-        q.innerHTML = '<span>Quantité</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="ex. 20 000, 100k, 0.1M">';
-        const inp = q.querySelector('input'); inp.value = fzNb(fzNum(cache.value) || 1);
-        inp.addEventListener('input', () => { champ.value = inp.value; champ.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true })); majInfo(); });
-        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } }); // Entrée ne lance pas la ponte
-        bw.after(q);
-      }
+      // v1.83 : même case que sur la carte, vide par défaut avec un exemple grisé (plus de « 1 » à effacer)
+      const q = fzCaseQte(tr, 'fz-fiche-qte', (inp) => { majInfo(); const c = tr.querySelector('.fz-carte-qte input'); if (c) c.value = inp.value; });
+      if (q) bw.after(q);
     } else {
       const s = document.createElement('span'); s.className = 'fz-build-btn fz-disabled'; s.textContent = 'Prérequis manquants'; bw.classList.add('fz-off'); bw.appendChild(s);
     }
