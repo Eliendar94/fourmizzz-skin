@@ -1,0 +1,8 @@
+/* v1.85 : Messagerie sur téléphone — colonne de l'expéditeur masquée dans la liste (« Fourmizzz » pour les rapports,
+   pseudo du joueur, liste des participants d'un message collectif) : les vignettes Convoi / Flood / Combat / Message /
+   Message groupé suffisent, et le titre gagne un tiers de largeur. Gardée dans l'onglet « Envoyés » (destinataire),
+   repéré par la classe html.fz-msg-envoyes (src/js/53-messagerie-expediteur-mobile.js). Les noms des auteurs dans une
+   conversation ouverte (td.expe) restent affichés. Le texte reste dans la page pour les scripts tiers. */
+@media screen and (max-width:61em){
+html:not(.fz-msg-envoyes) #centre #messagerie tr.en_tete_message > td.td_participants{display:none!important;}
+}
