@@ -23,3 +23,4 @@
 #fz-arr-pop .fz-arr-tot b{margin-left:auto;}
 /* colonne vide du jeu entre « Trajet » et « Avant mon arrivée » réduite à rien (espace demandé plus serré) */
 #centre #tabMembresAlliance tr > :empty:has(+ .fz-arr-src){width:0!important;min-width:0!important;padding:0!important;}
+#centre #tabMembresAlliance td.fz-arr-fus{display:none!important;} /* v1.87 : ma ligne, une seule case sur les deux colonnes */

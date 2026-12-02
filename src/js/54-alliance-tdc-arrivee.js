@@ -59,8 +59,9 @@
     const pop = document.createElement('div');
     pop.id = 'fz-arr-pop'; pop._td = td;
     const ligne = (g, txt) => { const r = document.createElement('div'); r.className = 'fz-arr-l'; r.innerHTML = txt; return r; };
-    pop.append(ligne(null, `<b class="fz-arr-t">${d.titre}</b>`), ligne(null, `<span class="fz-arr-h">Arrivée</span> ${d.arrivee} <span class="fz-arr-r">(trajet ${d.trajet})</span>`),
-      ligne(null, `<span class="fz-arr-h">${d.depart}</span> <span class="fz-arr-r">${arrFormat(d.ref)}</span>`));
+    pop.append(ligne(null, `<b class="fz-arr-t">${d.titre}</b>`));
+    if (d.arrivee) pop.append(ligne(null, `<span class="fz-arr-h">Arrivée</span> ${d.arrivee} <span class="fz-arr-r">(trajet ${d.trajet})</span>`));
+    pop.append(ligne(null, `<span class="fz-arr-h">${d.depart}</span> <span class="fz-arr-r">${arrFormat(d.ref)}</span>`));
     d.groupes.forEach(g => {
       const r = ligne(g, `<b>${g.hh}</b> <span class="${g.signe > 0 ? 'up' : 'down'}">${g.signe > 0 ? '+' : '−'}${arrFormat(g.delta)}</span>${g.n > 1 ? ` <i>×${g.n}</i>` : ''} <span class="fz-arr-p">${arrEsc(arrPseudo(g.quoi))}</span><span class="fz-arr-r">→ ${arrFormat(g.apres)}</span>`);
       r.title = g.quoi; pop.append(r);
@@ -119,9 +120,14 @@
       });
       if (actuel == null) actuel = arrNombre(src.textContent) || null;
       const trajet = arrTrajet(tr);
-      if (trajet == null) { // pas de temps de trajet (ma propre ligne) : pas d'arrivée possible
-        arrRemplir(av, null, 0, [], null);
-        arrRemplir(ap, null, 0, [], null);
+      /* v1.87 : pas de temps de trajet (ma propre ligne, position inconnue) : pas d'arrivée possible, les deux cases
+         n'en font qu'une avec le TDC final et toutes les évolutions au clic */
+      const fusion = trajet == null;
+      if (av.colSpan !== (fusion ? 2 : 1)) av.colSpan = fusion ? 2 : 1;
+      ap.classList.toggle('fz-arr-fus', fusion);
+      if (fusion) {
+        const fin = mvts.length ? mvts[mvts.length - 1].apres : actuel;
+        arrRemplir(av, fin, actuel, mvts, mvts.length ? { titre: 'Toutes les évolutions', arrivee: null, depart: 'TDC actuel', ref: actuel, fin: 'TDC final', valeur: fin } : null);
         return;
       }
       const arrivee = new Date(now.getTime() + trajet * 60000);
