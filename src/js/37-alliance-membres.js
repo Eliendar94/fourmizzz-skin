@@ -41,6 +41,7 @@
       td.style.setProperty('color', `hsl(${Math.round(120 * (1 - k))},85%,58%)`, 'important');
       td.style.fontWeight = '600';
     });
+    splitTdcArrivee(); // v1.86 : « TDC à l'arrivée » en deux colonnes avant / après mon arrivée (54-alliance-tdc-arrivee.js)
   }
-  const MEMBERS_CSS = __CSS__('alliance/membres-tableau.css');
+  const MEMBERS_CSS = __CSS__('alliance/membres-tableau.css', 'alliance/tdc-arrivee.css');
 

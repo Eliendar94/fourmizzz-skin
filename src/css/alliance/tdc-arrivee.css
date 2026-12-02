@@ -1,0 +1,12 @@
+/* v1.86 : colonne « TDC à l'arrivée » (autre script) cachée, remplacée par « Avant / Après mon arrivée » (54-alliance-tdc-arrivee.js) */
+#centre #tabMembresAlliance .fz-arr-src{display:none!important;}
+#centre #tabMembresAlliance th.fz-arr-col{white-space:nowrap;line-height:1.15;}
+#centre #tabMembresAlliance td.fz-arr-col{text-align:center!important;vertical-align:middle;white-space:nowrap;padding:3px 6px!important;font-variant-numeric:tabular-nums;}
+#centre #tabMembresAlliance td.fz-arr-av{border-left:1px solid color-mix(in srgb,var(--fz-accent) 35%,transparent)!important;}
+#centre #tabMembresAlliance td.fz-arr-ap{border-left:1px dashed color-mix(in srgb,var(--fz-accent) 25%,transparent)!important;opacity:.8;}
+#centre #tabMembresAlliance .fz-arr-val{display:block;font-weight:700;}
+#centre #tabMembresAlliance .fz-arr-mvt{display:block;font-size:11px;line-height:1.3;}
+#centre #tabMembresAlliance .fz-arr-mvt b{font-weight:400;color:var(--fz-text);opacity:.7;}
+#centre #tabMembresAlliance .fz-arr-col .up{color:#4ade80!important;}
+#centre #tabMembresAlliance .fz-arr-col .down{color:#ff5a5a!important;}
+#centre #tabMembresAlliance .fz-arr-mvt i{font-style:normal;color:var(--fz-text);opacity:.7;}

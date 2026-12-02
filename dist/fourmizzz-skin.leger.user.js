@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin perso
 // @namespace    fourmizzz-skin
-// @version      1.85
+// @version      1.86
 // @description  Thème personnalisable pour Fourmizzz (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -1163,8 +1163,9 @@ const k = Math.max(0, Math.min(1, (min - 60) / 540));
 td.style.setProperty('color', `hsl(${Math.round(120 * (1 - k))},85%,58%)`, 'important');
 td.style.fontWeight = '600';
 });
+splitTdcArrivee();
 }
-const MEMBERS_CSS = `#centre #tabMembresAlliance tr:nth-child(even)>td{background:color-mix(in srgb,var(--fz-accent) 6%,transparent)!important}#centre #tabMembresAlliance tr:hover>td{background:color-mix(in srgb,var(--fz-accent) 12%,transparent)!important}#centre #tabMembresAlliance td.fmz-mem-arr.up{color:#4ade80!important}#centre #tabMembresAlliance td.fmz-mem-arr.down{color:#ff5a5a!important}#centre #tabMembresAlliance td.fz-traj{white-space:nowrap;font-variant-numeric:tabular-nums}#centre #tabMembresAlliance td.fz-atk-src,#centre #tabMembresAlliance td.fz-def-src{width:0!important;padding:0!important}#centre #tabMembresAlliance tr>td:nth-child(9){text-align:center!important;white-space:nowrap;padding:0 4px!important}#centre #tabMembresAlliance img.fz-def,#centre #tabMembresAlliance a.fz-atk{float:none!important;display:inline-block!important;width:18px;vertical-align:middle;margin:0!important}#centre #tabMembresAlliance .fz-tdcv{display:inline-block;width:72px;text-align:center;vertical-align:middle}#centre #tabMembresAlliance tr>td:nth-child(9):not(:has(img.fz-def))::before,#centre #tabMembresAlliance tr>td:nth-child(9):not(:has(a.fz-atk))::after{content:"";display:inline-block;width:18px}#centre #tabMembresAlliance tr:first-child th,#centre #tabMembresAlliance tr:first-child th *{color:var(--fz-accent)!important;font-family:"Exo 2","Segoe UI",sans-serif!important;font-variant:normal!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.03em!important;text-decoration:none!important;white-space:nowrap}#centre #tabMembresAlliance tr:first-child th{background:color-mix(in srgb,var(--fz-accent) 16%,transparent)!important;border-top:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent)!important;border-bottom:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent)!important;padding:6px!important}#centre #tabMembresAlliance tr:first-child th a:hover{color:#fff!important}#centre:has(#tabMembresAlliance) table.ligne_paire{display:none!important}`;
+const MEMBERS_CSS = `#centre #tabMembresAlliance tr:nth-child(even)>td{background:color-mix(in srgb,var(--fz-accent) 6%,transparent)!important}#centre #tabMembresAlliance tr:hover>td{background:color-mix(in srgb,var(--fz-accent) 12%,transparent)!important}#centre #tabMembresAlliance td.fmz-mem-arr.up{color:#4ade80!important}#centre #tabMembresAlliance td.fmz-mem-arr.down{color:#ff5a5a!important}#centre #tabMembresAlliance td.fz-traj{white-space:nowrap;font-variant-numeric:tabular-nums}#centre #tabMembresAlliance td.fz-atk-src,#centre #tabMembresAlliance td.fz-def-src{width:0!important;padding:0!important}#centre #tabMembresAlliance tr>td:nth-child(9){text-align:center!important;white-space:nowrap;padding:0 4px!important}#centre #tabMembresAlliance img.fz-def,#centre #tabMembresAlliance a.fz-atk{float:none!important;display:inline-block!important;width:18px;vertical-align:middle;margin:0!important}#centre #tabMembresAlliance .fz-tdcv{display:inline-block;width:72px;text-align:center;vertical-align:middle}#centre #tabMembresAlliance tr>td:nth-child(9):not(:has(img.fz-def))::before,#centre #tabMembresAlliance tr>td:nth-child(9):not(:has(a.fz-atk))::after{content:"";display:inline-block;width:18px}#centre #tabMembresAlliance tr:first-child th,#centre #tabMembresAlliance tr:first-child th *{color:var(--fz-accent)!important;font-family:"Exo 2","Segoe UI",sans-serif!important;font-variant:normal!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.03em!important;text-decoration:none!important;white-space:nowrap}#centre #tabMembresAlliance tr:first-child th{background:color-mix(in srgb,var(--fz-accent) 16%,transparent)!important;border-top:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent)!important;border-bottom:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent)!important;padding:6px!important}#centre #tabMembresAlliance tr:first-child th a:hover{color:#fff!important}#centre:has(#tabMembresAlliance) table.ligne_paire{display:none!important}#centre #tabMembresAlliance .fz-arr-src{display:none!important}#centre #tabMembresAlliance th.fz-arr-col{white-space:nowrap;line-height:1.15}#centre #tabMembresAlliance td.fz-arr-col{text-align:center!important;vertical-align:middle;white-space:nowrap;padding:3px 6px!important;font-variant-numeric:tabular-nums}#centre #tabMembresAlliance td.fz-arr-av{border-left:1px solid color-mix(in srgb,var(--fz-accent) 35%,transparent)!important}#centre #tabMembresAlliance td.fz-arr-ap{border-left:1px dashed color-mix(in srgb,var(--fz-accent) 25%,transparent)!important;opacity:.8}#centre #tabMembresAlliance .fz-arr-val{display:block;font-weight:700}#centre #tabMembresAlliance .fz-arr-mvt{display:block;font-size:11px;line-height:1.3}#centre #tabMembresAlliance .fz-arr-mvt b{font-weight:400;color:var(--fz-text);opacity:.7}#centre #tabMembresAlliance .fz-arr-col .up{color:#4ade80!important}#centre #tabMembresAlliance .fz-arr-col .down{color:#ff5a5a!important}#centre #tabMembresAlliance .fz-arr-mvt i{font-style:normal;color:var(--fz-text);opacity:.7}`;
 function wrapChat() {
 const c = document.getElementById('centre');
 if (!c) return;
@@ -2785,6 +2786,89 @@ const txt = el.textContent.replace(/\s+/g, ' ').trim();
 if (!txt || txt.length > 40 || /^autres$/i.test(txt)) return;
 html.classList.toggle('fz-msg-envoyes', /^envoy/i.test(txt));
 }, true);
+}
+const ARR_LIGNE = /^(\d{1,2}):(\d{2})\s*·\s*(.*?)\s*:\s*([+\-−])\s*([\d\s  ]+?)\s*→\s*([\d\s  ]+)\s*$/;
+const arrNombre = s => +String(s).replace(/[^\d]/g, '');
+const arrFormat = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const arrHeure = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+function arrTrajet(tr) {
+if (tr.dataset.fmzSec && isFinite(+tr.dataset.fmzSec)) return +tr.dataset.fmzSec / 60;
+const td = tr.querySelector('td[data-fmz-trip]') || tr.cells[10];
+if (!td) return null;
+let min = 0, vu = false;
+td.textContent.replace(/(\d+)\s*(j|h|min|m|s)(?![a-z])/g, (x, v, u) => { vu = true; min += +v * (u === 'j' ? 1440 : u === 'h' ? 60 : u === 's' ? 1 / 60 : 1); });
+return vu ? min : null;
+}
+function arrCase(tr, cls) {
+let td = tr.querySelector('td.' + cls);
+if (!td) { td = document.createElement('td'); td.className = 'fz-arr-col ' + cls; }
+return td;
+}
+function arrRemplir(td, valeur, ref, mvts, titre) {
+const sens = valeur > ref ? 'up' : valeur < ref ? 'down' : '';
+const groupes = [];
+mvts.forEach(m => {
+const g = groupes[groupes.length - 1];
+if (g && g.hh === m.hh && g.signe === m.signe && g.delta === m.delta) g.n++; else groupes.push({ ...m, n: 1 });
+});
+const html = (valeur == null ? '<span class="fz-arr-val">–</span>'
+: `<span class="fz-arr-val ${sens}">${arrFormat(valeur)}</span>`)
++ groupes.map(m => `<span class="fz-arr-mvt ${m.signe > 0 ? 'up' : 'down'}"><b>${m.hh}</b> ${m.signe > 0 ? '+' : '−'}${arrFormat(m.delta)}${m.n > 1 ? ` <i>×${m.n}</i>` : ''}</span>`).join('');
+if (td.innerHTML !== html) td.innerHTML = html;
+if (td.title !== titre) td.title = titre;
+}
+function splitTdcArrivee() {
+const t = document.getElementById('tabMembresAlliance');
+if (!t || !t.querySelector('td.fmz-mem-arr, td[data-fmz-trip]')) return;
+const head = t.rows[0];
+if (head && !head.querySelector('th.fz-arr-av')) {
+const src = [...head.cells].find(c => /arriv/i.test(c.textContent) && !c.classList.contains('fz-arr-col'));
+if (!src) return;
+const av = document.createElement('th'), ap = document.createElement('th');
+av.className = 'fz-arr-col fz-arr-av'; av.innerHTML = 'Avant<br>mon arrivée';
+ap.className = 'fz-arr-col fz-arr-ap'; ap.innerHTML = 'Après<br>mon arrivée';
+av.title = ap.title = 'Mouvements de terrain avant / après l’arrivée d’une attaque lancée maintenant (heure actuelle + temps de trajet)';
+src.classList.add('fz-arr-src'); src.after(av, ap);
+}
+const now = new Date();
+[...t.rows].forEach(tr => {
+let src = tr.querySelector('td.fmz-mem-arr');
+if (!src && head && head.querySelector('th.fz-arr-src') && tr.cells.length > 10 && tr.querySelector('td[data-fmz-trip]'))
+src = [...tr.cells].filter(c => !c.classList.contains('fz-arr-col')).pop();
+if (!src || src.tagName !== 'TD') return;
+src.classList.add('fz-arr-src');
+const av = arrCase(tr, 'fz-arr-av'), ap = arrCase(tr, 'fz-arr-ap');
+if (src.nextElementSibling !== av) src.after(av);
+if (av.nextElementSibling !== ap) av.after(ap);
+const lignes = (src.getAttribute('title') || '').split('\n');
+let actuel = null;
+const mvts = [];
+lignes.forEach(l => {
+const a = /TDC actuel\s*:\s*([\d\s  ]+)/i.exec(l);
+if (a) { actuel = arrNombre(a[1]); return; }
+const m = ARR_LIGNE.exec(l.trim());
+if (!m) return;
+const d = new Date(now); d.setHours(+m[1], +m[2], 0, 0);
+if (d < now - 30 * 60000) d.setDate(d.getDate() + 1);
+mvts.push({ d, hh: m[1].padStart(2, '0') + ':' + m[2], quoi: m[3], signe: m[4] === '+' ? 1 : -1, delta: arrNombre(m[5]), apres: arrNombre(m[6]), ligne: l.trim() });
+});
+if (actuel == null) actuel = arrNombre(src.textContent) || null;
+const trajet = arrTrajet(tr);
+if (trajet == null) {
+arrRemplir(av, null, 0, [], 'Pas de temps de trajet');
+arrRemplir(ap, null, 0, [], 'Pas de temps de trajet');
+return;
+}
+const arrivee = new Date(now.getTime() + trajet * 60000);
+const avant = mvts.filter(m => m.d <= arrivee), apres = mvts.filter(m => m.d > arrivee);
+const tdcArrivee = avant.length ? avant[avant.length - 1].apres : actuel;
+const tdcFin = apres.length ? apres[apres.length - 1].apres : tdcArrivee;
+const ent = `Arrivée d’une attaque lancée maintenant : ${arrHeure(arrivee)}`;
+arrRemplir(av, tdcArrivee, actuel, avant,
+`${ent}\nTDC actuel : ${arrFormat(actuel)}\n` + (avant.length ? avant.map(m => m.ligne).join('\n') : 'Aucun mouvement avant l’arrivée') + `\nTDC à mon arrivée : ${arrFormat(tdcArrivee)}`);
+arrRemplir(ap, apres.length ? tdcFin : null, tdcArrivee, apres,
+`${ent}\nTDC à mon arrivée : ${arrFormat(tdcArrivee)}\n` + (apres.length ? apres.map(m => m.ligne).join('\n') + `\nTDC final : ${arrFormat(tdcFin)}` : 'Aucun mouvement après l’arrivée'));
+});
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
 })();
