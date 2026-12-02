@@ -1,0 +1,9 @@
+/* v1.86 : Membres d'alliance sur téléphone, colonnes « Avant / Après mon arrivée » resserrées (en-têtes courts, chiffres plus
+   petits) ; le détail reste dans la fenêtre ouverte au toucher, calée sur la largeur de l'écran */
+@media screen and (max-width:61em){
+#centre #tabMembresAlliance th.fz-arr-col .fz-arr-long{display:none;}
+#centre #tabMembresAlliance th.fz-arr-col{padding:4px 3px!important;}
+#centre #tabMembresAlliance td.fz-arr-col{padding:2px 3px!important;font-size:12px;}
+#fz-arr-pop{min-width:0;max-width:calc(100vw - 12px);font-size:13px;padding:8px 10px;}
+#fz-arr-pop .fz-arr-l{white-space:normal;flex-wrap:wrap;column-gap:6px;row-gap:0;}
+}

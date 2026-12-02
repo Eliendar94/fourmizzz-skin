@@ -88,8 +88,8 @@
       const src = [...head.cells].find(c => /arriv/i.test(c.textContent) && !c.classList.contains('fz-arr-col'));
       if (!src) return; // colonne « TDC arrivée » pas encore ajoutée par l'autre script : on réessaie à la seconde suivante
       const av = document.createElement('th'), ap = document.createElement('th');
-      av.className = 'fz-arr-col fz-arr-av'; av.innerHTML = 'Avant<br>mon arrivée';
-      ap.className = 'fz-arr-col fz-arr-ap'; ap.innerHTML = 'Après<br>mon arrivée';
+      av.className = 'fz-arr-col fz-arr-av'; av.innerHTML = 'Avant<span class="fz-arr-long"><br>mon arrivée</span>';
+      ap.className = 'fz-arr-col fz-arr-ap'; ap.innerHTML = 'Après<span class="fz-arr-long"><br>mon arrivée</span>';
       av.title = ap.title = 'Mouvements de terrain avant / après l’arrivée d’une attaque lancée maintenant (heure actuelle + temps de trajet)';
       src.classList.add('fz-arr-src'); src.after(av, ap);
     }

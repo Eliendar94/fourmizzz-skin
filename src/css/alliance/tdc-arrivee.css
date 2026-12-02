@@ -21,3 +21,5 @@
 #fz-arr-pop .down{color:#ff5a5a;font-weight:700;}
 #fz-arr-pop .fz-arr-tot{margin-top:4px;padding-top:4px;border-top:1px solid color-mix(in srgb,var(--fz-accent) 35%,transparent);}
 #fz-arr-pop .fz-arr-tot b{margin-left:auto;}
+/* colonne vide du jeu entre « Trajet » et « Avant mon arrivée » réduite à rien (espace demandé plus serré) */
+#centre #tabMembresAlliance tr > :empty:has(+ .fz-arr-src){width:0!important;min-width:0!important;padding:0!important;}
