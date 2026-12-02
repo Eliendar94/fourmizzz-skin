@@ -29,20 +29,54 @@
     return td;
   }
 
-  // Contenu d'une colonne : TDC atteint (en grand), puis chaque mouvement « 18:25 −137 731 » en petit (détail complet en infobulle)
-  function arrRemplir(td, valeur, ref, mvts, titre) {
+  // v1.86 : la case n'affiche que le TDC atteint ; le détail (« 18:25 −137 731 GameOver ») s'ouvre au clic du joueur
+  // (une ligne par mouvement : plusieurs floods en case déformaient le tableau)
+  const arrEsc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const arrPseudo = q => { if (/chasse/i.test(q)) return 'Chasse'; const m = /(?:reçu de|envoyé à|envoyée à|de|à|par)\s+([^\s[\]]+)/i.exec(q); return m ? m[1] : q; };
+  function arrRemplir(td, valeur, ref, mvts, detail) {
     const sens = valeur > ref ? 'up' : valeur < ref ? 'down' : '';
+    const html = valeur == null ? '<span class="fz-arr-val">–</span>' : `<span class="fz-arr-val ${sens}">${arrFormat(valeur)}</span>`;
+    if (td.innerHTML !== html) td.innerHTML = html;
     // mouvements identiques à la même minute (4 retours de chasse à 18:45…) regroupés : « 18:45 +18 201 ×4 »
     const groupes = [];
     mvts.forEach(m => {
       const g = groupes[groupes.length - 1];
-      if (g && g.hh === m.hh && g.signe === m.signe && g.delta === m.delta) g.n++; else groupes.push({ ...m, n: 1 });
+      if (g && g.hh === m.hh && g.signe === m.signe && g.delta === m.delta && g.quoi === m.quoi) { g.n++; g.apres = m.apres; } else groupes.push({ ...m, n: 1 });
     });
-    const html = (valeur == null ? '<span class="fz-arr-val">–</span>'
-      : `<span class="fz-arr-val ${sens}">${arrFormat(valeur)}</span>`)
-      + groupes.map(m => `<span class="fz-arr-mvt ${m.signe > 0 ? 'up' : 'down'}"><b>${m.hh}</b> ${m.signe > 0 ? '+' : '−'}${arrFormat(m.delta)}${m.n > 1 ? ` <i>×${m.n}</i>` : ''}</span>`).join('');
-    if (td.innerHTML !== html) td.innerHTML = html;
+    td._fzArr = detail && { ...detail, groupes };
+    td.classList.toggle('fz-arr-clic', !!detail);
+    const titre = detail ? 'Cliquer pour le détail' : '';
     if (td.title !== titre) td.title = titre;
+    if (!td.dataset.fzArrClic) { td.dataset.fzArrClic = '1'; td.addEventListener('click', arrPopup); }
+  }
+
+  function arrFermer() { const p = document.getElementById('fz-arr-pop'); if (p) p.remove(); }
+  function arrPopup(ev) {
+    const td = ev.currentTarget, d = td._fzArr, old = document.getElementById('fz-arr-pop');
+    ev.stopPropagation();
+    if (old) { const meme = old._td === td; old.remove(); if (meme) return; }
+    if (!d) return;
+    const pop = document.createElement('div');
+    pop.id = 'fz-arr-pop'; pop._td = td;
+    const ligne = (g, txt) => { const r = document.createElement('div'); r.className = 'fz-arr-l'; r.innerHTML = txt; return r; };
+    pop.append(ligne(null, `<b class="fz-arr-t">${d.titre}</b>`), ligne(null, `<span class="fz-arr-h">Arrivée</span> ${d.arrivee} <span class="fz-arr-r">(trajet ${d.trajet})</span>`),
+      ligne(null, `<span class="fz-arr-h">${d.depart}</span> <span class="fz-arr-r">${arrFormat(d.ref)}</span>`));
+    d.groupes.forEach(g => {
+      const r = ligne(g, `<b>${g.hh}</b> <span class="${g.signe > 0 ? 'up' : 'down'}">${g.signe > 0 ? '+' : '−'}${arrFormat(g.delta)}</span>${g.n > 1 ? ` <i>×${g.n}</i>` : ''} <span class="fz-arr-p">${arrEsc(arrPseudo(g.quoi))}</span><span class="fz-arr-r">→ ${arrFormat(g.apres)}</span>`);
+      r.title = g.quoi; pop.append(r);
+    });
+    if (!d.groupes.length) pop.append(ligne(null, '<span class="fz-arr-r">Aucun mouvement</span>'));
+    pop.append(ligne(null, `<span class="fz-arr-h">${d.fin}</span> <b>${arrFormat(d.valeur)}</b>`));
+    pop.lastChild.classList.add('fz-arr-tot');
+    document.body.append(pop);
+    const r = td.getBoundingClientRect();
+    pop.style.left = Math.max(4, Math.min(r.left + scrollX + r.width / 2 - pop.offsetWidth / 2, document.documentElement.clientWidth + scrollX - pop.offsetWidth - 4)) + 'px';
+    pop.style.top = (r.bottom + scrollY + 4) + 'px';
+    if (!arrPopup.ecoute) { // un clic ailleurs ou Échap ferme la fenêtre
+      arrPopup.ecoute = true;
+      document.addEventListener('click', e => { const p = document.getElementById('fz-arr-pop'); if (p && !p.contains(e.target)) p.remove(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') arrFermer(); });
+    }
   }
 
   function splitTdcArrivee() {
@@ -86,18 +120,17 @@
       if (actuel == null) actuel = arrNombre(src.textContent) || null;
       const trajet = arrTrajet(tr);
       if (trajet == null) { // pas de temps de trajet (ma propre ligne) : pas d'arrivée possible
-        arrRemplir(av, null, 0, [], 'Pas de temps de trajet');
-        arrRemplir(ap, null, 0, [], 'Pas de temps de trajet');
+        arrRemplir(av, null, 0, [], null);
+        arrRemplir(ap, null, 0, [], null);
         return;
       }
       const arrivee = new Date(now.getTime() + trajet * 60000);
       const avant = mvts.filter(m => m.d <= arrivee), apres = mvts.filter(m => m.d > arrivee);
       const tdcArrivee = avant.length ? avant[avant.length - 1].apres : actuel;
       const tdcFin = apres.length ? apres[apres.length - 1].apres : tdcArrivee;
-      const ent = `Arrivée d’une attaque lancée maintenant : ${arrHeure(arrivee)}`;
-      arrRemplir(av, tdcArrivee, actuel, avant,
-        `${ent}\nTDC actuel : ${arrFormat(actuel)}\n` + (avant.length ? avant.map(m => m.ligne).join('\n') : 'Aucun mouvement avant l’arrivée') + `\nTDC à mon arrivée : ${arrFormat(tdcArrivee)}`);
+      const base = { arrivee: arrHeure(arrivee), trajet: Math.floor(trajet / 60) + 'h' + String(Math.round(trajet % 60)).padStart(2, '0') };
+      arrRemplir(av, tdcArrivee, actuel, avant, { ...base, titre: 'Avant mon arrivée', depart: 'TDC actuel', ref: actuel, fin: 'TDC à mon arrivée', valeur: tdcArrivee });
       arrRemplir(ap, apres.length ? tdcFin : null, tdcArrivee, apres,
-        `${ent}\nTDC à mon arrivée : ${arrFormat(tdcArrivee)}\n` + (apres.length ? apres.map(m => m.ligne).join('\n') + `\nTDC final : ${arrFormat(tdcFin)}` : 'Aucun mouvement après l’arrivée'));
+        apres.length ? { ...base, titre: 'Après mon arrivée', depart: 'TDC à mon arrivée', ref: tdcArrivee, fin: 'TDC final', valeur: tdcFin } : null);
     });
   }

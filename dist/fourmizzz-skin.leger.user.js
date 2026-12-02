@@ -1165,7 +1165,7 @@ td.style.fontWeight = '600';
 });
 splitTdcArrivee();
 }
-const MEMBERS_CSS = `#centre #tabMembresAlliance tr:nth-child(even)>td{background:color-mix(in srgb,var(--fz-accent) 6%,transparent)!important}#centre #tabMembresAlliance tr:hover>td{background:color-mix(in srgb,var(--fz-accent) 12%,transparent)!important}#centre #tabMembresAlliance td.fmz-mem-arr.up{color:#4ade80!important}#centre #tabMembresAlliance td.fmz-mem-arr.down{color:#ff5a5a!important}#centre #tabMembresAlliance td.fz-traj{white-space:nowrap;font-variant-numeric:tabular-nums}#centre #tabMembresAlliance td.fz-atk-src,#centre #tabMembresAlliance td.fz-def-src{width:0!important;padding:0!important}#centre #tabMembresAlliance tr>td:nth-child(9){text-align:center!important;white-space:nowrap;padding:0 4px!important}#centre #tabMembresAlliance img.fz-def,#centre #tabMembresAlliance a.fz-atk{float:none!important;display:inline-block!important;width:18px;vertical-align:middle;margin:0!important}#centre #tabMembresAlliance .fz-tdcv{display:inline-block;width:72px;text-align:center;vertical-align:middle}#centre #tabMembresAlliance tr>td:nth-child(9):not(:has(img.fz-def))::before,#centre #tabMembresAlliance tr>td:nth-child(9):not(:has(a.fz-atk))::after{content:"";display:inline-block;width:18px}#centre #tabMembresAlliance tr:first-child th,#centre #tabMembresAlliance tr:first-child th *{color:var(--fz-accent)!important;font-family:"Exo 2","Segoe UI",sans-serif!important;font-variant:normal!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.03em!important;text-decoration:none!important;white-space:nowrap}#centre #tabMembresAlliance tr:first-child th{background:color-mix(in srgb,var(--fz-accent) 16%,transparent)!important;border-top:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent)!important;border-bottom:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent)!important;padding:6px!important}#centre #tabMembresAlliance tr:first-child th a:hover{color:#fff!important}#centre:has(#tabMembresAlliance) table.ligne_paire{display:none!important}#centre #tabMembresAlliance .fz-arr-src{display:none!important}#centre #tabMembresAlliance th.fz-arr-col{white-space:nowrap;line-height:1.15}#centre #tabMembresAlliance td.fz-arr-col{text-align:center!important;vertical-align:middle;white-space:nowrap;padding:3px 6px!important;font-variant-numeric:tabular-nums}#centre #tabMembresAlliance td.fz-arr-av{border-left:1px solid color-mix(in srgb,var(--fz-accent) 35%,transparent)!important}#centre #tabMembresAlliance td.fz-arr-ap{border-left:1px dashed color-mix(in srgb,var(--fz-accent) 25%,transparent)!important;opacity:.8}#centre #tabMembresAlliance .fz-arr-val{display:block;font-weight:700}#centre #tabMembresAlliance .fz-arr-mvt{display:block;font-size:11px;line-height:1.3}#centre #tabMembresAlliance .fz-arr-mvt b{font-weight:400;color:var(--fz-text);opacity:.7}#centre #tabMembresAlliance .fz-arr-col .up{color:#4ade80!important}#centre #tabMembresAlliance .fz-arr-col .down{color:#ff5a5a!important}#centre #tabMembresAlliance .fz-arr-mvt i{font-style:normal;color:var(--fz-text);opacity:.7}`;
+const MEMBERS_CSS = `#centre #tabMembresAlliance tr:nth-child(even)>td{background:color-mix(in srgb,var(--fz-accent) 6%,transparent)!important}#centre #tabMembresAlliance tr:hover>td{background:color-mix(in srgb,var(--fz-accent) 12%,transparent)!important}#centre #tabMembresAlliance td.fmz-mem-arr.up{color:#4ade80!important}#centre #tabMembresAlliance td.fmz-mem-arr.down{color:#ff5a5a!important}#centre #tabMembresAlliance td.fz-traj{white-space:nowrap;font-variant-numeric:tabular-nums}#centre #tabMembresAlliance td.fz-atk-src,#centre #tabMembresAlliance td.fz-def-src{width:0!important;padding:0!important}#centre #tabMembresAlliance tr>td:nth-child(9){text-align:center!important;white-space:nowrap;padding:0 4px!important}#centre #tabMembresAlliance img.fz-def,#centre #tabMembresAlliance a.fz-atk{float:none!important;display:inline-block!important;width:18px;vertical-align:middle;margin:0!important}#centre #tabMembresAlliance .fz-tdcv{display:inline-block;width:72px;text-align:center;vertical-align:middle}#centre #tabMembresAlliance tr>td:nth-child(9):not(:has(img.fz-def))::before,#centre #tabMembresAlliance tr>td:nth-child(9):not(:has(a.fz-atk))::after{content:"";display:inline-block;width:18px}#centre #tabMembresAlliance tr:first-child th,#centre #tabMembresAlliance tr:first-child th *{color:var(--fz-accent)!important;font-family:"Exo 2","Segoe UI",sans-serif!important;font-variant:normal!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.03em!important;text-decoration:none!important;white-space:nowrap}#centre #tabMembresAlliance tr:first-child th{background:color-mix(in srgb,var(--fz-accent) 16%,transparent)!important;border-top:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent)!important;border-bottom:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent)!important;padding:6px!important}#centre #tabMembresAlliance tr:first-child th a:hover{color:#fff!important}#centre:has(#tabMembresAlliance) table.ligne_paire{display:none!important}#centre #tabMembresAlliance .fz-arr-src{display:none!important}#centre #tabMembresAlliance th.fz-arr-col{white-space:nowrap;line-height:1.15}#centre #tabMembresAlliance td.fz-arr-col{text-align:center!important;vertical-align:middle;white-space:nowrap;padding:3px 6px!important;font-variant-numeric:tabular-nums}#centre #tabMembresAlliance td.fz-arr-av{border-left:1px solid color-mix(in srgb,var(--fz-accent) 35%,transparent)!important}#centre #tabMembresAlliance td.fz-arr-ap{border-left:1px dashed color-mix(in srgb,var(--fz-accent) 25%,transparent)!important;opacity:.8}#centre #tabMembresAlliance td.fz-arr-clic{cursor:pointer}#centre #tabMembresAlliance td.fz-arr-clic .fz-arr-val{text-decoration:underline dotted color-mix(in srgb,currentColor 50%,transparent);text-underline-offset:3px}#centre #tabMembresAlliance .fz-arr-val{font-weight:700}#centre #tabMembresAlliance .fz-arr-col .up{color:#4ade80!important}#centre #tabMembresAlliance .fz-arr-col .down{color:#ff5a5a!important}#fz-arr-pop{position:absolute;z-index:10000;min-width:230px;max-width:420px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent);border-radius:var(--fz-radius,6px);background:linear-gradient(180deg,rgba(14,30,52,.96),rgba(8,14,28,.98));color:var(--fz-text);font:12.5px/1.6 "Exo 2","Segoe UI",sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 calc(10px * var(--fz-glow,1)) color-mix(in srgb,var(--fz-accent) 35%,transparent);font-variant-numeric:tabular-nums}#fz-arr-pop .fz-arr-l{display:flex;gap:6px;align-items:baseline;white-space:nowrap}#fz-arr-pop .fz-arr-t{font-family:Orbitron,"Exo 2",sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fz-accent);margin-bottom:2px}#fz-arr-pop .fz-arr-h{opacity:.75}#fz-arr-pop .fz-arr-r{margin-left:auto;opacity:.6;padding-left:10px}#fz-arr-pop .fz-arr-p{color:#5c9cff;font-weight:600}#fz-arr-pop i{font-style:normal;opacity:.7}#fz-arr-pop .up{color:#4ade80;font-weight:700}#fz-arr-pop .down{color:#ff5a5a;font-weight:700}#fz-arr-pop .fz-arr-tot{margin-top:4px;padding-top:4px;border-top:1px solid color-mix(in srgb,var(--fz-accent) 35%,transparent)}#fz-arr-pop .fz-arr-tot b{margin-left:auto}`;
 function wrapChat() {
 const c = document.getElementById('centre');
 if (!c) return;
@@ -2804,18 +2804,50 @@ let td = tr.querySelector('td.' + cls);
 if (!td) { td = document.createElement('td'); td.className = 'fz-arr-col ' + cls; }
 return td;
 }
-function arrRemplir(td, valeur, ref, mvts, titre) {
+const arrEsc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const arrPseudo = q => { if (/chasse/i.test(q)) return 'Chasse'; const m = /(?:reçu de|envoyé à|envoyée à|de|à|par)\s+([^\s[\]]+)/i.exec(q); return m ? m[1] : q; };
+function arrRemplir(td, valeur, ref, mvts, detail) {
 const sens = valeur > ref ? 'up' : valeur < ref ? 'down' : '';
+const html = valeur == null ? '<span class="fz-arr-val">–</span>' : `<span class="fz-arr-val ${sens}">${arrFormat(valeur)}</span>`;
+if (td.innerHTML !== html) td.innerHTML = html;
 const groupes = [];
 mvts.forEach(m => {
 const g = groupes[groupes.length - 1];
-if (g && g.hh === m.hh && g.signe === m.signe && g.delta === m.delta) g.n++; else groupes.push({ ...m, n: 1 });
+if (g && g.hh === m.hh && g.signe === m.signe && g.delta === m.delta && g.quoi === m.quoi) { g.n++; g.apres = m.apres; } else groupes.push({ ...m, n: 1 });
 });
-const html = (valeur == null ? '<span class="fz-arr-val">–</span>'
-: `<span class="fz-arr-val ${sens}">${arrFormat(valeur)}</span>`)
-+ groupes.map(m => `<span class="fz-arr-mvt ${m.signe > 0 ? 'up' : 'down'}"><b>${m.hh}</b> ${m.signe > 0 ? '+' : '−'}${arrFormat(m.delta)}${m.n > 1 ? ` <i>×${m.n}</i>` : ''}</span>`).join('');
-if (td.innerHTML !== html) td.innerHTML = html;
+td._fzArr = detail && { ...detail, groupes };
+td.classList.toggle('fz-arr-clic', !!detail);
+const titre = detail ? 'Cliquer pour le détail' : '';
 if (td.title !== titre) td.title = titre;
+if (!td.dataset.fzArrClic) { td.dataset.fzArrClic = '1'; td.addEventListener('click', arrPopup); }
+}
+function arrFermer() { const p = document.getElementById('fz-arr-pop'); if (p) p.remove(); }
+function arrPopup(ev) {
+const td = ev.currentTarget, d = td._fzArr, old = document.getElementById('fz-arr-pop');
+ev.stopPropagation();
+if (old) { const meme = old._td === td; old.remove(); if (meme) return; }
+if (!d) return;
+const pop = document.createElement('div');
+pop.id = 'fz-arr-pop'; pop._td = td;
+const ligne = (g, txt) => { const r = document.createElement('div'); r.className = 'fz-arr-l'; r.innerHTML = txt; return r; };
+pop.append(ligne(null, `<b class="fz-arr-t">${d.titre}</b>`), ligne(null, `<span class="fz-arr-h">Arrivée</span> ${d.arrivee} <span class="fz-arr-r">(trajet ${d.trajet})</span>`),
+ligne(null, `<span class="fz-arr-h">${d.depart}</span> <span class="fz-arr-r">${arrFormat(d.ref)}</span>`));
+d.groupes.forEach(g => {
+const r = ligne(g, `<b>${g.hh}</b> <span class="${g.signe > 0 ? 'up' : 'down'}">${g.signe > 0 ? '+' : '−'}${arrFormat(g.delta)}</span>${g.n > 1 ? ` <i>×${g.n}</i>` : ''} <span class="fz-arr-p">${arrEsc(arrPseudo(g.quoi))}</span><span class="fz-arr-r">→ ${arrFormat(g.apres)}</span>`);
+r.title = g.quoi; pop.append(r);
+});
+if (!d.groupes.length) pop.append(ligne(null, '<span class="fz-arr-r">Aucun mouvement</span>'));
+pop.append(ligne(null, `<span class="fz-arr-h">${d.fin}</span> <b>${arrFormat(d.valeur)}</b>`));
+pop.lastChild.classList.add('fz-arr-tot');
+document.body.append(pop);
+const r = td.getBoundingClientRect();
+pop.style.left = Math.max(4, Math.min(r.left + scrollX + r.width / 2 - pop.offsetWidth / 2, document.documentElement.clientWidth + scrollX - pop.offsetWidth - 4)) + 'px';
+pop.style.top = (r.bottom + scrollY + 4) + 'px';
+if (!arrPopup.ecoute) {
+arrPopup.ecoute = true;
+document.addEventListener('click', e => { const p = document.getElementById('fz-arr-pop'); if (p && !p.contains(e.target)) p.remove(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') arrFermer(); });
+}
 }
 function splitTdcArrivee() {
 const t = document.getElementById('tabMembresAlliance');
@@ -2855,19 +2887,18 @@ mvts.push({ d, hh: m[1].padStart(2, '0') + ':' + m[2], quoi: m[3], signe: m[4] =
 if (actuel == null) actuel = arrNombre(src.textContent) || null;
 const trajet = arrTrajet(tr);
 if (trajet == null) {
-arrRemplir(av, null, 0, [], 'Pas de temps de trajet');
-arrRemplir(ap, null, 0, [], 'Pas de temps de trajet');
+arrRemplir(av, null, 0, [], null);
+arrRemplir(ap, null, 0, [], null);
 return;
 }
 const arrivee = new Date(now.getTime() + trajet * 60000);
 const avant = mvts.filter(m => m.d <= arrivee), apres = mvts.filter(m => m.d > arrivee);
 const tdcArrivee = avant.length ? avant[avant.length - 1].apres : actuel;
 const tdcFin = apres.length ? apres[apres.length - 1].apres : tdcArrivee;
-const ent = `Arrivée d’une attaque lancée maintenant : ${arrHeure(arrivee)}`;
-arrRemplir(av, tdcArrivee, actuel, avant,
-`${ent}\nTDC actuel : ${arrFormat(actuel)}\n` + (avant.length ? avant.map(m => m.ligne).join('\n') : 'Aucun mouvement avant l’arrivée') + `\nTDC à mon arrivée : ${arrFormat(tdcArrivee)}`);
+const base = { arrivee: arrHeure(arrivee), trajet: Math.floor(trajet / 60) + 'h' + String(Math.round(trajet % 60)).padStart(2, '0') };
+arrRemplir(av, tdcArrivee, actuel, avant, { ...base, titre: 'Avant mon arrivée', depart: 'TDC actuel', ref: actuel, fin: 'TDC à mon arrivée', valeur: tdcArrivee });
 arrRemplir(ap, apres.length ? tdcFin : null, tdcArrivee, apres,
-`${ent}\nTDC à mon arrivée : ${arrFormat(tdcArrivee)}\n` + (apres.length ? apres.map(m => m.ligne).join('\n') + `\nTDC final : ${arrFormat(tdcFin)}` : 'Aucun mouvement après l’arrivée'));
+apres.length ? { ...base, titre: 'Après mon arrivée', depart: 'TDC à mon arrivée', ref: tdcArrivee, fin: 'TDC final', valeur: tdcFin } : null);
 });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
