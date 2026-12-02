@@ -1,0 +1,25 @@
+/* v1.86 : colonne « TDC à l'arrivée » (autre script) cachée, remplacée par « Avant / Après mon arrivée » (54-alliance-tdc-arrivee.js) */
+#centre #tabMembresAlliance .fz-arr-src{display:none!important;}
+#centre #tabMembresAlliance th.fz-arr-col{white-space:nowrap;line-height:1.15;}
+#centre #tabMembresAlliance td.fz-arr-col{text-align:center!important;vertical-align:middle;white-space:nowrap;padding:3px 6px!important;font-variant-numeric:tabular-nums;}
+#centre #tabMembresAlliance td.fz-arr-av{border-left:1px solid color-mix(in srgb,var(--fz-accent) 35%,transparent)!important;}
+#centre #tabMembresAlliance td.fz-arr-ap{border-left:1px dashed color-mix(in srgb,var(--fz-accent) 25%,transparent)!important;opacity:.8;}
+#centre #tabMembresAlliance td.fz-arr-clic{cursor:pointer;}
+#centre #tabMembresAlliance td.fz-arr-clic .fz-arr-val{text-decoration:underline dotted color-mix(in srgb,currentColor 50%,transparent);text-underline-offset:3px;}
+#centre #tabMembresAlliance .fz-arr-val{font-weight:700;}
+#centre #tabMembresAlliance .fz-arr-col .up{color:#4ade80!important;}
+#centre #tabMembresAlliance .fz-arr-col .down{color:#ff5a5a!important;}
+/* fenêtre de détail ouverte au clic */
+#fz-arr-pop{position:absolute;z-index:10000;min-width:230px;max-width:420px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--fz-accent) 60%,transparent);border-radius:var(--fz-radius,6px);background:linear-gradient(180deg,rgba(14,30,52,.96),rgba(8,14,28,.98));color:var(--fz-text);font:12.5px/1.6 "Exo 2","Segoe UI",sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 calc(10px * var(--fz-glow,1)) color-mix(in srgb,var(--fz-accent) 35%,transparent);font-variant-numeric:tabular-nums;}
+#fz-arr-pop .fz-arr-l{display:flex;gap:6px;align-items:baseline;white-space:nowrap;}
+#fz-arr-pop .fz-arr-t{font-family:Orbitron,"Exo 2",sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fz-accent);margin-bottom:2px;}
+#fz-arr-pop .fz-arr-h{opacity:.75;}
+#fz-arr-pop .fz-arr-r{margin-left:auto;opacity:.6;padding-left:10px;}
+#fz-arr-pop .fz-arr-p{color:#5c9cff;font-weight:600;}
+#fz-arr-pop i{font-style:normal;opacity:.7;}
+#fz-arr-pop .up{color:#4ade80;font-weight:700;}
+#fz-arr-pop .down{color:#ff5a5a;font-weight:700;}
+#fz-arr-pop .fz-arr-tot{margin-top:4px;padding-top:4px;border-top:1px solid color-mix(in srgb,var(--fz-accent) 35%,transparent);}
+#fz-arr-pop .fz-arr-tot b{margin-left:auto;}
+/* colonne vide du jeu entre « Trajet » et « Avant mon arrivée » réduite à rien (espace demandé plus serré) */
+#centre #tabMembresAlliance tr > :empty:has(+ .fz-arr-src){width:0!important;min-width:0!important;padding:0!important;}
