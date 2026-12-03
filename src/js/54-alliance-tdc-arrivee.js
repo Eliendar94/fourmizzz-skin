@@ -7,7 +7,9 @@
      On calcule l'heure à laquelle arriverait une attaque lancée maintenant (heure actuelle + temps de trajet de la ligne)
      et on range chaque mouvement dans « Avant mon arrivée » ou « Après mon arrivée ». La case d'origine est seulement
      cachée (l'autre script continue de la lire et de la remplir) ; recalcul chaque seconde avec fixMembers(). */
-  const ARR_LIGNE = /^(\d{1,2}):(\d{2})\s*·\s*(.*?)\s*:\s*([+\-−])\s*([\d\s  ]+?)\s*→\s*([\d\s  ]+)\s*$/;
+  /* v1.88 : l'heure peut manquer ou être approximative (« ~07:12 », chasses), la variation inconnue (« ? ») et le total absent :
+     ces lignes étaient ignorées (chasses manquantes chez certains joueurs). Le total manquant est recalculé de proche en proche. */
+  const ARR_LIGNE = /^(?:(~)?\s*(\d{1,2}):(\d{2})\s*·\s*)?(.*\S)\s*:\s*(?:([+\-−])\s*([\d\s\u00a0\u202f]*\d)|\?)\s*(?:→\s*([\d\s\u00a0\u202f]*\d))?\s*$/;
   const arrNombre = s => +String(s).replace(/[^\d]/g, '');
   const arrFormat = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const arrHeure = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
@@ -63,7 +65,7 @@
     if (d.arrivee) pop.append(ligne(null, `<span class="fz-arr-h">Arrivée</span> ${d.arrivee} <span class="fz-arr-r">(trajet ${d.trajet})</span>`));
     pop.append(ligne(null, `<span class="fz-arr-h">${d.depart}</span> <span class="fz-arr-r">${arrFormat(d.ref)}</span>`));
     d.groupes.forEach(g => {
-      const r = ligne(g, `<b>${g.hh}</b> <span class="${g.signe > 0 ? 'up' : 'down'}">${g.signe > 0 ? '+' : '−'}${arrFormat(g.delta)}</span>${g.n > 1 ? ` <i>×${g.n}</i>` : ''} <span class="fz-arr-p">${arrEsc(arrPseudo(g.quoi))}</span><span class="fz-arr-r">→ ${arrFormat(g.apres)}</span>`);
+      const r = ligne(g, `<b>${g.hh}</b> <span class="${g.signe > 0 ? 'up' : g.signe < 0 ? 'down' : ''}">${g.delta == null ? '?' : (g.signe > 0 ? '+' : '−') + arrFormat(g.delta)}</span>${g.n > 1 ? ` <i>×${g.n}</i>` : ''} <span class="fz-arr-p">${arrEsc(arrPseudo(g.quoi))}</span><span class="fz-arr-r">→ ${arrFormat(g.apres)}</span>`);
       r.title = g.quoi; pop.append(r);
     });
     if (!d.groupes.length) pop.append(ligne(null, '<span class="fz-arr-r">Aucun mouvement</span>'));
@@ -112,13 +114,21 @@
       lignes.forEach(l => {
         const a = /TDC actuel\s*:\s*([\d\s  ]+)/i.exec(l);
         if (a) { actuel = arrNombre(a[1]); return; }
+        if (/^TDC à l/i.test(l.trim())) return;
         const m = ARR_LIGNE.exec(l.trim());
         if (!m) return;
-        const d = new Date(now); d.setHours(+m[1], +m[2], 0, 0);
-        if (d < now - 30 * 60000) d.setDate(d.getDate() + 1); // heure déjà passée de plus de 30 min : c'est demain
-        mvts.push({ d, hh: m[1].padStart(2, '0') + ':' + m[2], quoi: m[3], signe: m[4] === '+' ? 1 : -1, delta: arrNombre(m[5]), apres: arrNombre(m[6]), ligne: l.trim() });
+        let d = null, hh = '–';
+        if (m[2]) {
+          d = new Date(now); d.setHours(+m[2], +m[3], 0, 0);
+          if (d < now - 30 * 60000) d.setDate(d.getDate() + 1); // heure déjà passée de plus de 30 min : c'est demain
+          hh = (m[1] ? '~' : '') + m[2].padStart(2, '0') + ':' + m[3];
+        }
+        mvts.push({ d, hh, quoi: m[4], signe: m[5] === '+' ? 1 : m[5] ? -1 : 0, delta: m[6] ? arrNombre(m[6]) : null, apres: m[7] ? arrNombre(m[7]) : null, ligne: l.trim() });
       });
       if (actuel == null) actuel = arrNombre(src.textContent) || null;
+      // total après chaque mouvement : celui de l'autre script, sinon le précédent ± la variation
+      let cumul = actuel || 0;
+      mvts.forEach(m => { cumul = m.apres != null ? m.apres : cumul + m.signe * (m.delta || 0); m.apres = cumul; });
       const trajet = arrTrajet(tr);
       /* v1.87 : pas de temps de trajet (ma propre ligne, position inconnue) : pas d'arrivée possible, les deux cases
          n'en font qu'une avec le TDC final et toutes les évolutions au clic */
@@ -131,9 +141,15 @@
         return;
       }
       const arrivee = new Date(now.getTime() + trajet * 60000);
-      const avant = mvts.filter(m => m.d <= arrivee), apres = mvts.filter(m => m.d > arrivee);
-      const tdcArrivee = avant.length ? avant[avant.length - 1].apres : actuel;
-      const tdcFin = apres.length ? apres[apres.length - 1].apres : tdcArrivee;
+      const avant = mvts.filter(m => !m.d || m.d <= arrivee), apres = mvts.filter(m => m.d && m.d > arrivee); // sans heure : compté avant
+      // v1.88 : totaux refaits colonne par colonne (un mouvement sans heure, listé en dernier par l'autre script, compte avant
+      // l'arrivée) ; une variation inconnue (« ? ») garde le total donné par l'autre script
+      let c = actuel || 0;
+      const cumuler = l => l.forEach(m => { c = m.delta == null ? (m.apres ?? c) : Math.max(0, c + m.signe * m.delta); m.apres = c; });
+      cumuler(avant);
+      const tdcArrivee = c;
+      cumuler(apres);
+      const tdcFin = c;
       const base = { arrivee: arrHeure(arrivee), trajet: Math.floor(trajet / 60) + 'h' + String(Math.round(trajet % 60)).padStart(2, '0') };
       arrRemplir(av, tdcArrivee, actuel, avant, { ...base, titre: 'Avant mon arrivée', depart: 'TDC actuel', ref: actuel, fin: 'TDC à mon arrivée', valeur: tdcArrivee });
       arrRemplir(ap, apres.length ? tdcFin : null, tdcArrivee, apres,

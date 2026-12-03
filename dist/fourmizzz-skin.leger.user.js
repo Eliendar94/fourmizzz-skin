@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin perso
 // @namespace    fourmizzz-skin
-// @version      1.87
+// @version      1.88
 // @description  Thème personnalisable pour Fourmizzz (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -2787,7 +2787,7 @@ if (!txt || txt.length > 40 || /^autres$/i.test(txt)) return;
 html.classList.toggle('fz-msg-envoyes', /^envoy/i.test(txt));
 }, true);
 }
-const ARR_LIGNE = /^(\d{1,2}):(\d{2})\s*·\s*(.*?)\s*:\s*([+\-−])\s*([\d\s  ]+?)\s*→\s*([\d\s  ]+)\s*$/;
+const ARR_LIGNE = /^(?:(~)?\s*(\d{1,2}):(\d{2})\s*·\s*)?(.*\S)\s*:\s*(?:([+\-−])\s*([\d\s\u00a0\u202f]*\d)|\?)\s*(?:→\s*([\d\s\u00a0\u202f]*\d))?\s*$/;
 const arrNombre = s => +String(s).replace(/[^\d]/g, '');
 const arrFormat = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const arrHeure = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
@@ -2834,7 +2834,7 @@ pop.append(ligne(null, `<b class="fz-arr-t">${d.titre}</b>`));
 if (d.arrivee) pop.append(ligne(null, `<span class="fz-arr-h">Arrivée</span> ${d.arrivee} <span class="fz-arr-r">(trajet ${d.trajet})</span>`));
 pop.append(ligne(null, `<span class="fz-arr-h">${d.depart}</span> <span class="fz-arr-r">${arrFormat(d.ref)}</span>`));
 d.groupes.forEach(g => {
-const r = ligne(g, `<b>${g.hh}</b> <span class="${g.signe > 0 ? 'up' : 'down'}">${g.signe > 0 ? '+' : '−'}${arrFormat(g.delta)}</span>${g.n > 1 ? ` <i>×${g.n}</i>` : ''} <span class="fz-arr-p">${arrEsc(arrPseudo(g.quoi))}</span><span class="fz-arr-r">→ ${arrFormat(g.apres)}</span>`);
+const r = ligne(g, `<b>${g.hh}</b> <span class="${g.signe > 0 ? 'up' : g.signe < 0 ? 'down' : ''}">${g.delta == null ? '?' : (g.signe > 0 ? '+' : '−') + arrFormat(g.delta)}</span>${g.n > 1 ? ` <i>×${g.n}</i>` : ''} <span class="fz-arr-p">${arrEsc(arrPseudo(g.quoi))}</span><span class="fz-arr-r">→ ${arrFormat(g.apres)}</span>`);
 r.title = g.quoi; pop.append(r);
 });
 if (!d.groupes.length) pop.append(ligne(null, '<span class="fz-arr-r">Aucun mouvement</span>'));
@@ -2879,13 +2879,20 @@ const mvts = [];
 lignes.forEach(l => {
 const a = /TDC actuel\s*:\s*([\d\s  ]+)/i.exec(l);
 if (a) { actuel = arrNombre(a[1]); return; }
+if (/^TDC à l/i.test(l.trim())) return;
 const m = ARR_LIGNE.exec(l.trim());
 if (!m) return;
-const d = new Date(now); d.setHours(+m[1], +m[2], 0, 0);
+let d = null, hh = '–';
+if (m[2]) {
+d = new Date(now); d.setHours(+m[2], +m[3], 0, 0);
 if (d < now - 30 * 60000) d.setDate(d.getDate() + 1);
-mvts.push({ d, hh: m[1].padStart(2, '0') + ':' + m[2], quoi: m[3], signe: m[4] === '+' ? 1 : -1, delta: arrNombre(m[5]), apres: arrNombre(m[6]), ligne: l.trim() });
+hh = (m[1] ? '~' : '') + m[2].padStart(2, '0') + ':' + m[3];
+}
+mvts.push({ d, hh, quoi: m[4], signe: m[5] === '+' ? 1 : m[5] ? -1 : 0, delta: m[6] ? arrNombre(m[6]) : null, apres: m[7] ? arrNombre(m[7]) : null, ligne: l.trim() });
 });
 if (actuel == null) actuel = arrNombre(src.textContent) || null;
+let cumul = actuel || 0;
+mvts.forEach(m => { cumul = m.apres != null ? m.apres : cumul + m.signe * (m.delta || 0); m.apres = cumul; });
 const trajet = arrTrajet(tr);
 const fusion = trajet == null;
 if (av.colSpan !== (fusion ? 2 : 1)) av.colSpan = fusion ? 2 : 1;
@@ -2896,9 +2903,13 @@ arrRemplir(av, fin, actuel, mvts, mvts.length ? { titre: 'Toutes les évolutions
 return;
 }
 const arrivee = new Date(now.getTime() + trajet * 60000);
-const avant = mvts.filter(m => m.d <= arrivee), apres = mvts.filter(m => m.d > arrivee);
-const tdcArrivee = avant.length ? avant[avant.length - 1].apres : actuel;
-const tdcFin = apres.length ? apres[apres.length - 1].apres : tdcArrivee;
+const avant = mvts.filter(m => !m.d || m.d <= arrivee), apres = mvts.filter(m => m.d && m.d > arrivee);
+let c = actuel || 0;
+const cumuler = l => l.forEach(m => { c = m.delta == null ? (m.apres ?? c) : Math.max(0, c + m.signe * m.delta); m.apres = c; });
+cumuler(avant);
+const tdcArrivee = c;
+cumuler(apres);
+const tdcFin = c;
 const base = { arrivee: arrHeure(arrivee), trajet: Math.floor(trajet / 60) + 'h' + String(Math.round(trajet % 60)).padStart(2, '0') };
 arrRemplir(av, tdcArrivee, actuel, avant, { ...base, titre: 'Avant mon arrivée', depart: 'TDC actuel', ref: actuel, fin: 'TDC à mon arrivée', valeur: tdcArrivee });
 arrRemplir(ap, apres.length ? tdcFin : null, tdcArrivee, apres,
