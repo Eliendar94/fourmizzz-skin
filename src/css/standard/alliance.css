@@ -41,3 +41,7 @@ html.fz-cache-tf #centre #tabMembresAlliance .fz-col-tf{display:none!important;}
 /* message collectif : boîte de smileys sous « Objet » */
 #centre form:has(#message_collectif) .tousLesSmiley.fz-smiley-box{margin:0 0 8px!important;padding:4px 6px;border:1px solid var(--fzs-bord2);background:var(--fzs-clair);}
 #centre .boiteMessagerie [id^="listeSmiley"] img{vertical-align:middle!important;}
+/* v1.93 : lignes des membres hors de portée — le script fmz-moderne les rend transparentes, ce qui délave les couleurs
+   (rôles, pseudos, trajets) sur le fond beige ; elles retrouvent leurs couleurs pleines. Le bouton « Flood » grisé
+   continue d'indiquer qu'un membre est hors de portée. */
+html body #centre #tabMembresAlliance tr,html body #centre #tabMembresAlliance tr > td{opacity:1!important;filter:none!important;}
