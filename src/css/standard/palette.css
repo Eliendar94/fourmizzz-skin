@@ -7,6 +7,9 @@
 #centre .fz-build-wrap[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:50%;right:calc(100% + 10px);transform:translateY(-50%);z-index:60;white-space:nowrap;padding:3px 8px;font-size:.8em;font-weight:normal;color:#000;background:var(--fzs-fond);border:1px solid var(--fzs-bord);box-shadow:0 0 7px #000;pointer-events:none;}
 /* noms d'unités aux couleurs de la page Stat (assombries par couleursLisibles(), src/standard/js/55-couleurs-lisibles.js) */
 #centre .fz-unit,#centre .fz-unit-qty{font-weight:bold;}
+/* v1.98 : unités aux couleurs d'origine du jeu (page Stat) — souvent claires (jaunes, cyans, verts pâles) — détachées du fond
+   beige par un fin liseré brun foncé (choix C du joueur, étendu à toutes les unités) */
+#centre :is(.fz-unit,.fz-unit-qty),#centre :is(.fz-unit,.fz-unit-qty) *{text-shadow:0 0 1px #3a2c00,0 0 1px #3a2c00,0 0 1px #3a2c00;}
 /* éléments d'origine masqués par le skin (leur texte reste dans la page pour les autres scripts) */
 #centre td.fz-hidden-td,#centre .fz-build-wrap.fz-hidden,#centre .ppApres.fz-pp-hidden,#centre .fz-hidden-p{display:none!important;}
 #centre input.fz-hidden-input:not(#fz-none):not(#fz-none2){display:none!important;}
