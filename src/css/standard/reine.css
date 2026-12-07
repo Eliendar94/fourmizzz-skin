@@ -89,3 +89,8 @@ html body #centre .fzs-infos *{font-size:inherit;}
 #centre .fzs-livraison small{display:block;color:var(--fzs-doux);font-size:11px!important;}
 #centre .fzs-ponte small{color:var(--fzs-doux);font-size:11px!important;}
 }
+
+/* v1.90 : Compte + — total cliquable du jeu déplacé dans l'encart Armée (src/standard/js/56-reine-panneaux.js) */
+html body #centre .fzs-cplus span[id^="cout_armee"]{height:auto!important;padding:0 5px;margin-left:-5px;border-radius:4px;cursor:pointer;border-bottom:1px dashed var(--fzs-bord2);}
+html body #centre .fzs-cplus span[id^="cout_armee"]:hover{background:var(--fzs-panneau);}
+html body #centre .fzs-cplus input[id^="input_cout_armee"]{width:100px!important;height:22px!important;font-size:14px!important;font-weight:bold;}

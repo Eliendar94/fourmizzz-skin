@@ -32,7 +32,7 @@
     const somme = g ? (g[1] || 0) + (g[2] || 0) + (g[3] || 0) : 0;
     const total = u.compteplus ? u.armee : garn ? somme : null;
     let h = `<div class="fzs-bloc fzs-armee"><b class="fzs-titre">${u.compteplus ? 'Armée totale' : 'Armée'}</b>
-      <div class="fzs-total">${total === null ? '…' : fzNb(total)}</div>`;
+      ${u.compteplus && tr.querySelector('span[id^="cout_armee"]') ? '<div class="fzs-total fzs-cplus"></div>' : `<div class="fzs-total">${total === null ? '…' : fzNb(total)}</div>`}`;
     if (!u.ouv && garn) h += `<div class="fzs-repart"><span class="fzs-tdc">TdC <b>${fzNb((g && g[1]) || 0)}</b></span><span class="fzs-dome">Dôme <b>${fzNb((g && g[2]) || 0)}</b></span><span class="fzs-loge">Loge <b>${fzNb((g && g[3]) || 0)}</b></span></div>`;
     if (!u.ouv && total && u.bonus) h += `<div class="fzs-puiss">Vie <b>${fzCourt(total * u.bonus[0])}</b> · Attaque <b>${fzCourt(total * u.bonus[1])}</b> · Défense <b>${fzCourt(total * u.bonus[2])}</b></div>`;
     h += '</div>';
@@ -78,7 +78,14 @@
         ref.after(box);
       }
       const html = fzsPanneauHtml(tr, niv || {}, garn, conv);
-      if (box.dataset.html !== html) { box.innerHTML = html; box.dataset.html = html; }
+      if (box.dataset.html !== html) {
+        box.querySelectorAll('.fzs-cplus > *').forEach((el) => box.before(el)); // les éléments du jeu ne doivent pas disparaître avec l'ancien contenu
+        box.innerHTML = html; box.dataset.html = html;
+      }
+      // v1.90 : Compte + — le total cliquable du jeu (span « cout_armeeN » + son champ : le joueur y tape l'armée voulue, le jeu
+      // en déduit le nombre à pondre) est déplacé dans l'encart Armée ; ce sont les éléments d'origine, gestionnaires du jeu compris.
+      const cplus = box.querySelector('.fzs-cplus');
+      if (cplus) td.querySelectorAll('span[id^="cout_armee"], input[id^="input_cout_armee"]').forEach((el) => { if (el.parentElement !== cplus) cplus.appendChild(el); });
     });
     if (!fzsPanneauxDonnees && lignes.length) {
       fzsPanneauxDonnees = [fzNivLire(), null, null];
