@@ -82,5 +82,10 @@ html body #centre .fzs-infos *{font-size:inherit;}
 #centre .fzs-ponte :is(th,td):first-child{padding-left:0;text-align:left;}
 #centre .fzs-ponte th{font-weight:normal;color:var(--fzs-doux);}
 #centre .fzs-ponte tr.fzs-actuel td{font-weight:bold;}
+/* v1.90 : encart Livraisons (ouvrières) */
+#centre .fzs-livraison table{border-collapse:collapse;font-variant-numeric:tabular-nums;}
+#centre .fzs-livraison td{padding:0;white-space:nowrap;}
+#centre .fzs-livraison td+td{padding-left:12px;text-align:right;font-weight:bold;color:var(--fzs-vert);}
+#centre .fzs-livraison small{display:block;color:var(--fzs-doux);font-size:11px!important;}
 #centre .fzs-ponte small{color:var(--fzs-doux);font-size:11px!important;}
 }

@@ -4,10 +4,28 @@
   //  • Armée : total (Compte + : armée totale ; sinon garnisons lues en GET sur la page Armée), répartition TdC / Dôme / Loge
   //    et puissance totale (vie, attaque, défense avec bonus) ;
   //  • Ponte sur 24 h : unités pondues et nourriture au TDP actuel, à TDP+1 et TDP+2 (même calcul que la fiche,
-  //    src/js/52-mobile-reine.js : temps par unité = temps de base × 0,9^TDP).
+  //    src/js/52-mobile-reine.js : temps par unité = temps de base × 0,9^TDP) ;
+  //  • v1.90, ouvrières seulement : Livraisons, capacité d'un convoi sans découvrir le TdC et avec 100 % des ouvrières
+  //    (même calcul que la page Convois, src/js/15-convois-capacite.js ; données lues en GET sur commerce.php, gardées 10 min).
   // Les données viennent des fonctions de 51 / 52 (fzLireUnite, fzUniteT, fzNivReine, fzLireGarnisons : lectures en GET,
   // gardées une heure). Rien n'est envoyé au jeu. Sur téléphone (cartes), rien n'est ajouté.
-  function fzsPanneauHtml(tr, niv, garn) {
+  // v1.90 : ouvrières, terrain de chasse et bonus de l'Étable à pucerons, lus sur la page Convois (GET, cache 10 min)
+  let fzsConvoiP = null;
+  function fzsLireConvoi() {
+    if (fzsConvoiP) return fzsConvoiP;
+    try { const c = JSON.parse(localStorage.fzsConvoi || 'null'); if (c && Date.now() - c.t < 600e3) return (fzsConvoiP = Promise.resolve(c)); } catch (e) { /* cache illisible */ }
+    fzsConvoiP = fetch('/commerce.php', { credentials: 'same-origin' }).then((r) => r.text()).then((h) => {
+      const d = new DOMParser().parseFromString(h, 'text/html');
+      const v = (id) => { const e = d.getElementById(id); return e ? Math.floor(parseFloat(e.textContent)) || 0 : null; };
+      let bonus = 0; for (const sc of d.querySelectorAll('script')) { const m = sc.textContent.match(/function\s+maj_input_convoi[\s\S]*?var\s+bonus\s*=\s*(\d+(?:\.\d+)?)/); if (m) { bonus = parseFloat(m[1]); break; } }
+      const c = { t: Date.now(), tot: v('nb_ouvrieres'), tdc: v('quantite_tdc'), bonus };
+      if (c.tot === null) return null;
+      try { localStorage.fzsConvoi = JSON.stringify(c); } catch (e) { /* stockage plein */ }
+      return c;
+    }).catch(() => null);
+    return fzsConvoiP;
+  }
+  function fzsPanneauHtml(tr, niv, garn, conv) {
     const u = fzLireUnite(tr), r = fzUniteT.get(tr) || { t: u.t, nour: u.nour };
     // ---- armée ----
     const g = (garn && garn.g && garn.g[u.type]) || null;
@@ -33,13 +51,24 @@
       }
       h += '</table></div>';
     }
+    // ---- livraisons (ouvrières) ----
+    if (u.ouv) {
+      h += '<div class="fzs-bloc fzs-livraison"><b class="fzs-titre">Livraisons</b>';
+      if (conv) {
+        const cap = 10 * (1 + 0.05 * conv.bonus), dispo = Math.max(0, conv.tot - Math.min(conv.tot, conv.tdc));
+        h += `<table><tr><td>Sans découvrir le TdC</td><td>${fzNb(Math.floor(dispo * cap))}</td></tr>
+          <tr><td>Avec 100 % des ouvrières</td><td>${fzNb(Math.floor(conv.tot * cap))}</td></tr></table>
+          <small title="${fzNb(conv.tot)} ouvrières, dont ${fzNb(Math.min(conv.tot, conv.tdc))} sur le terrain de chasse · Étable à pucerons niveau ${conv.bonus}">${fzNb(dispo)} libres · ${cap.toLocaleString('fr-FR')} par ouvrière</small>`;
+      } else h += '<div class="fzs-total">…</div>';
+      h += '</div>';
+    }
     return h;
   }
-  let fzsPanneauxDonnees = null; // [niveaux, garnisons] une fois lus
+  let fzsPanneauxDonnees = null; // [niveaux, garnisons, convois] une fois lus
   function reinePanneaux() {
     if (FZ_MQ_CARTES.matches) return; // téléphone : cartes, pas d'encarts
     const lignes = [...document.querySelectorAll('#centre tr.ligneAmelioration')].filter((tr) => tr.querySelector('.photo_unite'));
-    const [niv, garn] = fzsPanneauxDonnees || [fzNivLire(), null];
+    const [niv, garn, conv] = fzsPanneauxDonnees || [fzNivLire(), null, null];
     lignes.forEach((tr) => {
       const td = tr.querySelector('td.desciption_amelioration'); if (!td || !td.querySelector('h2')) return;
       let box = td.querySelector(':scope > .fzs-infos');
@@ -48,11 +77,11 @@
         const ref = td.querySelector(':scope > input[id^="input_cout_armee"]') || td.querySelector(':scope > span[id^="cout_armee"]') || td.querySelector('h2');
         ref.after(box);
       }
-      const html = fzsPanneauHtml(tr, niv || {}, garn);
+      const html = fzsPanneauHtml(tr, niv || {}, garn, conv);
       if (box.dataset.html !== html) { box.innerHTML = html; box.dataset.html = html; }
     });
     if (!fzsPanneauxDonnees && lignes.length) {
-      fzsPanneauxDonnees = [fzNivLire(), null];
-      Promise.all([fzNivReine(), fzLireGarnisons()]).then(([n, g]) => { fzsPanneauxDonnees = [n || {}, g]; reinePanneaux(); });
+      fzsPanneauxDonnees = [fzNivLire(), null, null];
+      Promise.all([fzNivReine(), fzLireGarnisons(), fzsLireConvoi()]).then(([n, g, c]) => { fzsPanneauxDonnees = [n || {}, g, c]; reinePanneaux(); });
     }
   }
