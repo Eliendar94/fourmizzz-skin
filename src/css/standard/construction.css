@@ -30,3 +30,9 @@
 html body #centre tr.ligneAmelioration:has(.photo_batiment){--fzs-zone:#14a454;}
 html body #centre tr.ligneAmelioration:has(.photo_recherche){--fzs-zone:#8b3fe6;}
 }
+/* v1.92 : sur ordinateur, ruban de chantier plus haut et centré verticalement sur l'image, étiquette plus lisible */
+@media screen and (min-width:61.0625em){
+html body #centre .fz-chantier-ruban{top:50%;bottom:auto;height:26px;transform:translateY(-50%);background:repeating-linear-gradient(-45deg,#ffc83a 0 11px,#2b2416 11px 22px);border-block:2px solid #8a6a10;box-shadow:0 1px 4px rgba(0,0,0,.45);}
+html body #centre .fz-chantier-etiq{top:50%;bottom:auto;height:22px;transform:translate(-50%,-50%);gap:6px;padding:0 9px;font-size:11px;line-height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25);}
+html body #centre .fz-chantier-etiq b{font-size:13px;}
+}

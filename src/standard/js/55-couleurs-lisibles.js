@@ -5,6 +5,16 @@
   // et trop claire est ramenée à la même luminosité (même teinte, même priorité !important) : verts, jaunes et cyans
   // deviennent lisibles et s'harmonisent avec le vert du jeu (#0d7405). Les gris (peu saturés) ne sont pas touchés.
   const FZS_LUM_MAX = 0.30; // luminosité HSL maximale (0-1)
+  // v1.92 : au lieu d'assombrir la teinte (verts et jaunes devenaient ternes, kaki ou olive), elle est remplacée par la couleur
+  // franche correspondante de la palette du jeu (design7.css : rouge #c5130f, orange #b35c00, vert #0d7405, bleu #1e58b8),
+  // complétée de quelques tons de même force ; entre deux repères, mélange des deux (dégradé vert → rouge du temps de trajet).
+  const FZS_REPERES = [[0, [197, 19, 15]], [30, [179, 92, 0]], [55, [170, 105, 0]], [90, [95, 125, 0]], [120, [13, 116, 5]],
+    [175, [0, 115, 110]], [215, [30, 88, 184]], [270, [100, 40, 180]], [320, [170, 20, 120]], [360, [197, 19, 15]]];
+  function fzsTeinteJeu(h) {
+    let i = 0; while (i < FZS_REPERES.length - 2 && FZS_REPERES[i + 1][0] <= h) i++;
+    const [h0, a] = FZS_REPERES[i], [h1, b] = FZS_REPERES[i + 1], k = (h - h0) / (h1 - h0);
+    return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(', ')})`;
+  }
   function couleursLisibles() {
     document.querySelectorAll('#centre [style*="color"], #fz-arr-pop [style*="color"]').forEach((el) => {
       const c = el.style.color; if (!c || el.dataset.fzsCouleur === c) return;
@@ -16,7 +26,7 @@
       let h = 0;
       if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
       h = Math.round(h * 60 + 360) % 360;
-      el.style.setProperty('color', `hsl(${h},${Math.round(Math.min(s, 0.9) * 100)}%,${FZS_LUM_MAX * 100}%)`, el.style.getPropertyPriority('color'));
+      el.style.setProperty('color', fzsTeinteJeu(h), el.style.getPropertyPriority('color'));
       el.dataset.fzsCouleur = el.style.color;
     });
   }
