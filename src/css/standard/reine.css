@@ -94,3 +94,12 @@ html body #centre .fzs-infos *{font-size:inherit;}
 html body #centre .fzs-cplus span[id^="cout_armee"]{height:auto!important;padding:0 5px;margin-left:-5px;border-radius:4px;cursor:pointer;border-bottom:1px dashed var(--fzs-bord2);}
 html body #centre .fzs-cplus span[id^="cout_armee"]:hover{background:var(--fzs-panneau);}
 html body #centre .fzs-cplus input[id^="input_cout_armee"]{width:100px!important;height:22px!important;font-size:14px!important;font-weight:bold;}
+
+/* v1.91 : Reine sur ordinateur — tableau des unités centré ; curseur (glissière jQuery du jeu) masqué, le nombre se change
+   toujours en cliquant sur les valeurs (fourmi, sablier, pomme) ou sur le total du Compte + ; Pondre et valeurs alignés à gauche */
+@media screen and (min-width:61.0625em){
+html body #centre > table:has(> tbody > tr.ligneAmelioration){margin-left:auto!important;margin-right:auto!important;}
+html body #centre td.cout_amelioration tr:has(> td > div.slider){display:none!important;}
+html body #centre td.cout_amelioration table:has(div.slider){height:auto!important;}
+html body #centre td.cout_ponte{padding:4px 0 0 4px!important;}
+}
