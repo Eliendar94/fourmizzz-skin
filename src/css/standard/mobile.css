@@ -19,6 +19,8 @@ html body #centre #fz-fiche .fz-fiche-niv :is(td:first-child,tr.fz-prochain td){
 html body #centre #fz-fiche .fz-fiche-pas{border:2px solid var(--fzs-bord2);background:linear-gradient(#e4d091,#ccb879);color:#000;clip-path:none;border-radius:6px;}
 html body #centre #fz-fiche .fz-fiche-simu-val b{color:#000;}
 html body #centre #fz-fiche .fz-fiche-pied{background:var(--fzs-alt);border-top:1px solid var(--fzs-bord);}
+html body #centre #fz-fiche .fz-fiche-pied .fz-build-btn{justify-content:flex-start!important;padding:0 14px 0 6px!important;border-radius:22px!important;font-size:14px!important;}
+html body #centre #fz-fiche .fz-fiche-pied .fz-build-btn::before{width:34px;height:34px;font-size:17px;}
 html body #centre :is(.fz-carte-infos,#fz-fiche) .fz-rouge{color:var(--fzs-rouge)!important;}
 /* fiche de l'unité (Reine) */
 html body #centre #fz-fiche :is(.fz-fiche-st td:first-child,.fz-fiche-gros b,.fz-fiche-puiss b){color:#000;}
@@ -51,7 +53,7 @@ html body #centre .fz-carte-infos{font-family:Verdana,sans-serif!important;color
 html body #centre .fz-ci-temps svg{stroke:var(--fzs-bleu);} html body #centre .fz-ci-mat svg{stroke:#8a4b00;}
 html body #centre .fz-ci-nour svg{stroke:var(--fzs-vert);} html body #centre .fz-ci-ouv svg{stroke:var(--fzs-doux);}
 html body #centre .fz-ci-att,html body #centre .fz-ci-att svg{color:var(--fzs-orange);stroke:var(--fzs-orange);}
-html body #centre tr.fz-carte .fz-build-wrap > .fz-build-btn{font-size:12px!important;letter-spacing:normal!important;}
+html body #centre tr.fz-carte .fz-build-wrap > .fz-build-btn{font-size:12px!important;letter-spacing:normal!important;justify-content:flex-start!important;padding:0 10px 0 4px!important;border-radius:17px!important;}
 html body #centre tr.fz-carte .fz-lvls.fz-lvls-photo .fz-lvl{clip-path:none!important;}
 html body #centre tr.fz-carte-unite span[id^="cout_armee"]{font-family:Verdana,sans-serif;color:#000;}
 html body #centre tr.fz-carte-unite span[id^="cout_armee"]::before,html body #centre tr.fz-carte-unite .fz-carte-infos small{color:var(--fzs-doux);text-transform:none;}
