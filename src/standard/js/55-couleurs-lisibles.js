@@ -8,7 +8,7 @@
   // v1.92 : au lieu d'assombrir la teinte (verts et jaunes devenaient ternes, kaki ou olive), elle est remplacée par la couleur
   // franche correspondante de la palette du jeu (design7.css : rouge #c5130f, orange #b35c00, vert #0d7405, bleu #1e58b8),
   // complétée de quelques tons de même force ; entre deux repères, mélange des deux (dégradé vert → rouge du temps de trajet).
-  const FZS_REPERES = [[0, [197, 19, 15]], [30, [179, 92, 0]], [55, [170, 105, 0]], [90, [95, 125, 0]], [120, [13, 116, 5]],
+  const FZS_REPERES = [[0, [197, 19, 15]], [30, [179, 92, 0]], [50, [168, 104, 0]], [60, [138, 118, 0]], [90, [95, 125, 0]], [120, [13, 116, 5]],
     [175, [0, 115, 110]], [215, [30, 88, 184]], [270, [100, 40, 180]], [320, [170, 20, 120]], [360, [197, 19, 15]]];
   function fzsTeinteJeu(h) {
     let i = 0; while (i < FZS_REPERES.length - 2 && FZS_REPERES[i + 1][0] <= h) i++;

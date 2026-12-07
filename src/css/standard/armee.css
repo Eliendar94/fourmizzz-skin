@@ -8,3 +8,5 @@
 #centre table.simulateur.fz-stats{margin-top:14px!important;box-sizing:border-box;}
 #centre table.simulateur.fz-stats td{overflow:hidden;text-overflow:ellipsis;}
 #centre table.simulateur.fz-stats tr.fz-stats-cols > td{font-weight:bold;font-variant:small-caps;background:var(--fzs-alt)!important;border-bottom:1px solid var(--fzs-bord);padding:3px 6px!important;}
+/* v1.97 : page d'attaque — tableau des troupes centré dans son cadre « Armée » */
+html body #centre #tabChoixArmee{margin-left:auto!important;margin-right:auto!important;}
