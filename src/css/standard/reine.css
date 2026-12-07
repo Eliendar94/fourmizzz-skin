@@ -53,3 +53,15 @@ html body #centre td.cout_amelioration.fz-ponte-cell{position:relative;}
 html body #centre td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:absolute!important;top:14px;right:calc(100% + 8px);height:24px;box-sizing:border-box;display:flex!important;align-items:center;margin:0!important;padding:0 8px!important;white-space:nowrap;}
 html body #centre tr.ligneAmelioration:is(.fz-u-ok,.fz-u-ouv):has(td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]) > td.desciption_amelioration{padding-right:96px!important;}
 }
+/* Reine sur ordinateur : pas de fenêtre de détail de l'unité (fiche du Futuriste, ouverte au clic sur la ligne), et pas de
+   texte de description (le livre « En savoir plus » part avec lui) ; nom, armée et « Requis » restent. Le texte d'origine
+   reste dans la page (taille 0) pour les autres scripts. Sur téléphone, rien ne change pour l'instant. */
+@media screen and (min-width:61.0625em){
+html body #centre tr.ligneAmelioration:has(.photo_unite){cursor:default;}
+html body:has(#fz-fiche.fz-fiche-reine) #centre :is(#fz-fiche,#fz-fiche-voile){display:none!important;}
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration,
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration [id^="descriptionComplete"]{font-size:0!important;}
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration > :is(span,input,table,div:not([id^="descriptionComplete"])),
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration [id^="descriptionComplete"] > :not(br){font-size:.9rem;}
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration :is(a[href*="fourmis.php"],[id^="ouvrirDescription"],[id^="descriptionComplete"] > br){display:none!important;}
+}
