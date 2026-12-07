@@ -21,6 +21,7 @@
     if (document.querySelector('#centre :is(.photo_batiment,.photo_recherche)')) { chantiersEnCours(); setInterval(chantiersEnCours, 1000); }
     if (document.querySelector('#centre :is(.photo_batiment,.photo_recherche)')) { cartesMobiles(); setInterval(cartesMobiles, 1500); FZ_MQ_CARTES.addEventListener('change', cartesMobiles); }
     if (document.querySelector('#centre .photo_unite')) { cartesReine(); setInterval(cartesReine, 1500); FZ_MQ_CARTES.addEventListener('change', cartesReine); }
+    if (document.querySelector('#centre .photo_unite')) { reinePanneaux(); setInterval(reinePanneaux, 1500); } // encarts Armée / Ponte sur 24 h (ordinateur)
     terrainRing(); warehouseRings(); setTimeout(warehouseRings, 1500); setTimeout(warehouseRings, 4000); setInterval(warehouseRings, 2000);
     if (document.getElementById('nbNourriture')) { productionTable(); setInterval(productionTable, 1000); }
     moveReturnTimer();

@@ -65,3 +65,22 @@ html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_ameliorat
 html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration [id^="descriptionComplete"] > :not(br){font-size:.9rem;}
 html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration :is(a[href*="fourmis.php"],[id^="ouvrirDescription"],[id^="descriptionComplete"] > br){display:none!important;}
 }
+/* encarts « Armée » et « Ponte sur 24 h » sous le nom de l'unité (ordinateur, src/standard/js/56-reine-panneaux.js) */
+.fzs-infos{display:none;}
+@media screen and (min-width:61.0625em){
+html body #centre .fzs-infos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:6px 0 4px;font-size:12px!important;line-height:1.35;}
+html body #centre .fzs-infos *{font-size:inherit;}
+#centre .fzs-bloc{padding:3px 9px 4px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-radius:5px;}
+#centre .fzs-titre{display:block;font-variant:small-caps;font-size:13px!important;color:var(--fzs-titre);margin-bottom:1px;}
+#centre .fzs-total{font-size:16px!important;font-weight:bold;font-variant-numeric:tabular-nums;}
+#centre .fzs-repart{display:flex;gap:10px;font-variant-numeric:tabular-nums;}
+#centre .fzs-repart .fzs-tdc{color:#c5130f;} #centre .fzs-repart .fzs-dome{color:#b35c00;} #centre .fzs-repart .fzs-loge{color:#0d7405;}
+#centre .fzs-repart b{color:#000;}
+#centre .fzs-puiss{color:var(--fzs-doux);} #centre .fzs-puiss b{color:#000;}
+#centre .fzs-ponte table{border-collapse:collapse;font-variant-numeric:tabular-nums;}
+#centre .fzs-ponte :is(th,td){padding:0 0 0 12px;text-align:right;white-space:nowrap;}
+#centre .fzs-ponte :is(th,td):first-child{padding-left:0;text-align:left;}
+#centre .fzs-ponte th{font-weight:normal;color:var(--fzs-doux);}
+#centre .fzs-ponte tr.fzs-actuel td{font-weight:bold;}
+#centre .fzs-ponte small{color:var(--fzs-doux);font-size:11px!important;}
+}
