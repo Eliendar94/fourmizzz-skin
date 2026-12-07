@@ -11,9 +11,9 @@
 #centre td.fz-hidden-td,#centre .fz-build-wrap.fz-hidden,#centre .ppApres.fz-pp-hidden,#centre .fz-hidden-p{display:none!important;}
 #centre input.fz-hidden-input:not(#fz-none):not(#fz-none2){display:none!important;}
 /* panneaux des pages Reine / Construction / Laboratoire (ordinateur) : au survol de la souris, la ligne s'encadre à la couleur
-   de --fzs-zone (posée dans reine.css et construction.css) : liseré, bandeau à gauche, fond légèrement teinté, coins arrondis */
+   de --fzs-zone (posée dans reine.css et construction.css) : liseré, fond légèrement teinté, coins arrondis
+   (sans bandeau à gauche : l'image le masquait, sauf deux petits carrés en haut et en bas) */
 @media screen and (min-width:61.0625em){
 html body #centre tr.ligneAmelioration{transition:background-color .12s;}
 html body #centre tr.ligneAmelioration:hover{background-color:color-mix(in srgb,var(--fzs-zone,transparent) 9%,var(--fzs-panneau))!important;outline:2px solid var(--fzs-zone,transparent);outline-offset:-2px;border-radius:6px;}
-html body #centre tr.ligneAmelioration:hover > td:first-child{box-shadow:inset 6px 0 0 var(--fzs-zone,transparent);}
 }

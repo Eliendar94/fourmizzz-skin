@@ -45,3 +45,9 @@ html body #centre tr.ligneAmelioration.fz-u-ouv{--fzs-zone:#e08a00;}
 html body #centre tr.ligneAmelioration.fz-u-mil{--fzs-zone:#c5130f;}
 html body #centre tr.ligneAmelioration.fz-u-mil.fz-u-ok{--fzs-zone:#0d7405;}
 }
+/* bouton de destination (Loge / Dôme / TdC) à droite des coûts, sur la même hauteur, au lieu d'une ligne en dessous :
+   la ligne de l'unité garde la hauteur de son image (ordinateur ; sur téléphone, la carte a sa propre disposition) */
+@media screen and (min-width:61.0625em){
+html body #centre td.cout_amelioration.fz-ponte-cell{position:relative;}
+html body #centre td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:absolute!important;right:6px;bottom:12px;margin:0!important;padding:1px 8px!important;}
+}
