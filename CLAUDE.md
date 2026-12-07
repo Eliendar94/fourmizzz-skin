@@ -70,6 +70,22 @@ ses `@downloadURL` / `@updateURL` pointent dessus, Tampermonkey propose donc les
 Relancer `npm run build:leger` avant chaque commit (le vérificateur le contrôle). Ne pas faire copier-coller le script
 au joueur : ses lignes très longues sont facilement tronquées (erreur « Unexpected end of input »).
 
+## Variante standard (v1.89)
+
+`dist/fourmizzz-skin.standard.user.js` (`npm run build:standard`, versionné comme le léger, installable depuis
+https://raw.githubusercontent.com/Eliendar94/fourmizzz-skin/main/dist/fourmizzz-skin.standard.user.js) : l'ergonomie du skin
+**sans le thème Futuriste**, aux couleurs du jeu (fond `#c9ad63`, panneaux `#d7c384`, liserés `#665832`, titres rouges `#c5130f`,
+vert `#0d7405`, relevés dans design7.css), sans image ni police.
+- Mêmes fragments `src/js/` que le Futuriste, **sauf** ceux listés dans `src/standard/exclus.txt` (thème seulement).
+- `src/standard/js/NN-nom.js` remplace le fragment de même nom : `01` (cfg fixe), `02` (CSS), `40` (application, sans voile ni
+  cache anti-flash), `42` (démarrage sans les appels au thème). **Ajouter tout nouvel appel d'ergonomie aux deux `42-demarrage.js`.**
+- CSS : `src/css/standard/` (variables `--fzs-…`). Le CSS que nomment les fragments communs y vaut `` ; la version mobile reprend
+  la mise en page de `src/css/mobile/` puis `standard/mobile.css` en ramène les couleurs à celles du jeu.
+- `__ASSET__` y vaut `''` (le code commun teste l'image avant de s'en servir). En-tête : `src/standard/entete.js`, avec la
+  `@version` de `src/entete.js` (une seule version pour les deux scripts).
+- `tools/verifier.js` la construit, vérifie syntaxe et garde-fou, et avec `--rendu` la lance sur les pages de test habillées
+  de `tools/fixtures-standard/design7-extrait.css` (extrait du CSS du jeu).
+
 Les images de `assets/` doivent rester **identiques octet pour octet** aux originales : ne pas les faire transiter par un
 outil ou un dossier qui réécrit les fichiers (le dossier partagé du projet Claude y ajoute des métadonnées C2PA, +5,7 Ko
 par image). Le dépôt GitHub fait référence ; `--ref` détecte toute dérive.

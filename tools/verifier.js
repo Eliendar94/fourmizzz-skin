@@ -7,6 +7,9 @@
 //   5. (option) comparaison octet par octet avec une version de référence : node tools/verifier.js --ref <fichier.user.js>
 //   6. (option, si Playwright est installé) rendu identique sur les pages de test de tools/fixtures/ :
 //      node tools/verifier.js --ref <fichier.user.js> --rendu
+//      v1.89 : la variante standard (node build.js --standard) est construite et vérifiée comme les autres ; avec --rendu,
+//      elle est lancée sur les mêmes pages, habillées d'un extrait du CSS du jeu (tools/fixtures-standard/design7-extrait.css) :
+//      aucune erreur JS, skin appliqué ; captures dans $CAPTURES (suffixe « standard »).
 //      v1.62 : comparé à trois largeurs (1200, 800 et 390 px) : capture, DOM (texte des <style> mis à part, puisque le CSS
 //      livré est allégé) et styles calculés de chaque élément (::before / ::after compris). LARGEURS=1200,390 pour choisir.
 'use strict';
@@ -26,7 +29,8 @@ const ko = (m) => { console.log('  ✗ ' + m); fail++; };
 console.log('1. Construction');
 const embed = build();
 const leger = build({ resources: 'https://exemple.invalid/assets/' });
-ok(`images embarquées : ${(Buffer.byteLength(embed) / 1024).toFixed(0)} Ko, @resource : ${(Buffer.byteLength(leger) / 1024).toFixed(0)} Ko`);
+const standard = build({ variante: 'standard' });
+ok(`images embarquées : ${(Buffer.byteLength(embed) / 1024).toFixed(0)} Ko, @resource : ${(Buffer.byteLength(leger) / 1024).toFixed(0)} Ko, standard : ${(Buffer.byteLength(standard) / 1024).toFixed(0)} Ko`);
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const publie = path.join(ROOT, 'dist', 'fourmizzz-skin.leger.user.js');
@@ -36,9 +40,13 @@ if (urlAssets && fs.existsSync(publie)) {
     ? ok('dist/fourmizzz-skin.leger.user.js à jour')
     : ko('dist/fourmizzz-skin.leger.user.js pas à jour : lancer « npm run build:leger » avant de committer');
 }
+const publieStd = path.join(ROOT, 'dist', 'fourmizzz-skin.standard.user.js');
+fs.existsSync(publieStd) && fs.readFileSync(publieStd, 'utf8') === standard
+  ? ok('dist/fourmizzz-skin.standard.user.js à jour')
+  : ko('dist/fourmizzz-skin.standard.user.js absent ou pas à jour : lancer « npm run build:standard » avant de committer');
 
 console.log('2. Syntaxe');
-for (const [n, code] of [['embarqué', embed], ['@resource', leger]]) {
+for (const [n, code] of [['embarqué', embed], ['@resource', leger], ['standard', standard]]) {
   try { new vm.Script(code, { filename: n }); ok(n); } catch (e) { ko(`${n} : ${e.message}`); }
 }
 
@@ -48,11 +56,11 @@ const b64 = walk(path.join(ROOT, 'src')).filter((f) => /;base64,/.test(fs.readFi
 b64.length ? b64.forEach((f) => ko('base64 trouvé : ' + path.relative(ROOT, f))) : ok('aucun');
 
 console.log('4. Garde-fou « aucune action de jeu »');
-const js = leger.split('\n');
 const bad = [];
-js.forEach((l, i) => {
-  if (/\.submit\(|requestSubmit\(|method\s*:\s*['"](POST|PUT|DELETE)/i.test(l)) bad.push(`ligne ${i + 1} : envoi de formulaire / requête d'écriture`);
-  if (/\.click\(\)/.test(l) && !/addEventListener\('click'/.test(l)) bad.push(`ligne ${i + 1} : .click() hors d'un clic du joueur`);
+for (const [n, code] of [['@resource', leger], ['standard', standard]]) code.split('\n').forEach((l, i) => {
+  const ligne = (m) => bad.push(`${n}, ${m}`);
+  if (/\.submit\(|requestSubmit\(|method\s*:\s*['"](POST|PUT|DELETE)/i.test(l)) ligne(`ligne ${i + 1} : envoi de formulaire / requête d'écriture`);
+  if (/\.click\(\)/.test(l) && !/addEventListener\('click'/.test(l)) ligne(`ligne ${i + 1} : .click() hors d'un clic du joueur`);
 });
 bad.length ? bad.forEach(ko) : ok('aucun envoi automatique (les .click() ne sont faits qu\'en réponse à un clic du joueur)');
 
@@ -132,6 +140,25 @@ if (refPath) {
         const touched = /fz-/.test(h0);
         if (!touched) ko(`${page} : le skin ne s'est pas appliqué`);
         else diff.length ? ko(`${page} à ${width} px : rendu différent (${diff.join(', ')} ≠ ${n0})`) : ok(`${page} à ${width} px : DOM, styles et capture identiques (${shots.map(([n]) => n).join(' = ')})`);
+      }
+      // v1.89 : variante standard, sur les mêmes pages habillées d'un extrait du CSS du jeu
+      const jeuCss = fs.readFileSync(path.join(__dirname, 'fixtures-standard', 'design7-extrait.css'), 'utf8');
+      for (const page of fs.readdirSync(fx).filter((f) => f.endsWith('.html'))) for (const width of widths) {
+        const url = 'https://s1.fourmizzz.fr/' + page.replace(/\.html$/, '');
+        const html = `<style>${jeuCss}</style>` + fs.readFileSync(path.join(fx, page), 'utf8');
+        const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+        await ctx.route('**/*', (r) => r.request().url() === url ? r.fulfill({ contentType: 'text/html', body: html }) : r.abort());
+        await ctx.addInitScript(() => { window.GM_getValue = (k, d) => d; window.GM_setValue = () => {}; window.GM_info = { script: { version: 'test' } }; });
+        await ctx.addInitScript({ content: `(() => { const run = () => { ${standard}\n}; if (document.documentElement) run(); else new MutationObserver((m, o) => { if (document.documentElement) { o.disconnect(); run(); } }).observe(document, { childList: true }); })();` });
+        const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+        await p.goto(url); await p.waitForTimeout(2500);
+        await p.evaluate(() => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = 0; }));
+        if (process.env.CAPTURES) await p.screenshot({ fullPage: true, path: path.join(process.env.CAPTURES, `${page}.${width}.standard.png`) });
+        const touche = await p.evaluate(() => !!document.getElementById('fz-skin-standard'));
+        if (errs.length) ko(`${page} (standard) à ${width} px : erreur JS « ${errs[0]} »`);
+        else if (!touche) ko(`${page} (standard) à ${width} px : le skin ne s'est pas appliqué`);
+        else ok(`${page} (standard) à ${width} px : appliqué, sans erreur`);
+        await ctx.close();
       }
       await browser.close();
     }

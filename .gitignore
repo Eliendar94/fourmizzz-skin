@@ -1,3 +1,4 @@
 dist/*
 !dist/fourmizzz-skin.leger.user.js
+!dist/fourmizzz-skin.standard.user.js
 node_modules/

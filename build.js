@@ -3,6 +3,7 @@
 //
 //   node build.js                       → dist/fourmizzz-skin.user.js        (images embarquées, autonome)
 //   node build.js --resources <URL>     → dist/fourmizzz-skin.leger.user.js  (images en @resource, script léger)
+//   node build.js --standard            → dist/fourmizzz-skin.standard.user.js (v1.89 : apparence du jeu d'origine, sans image)
 //
 // Assemblage :
 //   src/entete.js                  bloc ==UserScript==
@@ -12,6 +13,10 @@
 // Dans les fragments :
 //   __CSS__('reine/file-ponte.css', …)  → littéral `…` contenant les fichiers de src/css/ mis bout à bout
 //   __ASSET__('unites/naine.jpg')       → 'data:image/jpeg;base64,…'  ou  GM_getResourceURL('unites-naine')
+// v1.89 : variante « standard » : mêmes fragments que le skin Futuriste, sauf ceux listés dans src/standard/exclus.txt ;
+//         un fragment de src/standard/js/ remplace celui de même nom dans src/js/ (ou s'y ajoute, à sa place dans l'ordre).
+//         En-tête : src/standard/entete.js, avec la @version de src/entete.js (une seule version à tenir).
+//         Aucune image : __ASSET__(…) y vaut '' (les fragments communs testent l'image avant de s'en servir).
 // v1.62 : le script livré est allégé (commentaires, indentation et espaces inutiles retirés du JS et du CSS) ;
 //         les sources restent commentées. `--brut` construit sans allègement (pour déboguer).
 'use strict';
@@ -91,7 +96,10 @@ function minJs(code) {
   return out.replace(/[ \t]+$/gm, '').replace(/^\n+|\n+$/g, '');
 }
 
-function cssLiteral(files, from, brut) {
+function cssLiteral(files, from, brut, standard) {
+  // v1.89 : dans la variante standard, le CSS appelé par les fragments communs (src/js/) y vaut `` : seul compte celui que
+  // nomment les fragments de src/standard/js/ (src/css/standard/, et des fichiers communs de mise en page choisis un à un)
+  if (standard && from.startsWith('src/js/')) files = [];
   const body = files.map((f) => {
     const p = path.join(SRC, 'css', f);
     if (!fs.existsSync(p)) throw new Error(`${from} : fichier CSS introuvable « ${f} »`);
@@ -103,9 +111,23 @@ function cssLiteral(files, from, brut) {
 
 const resourceName = (rel) => rel.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9]+/g, '-');
 
-function build({ resources = null, brut = false } = {}) {
+// v1.89 : fragments de la variante standard (voir l'en-tête de ce fichier)
+function fragmentsStandard() {
+  const std = path.join(SRC, 'standard');
+  const exclus = readText(path.join(std, 'exclus.txt')).split('\n').map((l) => l.replace(/#.*/, '').trim()).filter(Boolean);
+  const communs = fs.readdirSync(path.join(SRC, 'js')).filter((f) => f.endsWith('.js'));
+  exclus.forEach((x) => { if (!communs.includes(x)) throw new Error(`src/standard/exclus.txt : fragment inconnu « ${x} »`); });
+  const propres = fs.readdirSync(path.join(std, 'js')).filter((f) => f.endsWith('.js'));
+  const liste = new Map(communs.filter((f) => !exclus.includes(f)).map((f) => [f, path.join(SRC, 'js', f)]));
+  propres.forEach((f) => liste.set(f, path.join(std, 'js', f)));
+  return [...liste].sort(([a], [b]) => (a < b ? -1 : 1)).map(([f, p]) => [path.relative(ROOT, p).split(path.sep).join('/'), p]);
+}
+
+function build({ resources = null, brut = false, variante = null } = {}) {
+  const standard = variante === 'standard';
   const used = new Map(); // chemin d'asset → nom de ressource
   const asset = (rel, from) => {
+    if (standard) return "''"; // v1.89 : la variante standard n'embarque aucune image
     const p = path.join(ASSETS, rel);
     if (!fs.existsSync(p)) throw new Error(`${from} : image introuvable « assets/${rel} »`);
     const mime = MIME[path.extname(rel).toLowerCase()];
@@ -116,16 +138,20 @@ function build({ resources = null, brut = false } = {}) {
   };
 
   const jsDir = path.join(SRC, 'js');
-  const fragments = fs.readdirSync(jsDir).filter((f) => f.endsWith('.js')).sort().map((f) => {
-    const from = 'src/js/' + f;
-    const src = readText(path.join(jsDir, f));
+  const liste = standard ? fragmentsStandard()
+    : fs.readdirSync(jsDir).filter((f) => f.endsWith('.js')).sort().map((f) => ['src/js/' + f, path.join(jsDir, f)]);
+  const fragments = liste.map(([from, p]) => {
+    const src = readText(p);
     return (brut ? src : minJs(src))
-      .replace(/__CSS__\(([^)]*)\)/g, (_, args) => cssLiteral([...args.matchAll(/'([^']+)'/g)].map((m) => m[1]), from, brut))
+      .replace(/__CSS__\(([^)]*)\)/g, (_, args) => cssLiteral([...args.matchAll(/'([^']+)'/g)].map((m) => m[1]), from, brut, standard))
       .replace(/__ASSET__\('([^']+)'\)/g, (_, rel) => asset(rel, from));
   });
 
   let header = readText(path.join(SRC, 'entete.js'));
-  if (resources) {
+  if (standard) {
+    const version = header.match(/\/\/ @version +(\S+)/)[1];
+    header = readText(path.join(SRC, 'standard', 'entete.js')).replace(/(\/\/ @version +)\S+/, `$1${version}`);
+  } else if (resources) {
     const base = resources.endsWith('/') ? resources : resources + '/';
     const lines = [...used].map(([rel, name]) => {
       const v = crypto.createHash('sha1').update(fs.readFileSync(path.join(ASSETS, rel))).digest('hex').slice(0, 8);
@@ -151,9 +177,10 @@ if (require.main === module) {
   const i = args.indexOf('--resources');
   const resources = i >= 0 ? args[i + 1] : null;
   const brut = args.includes('--brut');
+  const variante = args.includes('--standard') ? 'standard' : null;
   if (i >= 0 && !/^https:\/\//.test(resources || '')) { console.error('Usage : node build.js --resources https://…/assets/'); process.exit(1); }
-  const out = path.join(ROOT, 'dist', resources ? 'fourmizzz-skin.leger.user.js' : 'fourmizzz-skin.user.js');
-  const code = build({ resources, brut });
+  const out = path.join(ROOT, 'dist', variante ? 'fourmizzz-skin.standard.user.js' : resources ? 'fourmizzz-skin.leger.user.js' : 'fourmizzz-skin.user.js');
+  const code = build({ resources: variante ? null : resources, brut, variante });
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, code);
   console.log(`${path.relative(ROOT, out)} : ${(Buffer.byteLength(code) / 1024).toFixed(0)} Ko`);

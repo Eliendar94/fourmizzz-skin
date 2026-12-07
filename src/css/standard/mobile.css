@@ -1,0 +1,66 @@
+/* v1.89 : variante standard — version mobile. La mise en page vient des fichiers communs de src/css/mobile/ (voir
+   src/standard/js/02-css-skin.js) ; ici, leurs couleurs et polices sont ramenées à celles du jeu. Rien ne change au-dessus de 61em,
+   sauf la fiche détaillée (Construction / Laboratoire / Reine), qui s'ouvre aussi sur ordinateur. */
+/* fiche détaillée (toutes largeurs) */
+html body #centre #fz-fiche-voile{background:rgba(7,7,9,.7);}
+html body #centre #fz-fiche{background:var(--fzs-panneau);border-top:2px solid var(--fzs-bord);color:#000;box-shadow:0 0 10px #000;}
+html body #centre #fz-fiche,html body #centre #fz-fiche *{font-family:Verdana,"Trebuchet MS",Tahoma,sans-serif!important;text-shadow:none!important;letter-spacing:normal!important;}
+html body #centre #fz-fiche .fz-fiche-poignee::before{background:var(--fzs-bord);}
+html body #centre #fz-fiche .fz-fiche-fermer{border:2px solid var(--fzs-bord2);background:linear-gradient(#e4d091,#ccb879);color:#000;}
+html body #centre #fz-fiche .fz-fiche-photo{border:1px solid var(--fzs-bord);background-color:var(--fzs-fond);}
+html body #centre #fz-fiche h3{color:var(--fzs-titre)!important;font-style:italic!important;text-transform:none!important;}
+html body #centre #fz-fiche.fz-fiche-labo h3{color:#5f1fb0!important;}
+html body #centre #fz-fiche :is(.fz-fiche-titre p,.fz-fiche-requis,.fz-fiche-niv i,.fz-fiche-note,.fz-fiche-simu-val small,.fz-fiche-pied p,.fz-fiche-niv th){color:var(--fzs-doux)!important;}
+html body #centre #fz-fiche :is(.fz-fiche-titre b,.fz-fiche-requis .fz-ok,.fz-fiche-sim,.fz-fiche-simu-res b,.fz-fiche-niv tr.fz-prochain td:first-child,.fz-ok){color:var(--fzs-vert)!important;}
+html body #centre #fz-fiche .fz-fiche-sec{background:var(--fzs-clair);border:1px solid var(--fzs-bord2);}
+html body #centre #fz-fiche h4{color:var(--fzs-titre);text-transform:none;font-variant:small-caps;font-size:13px;}
+html body #centre #fz-fiche .fz-fiche-niv :is(th,td){color:#000;border-top-color:rgba(102,88,50,.3);text-transform:none;}
+html body #centre #fz-fiche .fz-fiche-niv :is(td:first-child,tr.fz-prochain td){color:#000;}
+html body #centre #fz-fiche .fz-fiche-pas{border:2px solid var(--fzs-bord2);background:linear-gradient(#e4d091,#ccb879);color:#000;clip-path:none;border-radius:6px;}
+html body #centre #fz-fiche .fz-fiche-simu-val b{color:#000;}
+html body #centre #fz-fiche .fz-fiche-pied{background:var(--fzs-alt);border-top:1px solid var(--fzs-bord);}
+html body #centre :is(.fz-carte-infos,#fz-fiche) .fz-rouge{color:var(--fzs-rouge)!important;}
+/* fiche de l'unité (Reine) */
+html body #centre #fz-fiche :is(.fz-fiche-st td:first-child,.fz-fiche-gros b,.fz-fiche-puiss b){color:#000;}
+html body #centre #fz-fiche :is(.fz-fiche-niv td small,.fz-fiche-st tr.fz-st-lieu td:first-child,.fz-fiche-rang span,.fz-fiche-gros span,.fz-fiche-puiss small,.fz-fiche-repart .fz-ailleurs small){color:var(--fzs-doux);}
+html body #centre #fz-fiche .fz-fiche-rang span{border-color:var(--fzs-bord2);}
+html body #centre #fz-fiche .fz-fiche-repart .fz-tdc small{color:var(--fzs-rouge);} html body #centre #fz-fiche .fz-fiche-repart .fz-dome small{color:var(--fzs-orange);} html body #centre #fz-fiche .fz-fiche-repart .fz-loge small{color:var(--fzs-vert);}
+html body #centre #fz-fiche h3.fz-ouv{color:var(--fzs-orange)!important;}
+html body #centre #fz-fiche .fz-fiche-photo .fz-army-badge{background:rgba(215,195,132,.92);color:#000;border:solid var(--fzs-bord);border-width:0 0 1px 1px;clip-path:none;}
+html body #centre :is(tr.fz-carte-unite .fz-ci-req,#fz-fiche .fz-fiche-req) .fz-ko{color:var(--fzs-orange);} html body #centre :is(tr.fz-carte-unite .fz-ci-req,#fz-fiche .fz-fiche-req) .fz-ko i{background:var(--fzs-orange);}
+html body #centre #fz-fiche .fz-cadenas{background:var(--fzs-panneau);border-color:var(--fzs-orange);} html body #centre #fz-fiche .fz-cadenas svg{stroke:var(--fzs-orange);}
+/* case de quantité (fiche et carte) : champ clair comme ceux du jeu */
+html body #centre :is(#fz-fiche .fz-fiche-qte,tr.fz-carte-unite .fz-carte-qte) span{color:var(--fzs-orange);text-transform:none;letter-spacing:normal;font-family:Verdana,sans-serif;font-size:11px;}
+html body #centre :is(#fz-fiche .fz-fiche-qte,tr.fz-carte-unite .fz-carte-qte) input{border:1px solid var(--fzs-bord)!important;border-radius:4px;background:#fff!important;color:#000!important;font-family:Verdana,sans-serif;box-shadow:none;}
+html body #centre :is(#fz-fiche .fz-fiche-qte,tr.fz-carte-unite .fz-carte-qte) input::placeholder{color:#998f78;}
+@media screen and (min-width:61.0625em){html body #centre #fz-fiche{border:2px solid var(--fzs-bord);}}
+/* bouton « Info+ » (description repliée) au style des boutons du jeu */
+html body #centre .ligneAmelioration h2 ~ button.fz-desc-btn{border:2px solid var(--fzs-bord2)!important;border-radius:6px;background:linear-gradient(#e4d091,#ccb879)!important;color:#000!important;font-family:Verdana,sans-serif!important;font-size:11px!important;text-transform:none;letter-spacing:normal;box-shadow:none;}
+html body #centre .ligneAmelioration .fz-desc-btn b{background:var(--fzs-bord);color:#fff;}
+@media screen and (max-width:61em){
+/* bouton des boîtes de gauche, aux couleurs de la barre de menu du jeu */
+html body #menu #fz-boites-btn{border-right:1px solid #25261e;}
+html body #menu #fz-boites-btn svg{stroke:#d3d9b8;}
+html.fz-boites-ouvertes body #menu #fz-boites-btn{background:#5d614c;}
+html.fz-boites-ouvertes body #menuBoite::before{background:rgba(7,7,9,.7);backdrop-filter:none;}
+/* cartes Construction / Laboratoire / Reine */
+html body #centre tr.ligneAmelioration.fz-carte{background:var(--fzs-panneau)!important;border:1px solid var(--fzs-bord)!important;}
+html body #centre tr.ligneAmelioration.fz-carte::after{border-color:var(--fzs-bord);}
+html body #centre tr.ligneAmelioration.fz-carte h2{font-family:Verdana,sans-serif!important;text-transform:none!important;letter-spacing:normal!important;}
+html body #centre .fz-carte-infos{font-family:Verdana,sans-serif!important;color:#000;}
+html body #centre .fz-ci-temps svg{stroke:var(--fzs-bleu);} html body #centre .fz-ci-mat svg{stroke:#8a4b00;}
+html body #centre .fz-ci-nour svg{stroke:var(--fzs-vert);} html body #centre .fz-ci-ouv svg{stroke:var(--fzs-doux);}
+html body #centre .fz-ci-att,html body #centre .fz-ci-att svg{color:var(--fzs-orange);stroke:var(--fzs-orange);}
+html body #centre tr.fz-carte .fz-build-wrap > .fz-build-btn{font-size:12px!important;letter-spacing:normal!important;}
+html body #centre tr.fz-carte .fz-lvls.fz-lvls-photo .fz-lvl{clip-path:none!important;}
+html body #centre tr.fz-carte-unite span[id^="cout_armee"]{font-family:Verdana,sans-serif;color:#000;}
+html body #centre tr.fz-carte-unite span[id^="cout_armee"]::before,html body #centre tr.fz-carte-unite .fz-carte-infos small{color:var(--fzs-doux);text-transform:none;}
+html body #centre .fz-cadenas{background:var(--fzs-panneau);border-color:var(--fzs-orange);}
+html body #centre .fz-cadenas svg{stroke:var(--fzs-orange);}
+html body #centre :is(tr.fz-carte-unite,tr.fz-carte) :is(.photo_unite .fz-army-badge,.fz-lvls.fz-lvls-photo .fz-lvl),html body #centre :is(.photo_unite .fz-army-badge,.fz-lvls.fz-lvls-photo .fz-lvl){clip-path:none!important;}
+/* Reine : file de ponte en liste compacte (au-dessus des cartes) */
+html body #centre:has(tr.fz-carte-unite) > h4 + table.tableau_leger td:nth-child(1){color:#000;}
+html body #centre:has(tr.fz-carte-unite) > h4 + table.tableau_leger :is(td:nth-child(2),td:nth-child(3),td:nth-child(5)){color:var(--fzs-doux);}
+html body #centre:has(tr.fz-carte-unite) > h4 + table.tableau_leger tr:not(:first-child){border-bottom-color:rgba(102,88,50,.3)!important;}
+html body #centre tr.fz-carte-unite td.cout_amelioration form .slider .ui-slider-range{background:var(--fzs-fond)!important;}
+}

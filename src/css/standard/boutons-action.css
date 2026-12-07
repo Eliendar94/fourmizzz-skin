@@ -1,0 +1,24 @@
+/* v1.89 : boutons d'action « proxy » (relaient le clic du joueur vers le bouton d'origine du jeu, caché dans son formulaire).
+   Couleurs du tableau de CLAUDE.md, sans effet métallique : aplat, liseré plus sombre, coins arrondis comme les boutons du jeu. */
+#centre .fz-build-wrap{display:block;margin:0 0 8px;}
+#centre a.fz-build-btn,#centre span.fz-build-btn{--fzs-b:#14a454;--fzs-b2:#0b7a3d;--fzs-bt:#fff;display:block;min-width:150px;box-sizing:border-box;padding:6px 14px;text-align:center;font-weight:bold;font-size:13px;text-decoration:none!important;color:var(--fzs-bt)!important;background:var(--fzs-b)!important;border:2px solid var(--fzs-b2)!important;border-radius:6px;cursor:pointer;}
+#centre a.fz-build-btn:hover{filter:brightness(1.1);}
+#centre a.fz-build-btn:active{filter:brightness(.92);}
+#centre a.fz-build-btn img{display:none!important;}
+#centre a.fz-build-btn.fz-research{--fzs-b:#8b3fe6;--fzs-b2:#5f1fb0;}
+#centre a.fz-build-btn.fz-ponte{--fzs-b:#ff9f1c;--fzs-b2:#d96a00;--fzs-bt:#2a1600;}
+#centre a.fz-build-btn.fz-convoi{--fzs-b:#2a6fe0;--fzs-b2:#1747a8;}
+#centre a.fz-build-btn.fz-attack{--fzs-b:#d42a3a;--fzs-b2:#8e1220;}
+#centre a.fz-build-btn.fz-recolte{--fzs-b:#ffb020;--fzs-b2:#c98400;--fzs-bt:#2a1600;padding:4px 12px;font-size:12px;}
+/* désactivé (ressources ou prérequis manquants) : gris */
+#centre :is(a,span).fz-build-btn.fz-disabled{background:#a89a74!important;border-color:#7d7152!important;color:#e9e1c8!important;cursor:not-allowed;filter:none;}
+/* boutons d'action en ligne (Convoi, Attaquer, Floods, Récolter, simulateurs) */
+#centre .fz-build-wrap.fz-act-wrap{display:inline-block;min-width:240px;margin:6px 0 2px;vertical-align:middle;}
+#centre .fz-build-wrap.fz-act-wrap > a.fz-build-btn{white-space:nowrap;}
+#centre .fz-build-wrap.fz-sim-wrap{min-width:180px;}
+#centre .fz-build-wrap.fz-act-wrap.fz-recolte-wrap{min-width:140px;margin:8px 0 2px;}
+#centre .fz-build-wrap.fz-msgc-wrap{min-width:160px;margin:10px 12px 0 0!important;}
+/* Construire / Rechercher : taille fixe, en haut de la case des coûts */
+#centre .fz-build-wrap.fz-btn-fixe{width:200px;max-width:100%;}
+#centre .fz-build-wrap.fz-btn-fixe > .fz-build-btn{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-width:0!important;height:30px!important;padding:0 10px!important;white-space:nowrap;line-height:1!important;}
+html body #centre tr.ligneAmelioration > td.cout_amelioration:has(> .fz-build-wrap){vertical-align:top!important;padding-top:12px!important;}

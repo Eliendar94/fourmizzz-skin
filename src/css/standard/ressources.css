@@ -1,0 +1,29 @@
+/* v1.89 : variante standard — page Ressources */
+/* anneaux (terrain exploité, remplissage des entrepôts) : texte noir et piste sombre sur le fond beige, sans lueur */
+#boite_ouvriere .fz-ring{display:inline-flex;align-items:center;gap:10px;vertical-align:middle;margin:2px 12px 2px 0;}
+#boite_ouvriere .fz-rings-stock{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:8px 0 4px;}
+#boite_ouvriere .fz-ring svg text{fill:#000!important;font-family:Verdana,sans-serif!important;}
+#boite_ouvriere .fz-ring svg circle[stroke^="rgba(255,255,255"]{stroke:rgba(0,0,0,.15)!important;}
+#boite_ouvriere .fz-ring svg circle{filter:none!important;}
+#boite_ouvriere .fz-ring-lbl{font-size:12px;font-weight:bold;filter:brightness(.6);}
+#boite_ouvriere .fz-ring-txt{display:inline-flex;flex-direction:column;gap:2px;}
+#boite_ouvriere .fz-ring-qty{font-size:13px;font-weight:bold;color:#000;margin-left:2px;font-variant-numeric:tabular-nums;}
+#boite_ouvriere .fz-ring-ico{width:16px!important;height:16px!important;vertical-align:-3px;margin-left:5px;}
+#boite_ouvriere .fz-ring-sub{font-size:12px;color:var(--fzs-doux);}
+/* tableau Production / Pertes par jour */
+#boite_ouvriere table.fz-prod{border-collapse:collapse;margin:12px auto 6px;min-width:420px;background:var(--fzs-panneau);border:1px solid var(--fzs-bord);font-variant-numeric:tabular-nums;}
+#boite_ouvriere table.fz-prod th,#boite_ouvriere table.fz-prod td{padding:3px 12px!important;border:0;}
+#boite_ouvriere table.fz-prod thead th{background:var(--fzs-alt);font-variant:small-caps;text-align:right;border-bottom:1px solid var(--fzs-bord);white-space:nowrap;}
+#boite_ouvriere table.fz-prod thead th:first-child{text-align:left;}
+#boite_ouvriere table.fz-prod thead img{width:16px!important;height:16px!important;vertical-align:-3px;margin-right:4px;}
+#boite_ouvriere table.fz-prod tbody th{text-align:left;font-weight:normal;}
+#boite_ouvriere table.fz-prod tbody td{text-align:right;font-weight:bold;}
+#boite_ouvriere table.fz-prod tr.fz-sec th{padding-top:6px!important;font-weight:bold;font-variant:small-caps;color:var(--fzs-titre);}
+#boite_ouvriere table.fz-prod tr.fz-solde > *{border-top:1px solid var(--fzs-bord);background:var(--fzs-alt);}
+#boite_ouvriere table.fz-prod tr.fz-solde th{font-weight:bold;}
+#boite_ouvriere table.fz-prod .fz-pos{color:var(--fzs-vert)!important;}
+#boite_ouvriere table.fz-prod .fz-neg{color:var(--fzs-rouge)!important;}
+#boite_ouvriere table.fz-prod .fz-nul{color:var(--fzs-doux)!important;}
+/* « Les ouvrières rentreront dans » : au-dessus du réglage des récoltes, mis en avant */
+#boite_ouvriere .fz-retour{margin:10px 0 8px;text-align:center;font-size:14px;}
+#boite_ouvriere .fz-retour #retour_ouvrieres{font-weight:bold;color:var(--fzs-titre);}

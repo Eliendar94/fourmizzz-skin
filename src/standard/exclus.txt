@@ -1,0 +1,23 @@
+# v1.89 : fragments de src/js/ absents de la variante standard (thème Futuriste seulement).
+# Un nom par ligne ; « # » commence un commentaire. Les appels à ces fragments sont retirés de
+# src/standard/js/42-demarrage.js, et leur CSS de src/standard/js/40-application-theme.js.
+00-diagnostic-demarrage.js        # diagnostic du flash au chargement (pas de voile dans le standard)
+03-batiments-station-svg.js       # illustrations « station spatiale » des bâtiments
+04-batiments-photos.js            # photos des bâtiments et des recherches
+06-compteplus-affiche.js          # affiche de propagande Compte+
+19-icones-neon.js                 # icônes néon
+20-icones-compteplus.js
+21-icones-menu.js                 # (et « Ma station spatiale »)
+22-compat-shadow-dom.js           # style du skin injecté dans les scripts tiers
+25-sous-titres.js
+28-ressources-paysage.js          # paysage spatial de la page Ressources
+29-bannieres-pages.js             # bannières illustrées
+31-css-anneaux-bannieres.js       # CSS des bannières (les anneaux ont leur CSS dans standard/)
+32-icones-extra-ressources.js
+35-messagerie-icones.js
+36-forum-alliance.js              # forum restylé pour le fond sombre
+38-chats-panneau.js               # panneau et couleurs éclaircies du chat (fond sombre)
+39-icones-compteplus-sous-pages.js
+41-panneau-reglages.js            # panneau 🎨 (néons, image de fond)
+46-fourmiliere-megastructure.js   # mégastructure de « Ma Fourmilière »
+50-boite-info-metal.js            # jauges « métal » de la boîte d'info (celles du jeu sont gardées)

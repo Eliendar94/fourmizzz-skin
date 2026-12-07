@@ -1,0 +1,12 @@
+/* v1.89 : variante standard — palette du jeu (relevée dans design7.css) et réglages communs.
+   Aucune police, aucune lueur, aucun fond sombre : seuls les ajouts d'ergonomie sont habillés, aux couleurs du jeu. */
+:root{--fzs-fond:#c9ad63;--fzs-panneau:#d7c384;--fzs-alt:#c6ab62;--fzs-clair:#e4d091;--fzs-bord:#665832;--fzs-bord2:#997d33;
+  --fzs-titre:#c5130f;--fzs-vert:#0d7405;--fzs-rouge:#c5130f;--fzs-bleu:#1e58b8;--fzs-orange:#b35c00;--fzs-texte:#000;--fzs-doux:#4a4030;}
+/* infobulles du skin (data-tip) au style des infobulles du jeu (.ui-tooltip) */
+#centre .fz-build-wrap{position:relative;}
+#centre .fz-build-wrap[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:50%;right:calc(100% + 10px);transform:translateY(-50%);z-index:60;white-space:nowrap;padding:3px 8px;font-size:.8em;font-weight:normal;color:#000;background:var(--fzs-fond);border:1px solid var(--fzs-bord);box-shadow:0 0 7px #000;pointer-events:none;}
+/* noms d'unités aux couleurs de la page Stat : assombries pour rester lisibles sur le fond beige (couleurs claires) */
+#centre .fz-unit,#centre .fz-unit-qty{font-weight:bold;filter:brightness(.7) saturate(1.6);}
+/* éléments d'origine masqués par le skin (leur texte reste dans la page pour les autres scripts) */
+#centre td.fz-hidden-td,#centre .fz-build-wrap.fz-hidden,#centre .ppApres.fz-pp-hidden,#centre .fz-hidden-p{display:none!important;}
+#centre input.fz-hidden-input:not(#fz-none):not(#fz-none2){display:none!important;}

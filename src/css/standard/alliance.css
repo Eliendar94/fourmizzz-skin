@@ -1,0 +1,43 @@
+/* v1.89 : variante standard — Alliance (membres, message collectif) */
+/* ma ligne surlignée en vert, comme au classement */
+html body #centre #tabMembresAlliance tr.fz-me > td{color:var(--fzs-vert)!important;font-weight:bold;background:rgba(13,116,5,.14)!important;border-block:1px solid var(--fzs-vert)!important;}
+html body #centre #tabMembresAlliance tr.fz-me > td:first-child{border-left:3px solid var(--fzs-vert)!important;}
+html body #centre #tabMembresAlliance tr.fz-me a{color:var(--fzs-vert)!important;}
+/* boutons sous le tableau : « + Ajouter les membres à ma liste d'amis » et case Technologie / Fourmilière */
+#centre .fz-mem-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;}
+#centre :is(a.fz-addfriends,label.fz-cols-tf){display:inline-flex!important;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:2px 10px 2px 4px;font-size:13px;font-weight:bold;color:#000!important;text-decoration:none!important;background:linear-gradient(#e4d091,#ccb879);border:2px solid var(--fzs-bord2);border-radius:6px;cursor:pointer;}
+#centre :is(a.fz-addfriends,label.fz-cols-tf):hover{background:linear-gradient(#f4e0a1,#dcc889);}
+#centre a.fz-addfriends .fz-plus{font-size:16px;color:var(--fzs-vert);}
+#centre label.fz-cols-tf input{margin:0;accent-color:var(--fzs-vert);}
+#centre label.fz-cols-tf .fz-cols-box{display:none;}
+html.fz-cache-tf #centre #tabMembresAlliance .fz-col-tf{display:none!important;}
+/* trajet compact (« 8h10m »), TDC encadré de ses icônes (bouclier à gauche, mire à droite) */
+#centre #tabMembresAlliance td.fz-traj{white-space:nowrap;font-variant-numeric:tabular-nums;}
+#centre #tabMembresAlliance td.fz-atk-src,#centre #tabMembresAlliance td.fz-def-src{width:0!important;padding:0!important;}
+#centre #tabMembresAlliance img.fz-def,#centre #tabMembresAlliance a.fz-atk{float:none!important;display:inline-block!important;width:18px;vertical-align:middle;margin:0!important;}
+#centre #tabMembresAlliance .fz-tdcv{display:inline-block;width:72px;text-align:center;vertical-align:middle;}
+#centre #tabMembresAlliance td:has(> .fz-tdcv){text-align:center!important;white-space:nowrap;padding:0 4px!important;}
+/* « TDC à l'arrivée » (script fmz-moderne) en deux colonnes avant / après mon arrivée ; détail au clic */
+#centre #tabMembresAlliance .fz-arr-src,#centre #tabMembresAlliance td.fz-arr-fus{display:none!important;}
+#centre #tabMembresAlliance tr > :empty:has(+ .fz-arr-src){width:0!important;min-width:0!important;padding:0!important;}
+#centre #tabMembresAlliance th.fz-arr-col{white-space:nowrap;line-height:1.15;}
+#centre #tabMembresAlliance td.fz-arr-col{text-align:center!important;vertical-align:middle;white-space:nowrap;padding:3px 6px!important;font-variant-numeric:tabular-nums;}
+#centre #tabMembresAlliance td.fz-arr-ap{opacity:.8;}
+#centre #tabMembresAlliance td.fz-arr-clic{cursor:pointer;}
+#centre #tabMembresAlliance td.fz-arr-clic .fz-arr-val{text-decoration:underline dotted;text-underline-offset:3px;}
+#centre #tabMembresAlliance .fz-arr-val{font-weight:bold;}
+#centre #tabMembresAlliance :is(.fz-arr-col,td.fmz-mem-arr) .up,#centre #tabMembresAlliance td.fmz-mem-arr.up{color:var(--fzs-vert)!important;}
+#centre #tabMembresAlliance :is(.fz-arr-col,td.fmz-mem-arr) .down,#centre #tabMembresAlliance td.fmz-mem-arr.down{color:var(--fzs-rouge)!important;}
+#fz-arr-pop{position:absolute;z-index:10000;min-width:230px;max-width:420px;padding:4px 10px;background:var(--fzs-fond);border:1px solid var(--fzs-bord);box-shadow:0 0 7px #000;color:#000;font:12px/1.6 Verdana,sans-serif;font-variant-numeric:tabular-nums;}
+#fz-arr-pop .fz-arr-l{display:flex;gap:6px;align-items:baseline;white-space:nowrap;}
+#fz-arr-pop .fz-arr-t{font-weight:bold;font-variant:small-caps;margin-bottom:2px;}
+#fz-arr-pop :is(.fz-arr-h,i){color:var(--fzs-doux);font-style:normal;}
+#fz-arr-pop .fz-arr-r{margin-left:auto;color:var(--fzs-doux);padding-left:10px;}
+#fz-arr-pop .fz-arr-p{color:var(--fzs-bleu);font-weight:bold;}
+#fz-arr-pop .up{color:var(--fzs-vert);font-weight:bold;}
+#fz-arr-pop .down{color:var(--fzs-rouge);font-weight:bold;}
+#fz-arr-pop .fz-arr-tot{margin-top:4px;padding-top:4px;border-top:1px solid var(--fzs-bord);}
+#fz-arr-pop .fz-arr-tot b{margin-left:auto;}
+/* message collectif : boîte de smileys sous « Objet » */
+#centre form:has(#message_collectif) .tousLesSmiley.fz-smiley-box{margin:0 0 8px!important;padding:4px 6px;border:1px solid var(--fzs-bord2);background:var(--fzs-clair);}
+#centre .boiteMessagerie [id^="listeSmiley"] img{vertical-align:middle!important;}

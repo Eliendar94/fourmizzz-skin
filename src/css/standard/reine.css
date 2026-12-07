@@ -1,0 +1,41 @@
+/* v1.89 : variante standard — page Reine */
+/* noms des unités : ouvrière orange (comme Pondre), unité débloquée verte, non débloquée rouge (couleurs du jeu) */
+html body #centre tr.ligneAmelioration.fz-u-ouv h2{color:var(--fzs-orange)!important;}
+html body #centre tr.ligneAmelioration.fz-u-mil h2{color:var(--fzs-rouge)!important;}
+html body #centre tr.ligneAmelioration.fz-u-mil.fz-u-ok h2{color:var(--fzs-vert)!important;}
+/* destination de ponte : TdC rouge, Dôme orange, Loge vert */
+html body #centre div.cliquable3[data-fz-dest="tdc"]{--fzs-dest:#c5130f;}
+html body #centre div.cliquable3[data-fz-dest="dome"]{--fzs-dest:#b35c00;}
+html body #centre div.cliquable3[data-fz-dest="loge"]{--fzs-dest:#0d7405;}
+html body #centre div.cliquable3[data-fz-dest]:is([data-fz-dest="tdc"],[data-fz-dest="dome"],[data-fz-dest="loge"]){border:1px solid var(--fzs-dest)!important;border-radius:4px;background:color-mix(in srgb,var(--fzs-dest) 10%,var(--fzs-panneau))!important;}
+html body #centre div.cliquable3[data-fz-dest]:is([data-fz-dest="tdc"],[data-fz-dest="dome"],[data-fz-dest="loge"]) span{color:var(--fzs-dest)!important;font-weight:bold;}
+html body #centre div.cliquable3[data-fz-dest]:is([data-fz-dest="tdc"],[data-fz-dest="dome"],[data-fz-dest="loge"]):hover{background:color-mix(in srgb,var(--fzs-dest) 22%,var(--fzs-panneau))!important;}
+/* case de ponte : bouton « Pondre » en haut, coûts alignés dessous (icône à gauche, valeur à droite) */
+#centre td.cout_amelioration.fz-ponte-cell{vertical-align:top!important;padding-top:10px!important;}
+#centre td.cout_ponte{text-align:left!important;padding:2px 0 0 4px!important;}
+#centre td.cout_ponte > div{display:block!important;margin:1px 0!important;height:auto!important;}
+#centre td.cout_ponte > div > span{display:flex!important;align-items:center;gap:8px;width:auto!important;}
+#centre td.cout_ponte > div > span img{display:block!important;width:18px!important;height:18px!important;object-fit:contain;flex:0 0 18px;margin:0!important;}
+#centre td.cout_ponte > div > span > span{display:inline!important;text-align:left!important;width:auto!important;}
+/* vignette d'armée sur l'image de l'unité : « armée actuelle + abréviation (+ en ponte) », coin haut droit */
+#centre .photo_unite{position:relative!important;}
+#centre .photo_unite .fz-army-badge{position:absolute;top:0;right:0;z-index:2;display:block;padding:1px 6px;background:rgba(215,195,132,.92);border:solid var(--fzs-bord);border-width:0 0 1px 1px;border-bottom-left-radius:4px;font-size:11px;line-height:15px;color:#000;white-space:nowrap;}
+#centre .photo_unite .fz-army-badge b{font-weight:bold;}
+#centre .photo_unite .fz-army-badge i{font-style:normal;font-weight:bold;margin-left:3px;}
+#centre .photo_unite .fz-army-badge em{font-style:normal;color:var(--fzs-vert);margin-left:3px;}
+#centre tr.fz-u-ouv .photo_unite .fz-army-badge i{color:var(--fzs-orange);}
+#centre tr.fz-u-mil .photo_unite .fz-army-badge i{color:var(--fzs-rouge);}
+/* bouton « Copier mon armée » (au-dessus des unités), au style des boutons de la messagerie du jeu */
+#centre .fz-copy-army-wrap{text-align:center;margin:4px 0 10px;}
+#centre a.fz-copy-army{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 4px;font-size:13px;color:#000!important;text-decoration:none!important;background:linear-gradient(#e4d091,#ccb879);border:2px solid var(--fzs-bord2);border-radius:6px;}
+#centre a.fz-copy-army:hover{background:linear-gradient(#f4e0a1,#dcc889);}
+#centre a.fz-copy-army .fz-plus{font-weight:bold;}
+#centre a.fz-copy-army.fz-ok{border-color:var(--fzs-vert);color:var(--fzs-vert)!important;}
+/* file de ponte : titre et tableau centrés, temps alignés en colonnes (J / H / m / s) */
+#centre > h4:has(+ table.tableau_leger){text-align:center!important;margin:12px 0 8px!important;display:block!important;}
+#centre > h4 + table.tableau_leger{margin:0 auto 14px!important;background:var(--fzs-panneau);}
+#centre > h4 + table.tableau_leger :is(td,th){padding:3px 10px!important;}
+#centre > h4 + table.tableau_leger tr:first-child > :is(td,th){font-weight:bold;font-variant:small-caps;background:var(--fzs-alt);white-space:nowrap;}
+#centre td.fz-tcell{font-size:0!important;white-space:nowrap;}
+#centre td.fz-tcell > .fz-time{font-size:12.8px;display:inline-grid;grid-template-columns:1.9em 2.7em 2.6em 2.5em;font-variant-numeric:tabular-nums;}
+#centre td.fz-tcell .fz-t{text-align:right;}

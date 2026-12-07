@@ -1,0 +1,8 @@
+/* v1.89 : variante standard — page Armée */
+/* ligne d'en-tête des troupes (Unités / Terrain de chasse / Dôme / Loge) */
+#centre table.simulateur tr.fz-thead > td{background:var(--fzs-alt)!important;border-block:1px solid var(--fzs-bord)!important;font-variant:small-caps;}
+/* second panneau « Statistiques » (Vie, Dégâts…) sous celui des troupes, mêmes colonnes */
+#centre table.simulateur h3.fz-band{margin:2px 0 8px!important;text-align:center!important;color:var(--fzs-titre);font-style:italic;}
+#centre table.simulateur.fz-stats{margin-top:14px!important;box-sizing:border-box;}
+#centre table.simulateur.fz-stats td{overflow:hidden;text-overflow:ellipsis;}
+#centre table.simulateur.fz-stats tr.fz-stats-cols > td{font-weight:bold;font-variant:small-caps;background:var(--fzs-alt)!important;border-bottom:1px solid var(--fzs-bord);padding:3px 6px!important;}

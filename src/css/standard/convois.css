@@ -1,0 +1,29 @@
+/* v1.89 : variante standard — page Convois : panneau « Capacité de convoi » (clic sur un montant = remplit le champ, sans envoyer) */
+#centre table.simulateur.fz-convoi-info{margin-top:12px!important;}
+#centre table.simulateur.fz-convoi-info > tbody > tr > :is(th,td){padding:4px 12px!important;border-bottom:1px solid rgba(102,88,50,.3);}
+#centre table.simulateur.fz-convoi-info > tbody > tr > th{text-align:left!important;font-weight:normal;}
+#centre table.simulateur.fz-convoi-info th small{color:var(--fzs-doux);font-size:11px;}
+#centre table.simulateur.fz-convoi-info th img{width:18px!important;height:18px!important;vertical-align:-4px;margin-right:6px;}
+#centre table.simulateur.fz-convoi-info > tbody > tr > td{text-align:right!important;font-weight:bold;font-size:14px;font-variant-numeric:tabular-nums;}
+#centre table.simulateur.fz-convoi-info > tbody > tr:nth-child(2) > td{color:var(--fzs-bleu);}
+#centre table.simulateur.fz-convoi-info > tbody > tr:nth-child(3) > td{color:var(--fzs-vert);}
+#centre table.simulateur.fz-convoi-info > tbody > tr:nth-child(4) > td{color:var(--fzs-orange);}
+#centre table.simulateur.fz-convoi-info > tbody > tr:first-child > td{border-bottom:0;}
+#centre table.simulateur.fz-convoi-info a.fz-ci-fill{color:inherit!important;cursor:pointer;border-bottom:1px dashed currentColor;padding:0 2px;}
+#centre table.simulateur.fz-convoi-info a.fz-ci-fill:hover{background:rgba(0,0,0,.08);}
+#centre table.simulateur.fz-convoi-info a.fz-ci-fill.fz-ci-done{background:rgba(13,116,5,.2);}
+#centre table.simulateur.fz-convoi-info tr.fz-ci-note td{font-size:11px;font-weight:normal;text-align:center!important;color:var(--fzs-doux);border-bottom:0;}
+#centre table.simulateur.fz-convoi-info > tbody > tr.fz-ci-simhead > td{text-align:left!important;font-size:12px!important;font-variant:small-caps;background:var(--fzs-alt)!important;border-top:1px solid var(--fzs-bord);color:#000;}
+#centre table.simulateur.fz-convoi-info .fz-ci-ctl{float:right;display:inline-flex;align-items:center;gap:4px;}
+#centre table.simulateur.fz-convoi-info .fz-ci-ctl button{width:22px;height:22px;padding:0;font-weight:bold;cursor:pointer;background:linear-gradient(#e4d091,#ccb879);border:1px solid var(--fzs-bord2);border-radius:4px;}
+#centre table.simulateur.fz-convoi-info .fz-ci-lvl{width:52px!important;height:22px;box-sizing:border-box;text-align:center!important;font-weight:bold;-moz-appearance:textfield;}
+#centre table.simulateur.fz-convoi-info .fz-ci-lvl::-webkit-inner-spin-button{display:none;}
+#centre table.simulateur.fz-convoi-info tr.fz-ci-sim > td{padding:4px 8px 8px!important;font-size:13px;font-weight:normal;color:#000;border-bottom:0;}
+#centre table.fz-ci-simt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+#centre table.fz-ci-simt th{font-size:11px!important;font-variant:small-caps;text-align:right!important;padding:3px 8px!important;border-bottom:1px solid var(--fzs-bord)!important;}
+#centre table.fz-ci-simt td{padding:3px 8px!important;text-align:right!important;font-weight:bold;border-bottom:1px solid rgba(102,88,50,.25)!important;}
+#centre table.fz-ci-simt td:first-child{text-align:left!important;font-weight:normal;}
+#centre table.fz-ci-simt td:nth-child(3){color:var(--fzs-bleu);}
+#centre table.fz-ci-simt em{font-style:normal;color:var(--fzs-doux);}
+#centre table.fz-ci-simt em.up{color:var(--fzs-vert);}
+#centre table.fz-ci-simt em.down{color:var(--fzs-rouge);}

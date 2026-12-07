@@ -1,0 +1,4 @@
+/* v1.89 : variante standard — liens « Annuler » (attaques, ponte, convois, chantiers) en croix rouge, sans lueur */
+#centre a.fz-cancel{display:inline-block!important;width:16px!important;height:16px!important;margin:0 4px!important;vertical-align:middle!important;font-size:0!important;line-height:0!important;color:transparent!important;text-decoration:none!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c5130f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229.5%22%20fill%3D%22%23c5130f%22%20fill-opacity%3D%22.12%22%2F%3E%3Cpath%20d%3D%22M8.5%208.5l7%207M15.5%208.5l-7%207%22%20stroke-width%3D%222.4%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important;}
+#centre a.fz-cancel *{display:none!important;}
+#centre a.fz-cancel:hover{transform:scale(1.15);}

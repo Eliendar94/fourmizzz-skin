@@ -1,0 +1,50 @@
+/* v1.89 : variante standard — Messagerie */
+/* vignette de type devant le titre de chaque message (couleur posée par le script, assombrie pour le fond beige) */
+#messagerie .fz-tag{--fzs-tag:color-mix(in srgb,var(--tag) 55%,#000);display:inline-block;box-sizing:border-box;min-width:70px;margin-right:8px;padding:0 5px;border:1px solid var(--fzs-tag);border-radius:4px;background:color-mix(in srgb,var(--tag) 18%,transparent);color:var(--fzs-tag)!important;font-size:10px;font-weight:bold;line-height:14px;text-align:center;vertical-align:middle;white-space:nowrap;}
+#messagerie .fz-tag-arrow{margin-left:4px;font-size:9px;filter:brightness(.6);}
+#messagerie .fz-new{display:inline-block;margin:0 8px 0 0;padding:0 6px;border:1px solid #0000aa;border-radius:4px;color:#0000aa!important;font-size:10px;font-weight:bold;line-height:14px;vertical-align:middle;}
+#centre #messagerie tr.fz-unread a.intitule_message{font-weight:bold!important;}
+/* rapports de combat : liseré à la couleur du lieu, unités à leur couleur, victoire / défaite */
+:is(#messagerie,#fz-sim) div.fz-rc{border-left:3px solid var(--fzs-rc,var(--fzs-bord));padding-left:10px;line-height:1.55;}
+:is(#messagerie,#fz-sim) div.fz-rc-zone-tdc{--fzs-rc:#c5130f;}
+:is(#messagerie,#fz-sim) div.fz-rc-zone-dome{--fzs-rc:#b35c00;}
+:is(#messagerie,#fz-sim) div.fz-rc-zone-loge{--fzs-rc:#0d7405;}
+:is(#messagerie,#fz-sim) div.fz-rc-chasse{--fzs-rc:#0d7405;}
+:is(#messagerie,#fz-sim) .fz-rc-lieu{padding:0 5px;border:1px solid currentColor;border-radius:4px;font-variant:small-caps;white-space:nowrap;}
+:is(#messagerie,#fz-sim) .fz-rc-tdc{color:#c5130f!important;}
+:is(#messagerie,#fz-sim) .fz-rc-dome{color:#b35c00!important;}
+:is(#messagerie,#fz-sim) .fz-rc-loge{color:#0d7405!important;}
+:is(#messagerie,#fz-sim) .fz-rc-troupes{color:var(--fzs-doux);}
+:is(#messagerie,#fz-sim) .fz-rc-ennemi{font-weight:bold;}
+:is(#messagerie,#fz-sim) :is(.fz-rc-bonus,strong.fz-rc-victoire){color:var(--fzs-vert)!important;}
+:is(#messagerie,#fz-sim) :is(strong.fz-rc-tues,strong.fz-rc-defaite){color:var(--fzs-rouge)!important;}
+:is(#messagerie,#fz-sim) strong.fz-rc-fin{display:inline-block;margin-top:2px;}
+:is(#messagerie,#fz-sim) :is(.fz-rc-nb,strong.fz-rc-degats,strong.fz-rc-tues,.fz-rc-ennemi){white-space:nowrap;}
+/* bilan des combats et des chasses, en fin de conversation */
+:is(#messagerie,#fz-sim) .fz-bilan{margin:10px 0 6px;padding:6px 10px 8px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-left:3px solid var(--fzs-bord);}
+:is(#messagerie,#fz-sim) .fz-bilan-titre{font-weight:bold;font-variant:small-caps;font-size:14px;color:var(--fzs-titre);margin-bottom:4px;}
+:is(#messagerie,#fz-sim) .fz-bilan-l{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;padding:2px 0;border-bottom:1px solid rgba(102,88,50,.25);}
+:is(#messagerie,#fz-sim) .fz-bilan-l:last-child{border-bottom:0;}
+:is(#messagerie,#fz-sim) .fz-bilan-lib{color:var(--fzs-doux);}
+:is(#messagerie,#fz-sim) .fz-bilan-val{font-weight:bold;font-variant-numeric:tabular-nums;text-align:right;}
+:is(#messagerie,#fz-sim) .fz-bilan-val small{font-weight:normal;}
+:is(#messagerie,#fz-sim) .fz-bilan-xp{display:inline-block;margin-left:12px;font-weight:normal;white-space:nowrap;}
+:is(#messagerie,#fz-sim) .fz-bilan-xp:first-child{margin-left:0;}
+:is(#messagerie,#fz-sim) .fz-bilan-plus{color:var(--fzs-vert)!important;}
+:is(#messagerie,#fz-sim) .fz-bilan-moins{color:var(--fzs-rouge)!important;}
+:is(#messagerie,#fz-sim) .fz-flood-cm2{font-weight:bold;white-space:nowrap;}
+:is(#messagerie,#fz-sim) table.fz-bilan-armee{width:100%;margin-top:6px;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;}
+:is(#messagerie,#fz-sim) table.fz-bilan-armee :is(th,td){padding:2px 6px;text-align:right;border:0;border-bottom:1px solid rgba(102,88,50,.25);background:transparent!important;}
+:is(#messagerie,#fz-sim) table.fz-bilan-armee th{font-weight:normal;}
+:is(#messagerie,#fz-sim) table.fz-bilan-armee th:first-child{text-align:left;width:34%;}
+:is(#messagerie,#fz-sim) table.fz-bilan-armee tr:first-child th{font-weight:bold;font-variant:small-caps;}
+:is(#messagerie,#fz-sim) table.fz-bilan-armee td{font-weight:bold;}
+:is(#messagerie,#fz-sim) table.fz-bilan-armee tr:last-child :is(th,td){border-bottom:0;border-top:1px solid var(--fzs-bord);font-weight:bold;}
+:is(#messagerie,#fz-sim) .fz-bilan-note{margin-top:4px;font-size:.85em;color:var(--fzs-doux);}
+#fz-sim{margin:6px 0 10px;}
+#fz-sim > .contenuJoueur{text-align:left;}
+/* grands nombres abrégés (le nombre exact reste en infobulle) */
+.fz-abr > .fz-orig{display:none;}
+.fz-abr::after{content:attr(data-abr);}
+.fz-abr{cursor:help;white-space:nowrap;}
+@media screen and (max-width:41em){:is(#messagerie,#fz-sim) table.fz-bilan-armee :is(th,td){padding:2px 1px;font-size:11px;}}
