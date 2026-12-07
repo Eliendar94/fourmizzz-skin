@@ -45,9 +45,11 @@ html body #centre tr.ligneAmelioration.fz-u-ouv{--fzs-zone:#e08a00;}
 html body #centre tr.ligneAmelioration.fz-u-mil{--fzs-zone:#c5130f;}
 html body #centre tr.ligneAmelioration.fz-u-mil.fz-u-ok{--fzs-zone:#0d7405;}
 }
-/* bouton de destination (Loge / Dôme / TdC) à droite des coûts, sur la même hauteur, au lieu d'une ligne en dessous :
-   la ligne de l'unité garde la hauteur de son image (ordinateur ; sur téléphone, la carte a sa propre disposition) */
+/* bouton de destination (Loge / Dôme / TdC) à gauche du bouton « Pondre », à sa hauteur, au lieu d'une ligne sous les coûts :
+   la ligne de l'unité garde la hauteur de son image. La description lui laisse la place (ordinateur seulement ; sur téléphone,
+   la carte a sa propre disposition) */
 @media screen and (min-width:61.0625em){
 html body #centre td.cout_amelioration.fz-ponte-cell{position:relative;}
-html body #centre td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:absolute!important;right:6px;bottom:12px;margin:0!important;padding:1px 8px!important;}
+html body #centre td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:absolute!important;top:14px;right:calc(100% + 8px);height:24px;box-sizing:border-box;display:flex!important;align-items:center;margin:0!important;padding:0 8px!important;white-space:nowrap;}
+html body #centre tr.ligneAmelioration:is(.fz-u-ok,.fz-u-ouv):has(td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]) > td.desciption_amelioration{padding-right:96px!important;}
 }
