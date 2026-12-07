@@ -30,3 +30,15 @@
       el.dataset.fzsCouleur = el.style.color;
     });
   }
+
+  // v1.94 : suivi par MutationObserver au lieu d'un passage toutes les 700 ms. Certains fragments reposent leur couleur claire
+  // chaque seconde (temps de trajet de la page Membres) : corrigée avant l'affichage suivant, elle ne clignote plus.
+  // Nos propres corrections déclenchent une mutation de plus, sans effet (data-fzs-couleur identique).
+  function couleursLisiblesSuivre() {
+    let prevu = false;
+    const obs = new MutationObserver(() => { if (!prevu) { prevu = true; queueMicrotask(() => { prevu = false; couleursLisibles(); }); } });
+    const cibles = () => ['centre', 'fz-arr-pop'].map((id) => document.getElementById(id)).filter(Boolean);
+    const suivis = new WeakSet();
+    const brancher = () => cibles().forEach((el) => { if (!suivis.has(el)) { suivis.add(el); obs.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] }); } });
+    brancher(); setInterval(() => { brancher(); couleursLisibles(); }, 3000); // #fz-arr-pop est créé plus tard ; filet de sécurité
+  }

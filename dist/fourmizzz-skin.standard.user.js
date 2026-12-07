@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin standard
 // @namespace    fourmizzz-skin-standard
-// @version      1.93
+// @version      1.94
 // @description  Ergonomie du skin Fourmizzz, avec l'apparence d'origine du jeu (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -769,7 +769,7 @@ markArmyHead(); colorArmyUnits();
 if (/alliance/i.test(location.pathname)) { fixMembers(); setInterval(fixMembers, 1000); }
 if (document.getElementById('messagerie')) { suivreDossierMessagerie(); tagMessages(); setInterval(tagMessages, 1500); colorCombatReports(); new MutationObserver(colorCombatReports).observe(document.getElementById('messagerie'), { childList: true, subtree: true }); }
 simulateurCombat();
-couleursLisibles(); setInterval(couleursLisibles, 700);
+couleursLisibles(); couleursLisiblesSuivre();
 };
 const demarrer = () => onReady();
 function mobileLeftBoxesButton() {
@@ -1740,6 +1740,14 @@ h = Math.round(h * 60 + 360) % 360;
 el.style.setProperty('color', fzsTeinteJeu(h), el.style.getPropertyPriority('color'));
 el.dataset.fzsCouleur = el.style.color;
 });
+}
+function couleursLisiblesSuivre() {
+let prevu = false;
+const obs = new MutationObserver(() => { if (!prevu) { prevu = true; queueMicrotask(() => { prevu = false; couleursLisibles(); }); } });
+const cibles = () => ['centre', 'fz-arr-pop'].map((id) => document.getElementById(id)).filter(Boolean);
+const suivis = new WeakSet();
+const brancher = () => cibles().forEach((el) => { if (!suivis.has(el)) { suivis.add(el); obs.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] }); } });
+brancher(); setInterval(() => { brancher(); couleursLisibles(); }, 3000);
 }
 let fzsConvoiP = null;
 function fzsLireConvoi() {
