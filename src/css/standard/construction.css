@@ -25,7 +25,7 @@
 #centre .fz-chantier-file i{width:7px;height:7px;border-radius:50%;background:#e0a800;}
 #centre .fz-chantier-file.fz-attente i{opacity:.35;}
 #centre .fz-chantier-file em{font-style:normal;font-weight:bold;}
-/* panneaux (ordinateur) : chaque bâtiment encadré de vert, chaque recherche de violet (couleur de la zone, comme son bouton) */
+/* panneaux au survol (ordinateur, voir palette.css) : bâtiment en vert, recherche en violet (comme leur bouton) */
 @media screen and (min-width:61.0625em){
 html body #centre tr.ligneAmelioration:has(.photo_batiment){--fzs-zone:#14a454;}
 html body #centre tr.ligneAmelioration:has(.photo_recherche){--fzs-zone:#8b3fe6;}
