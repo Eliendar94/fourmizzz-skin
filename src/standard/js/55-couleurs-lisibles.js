@@ -18,7 +18,7 @@
   function couleursLisibles() {
     document.querySelectorAll('#centre [style*="color"], #fz-arr-pop [style*="color"]').forEach((el) => {
       const c = el.style.color; if (!c || el.dataset.fzsCouleur === c) return;
-      if (el.closest('td.fmz-mem-role, .fz-unit, .fz-unit-qty')) return; // v1.98 : unités aux couleurs d'origine, avec liseré (palette.css)
+      if (el.closest('td.fmz-mem-role, .fz-unit, .fz-unit-qty')) return; // v1.98 : unités aux couleurs d'origine du jeu (v1.99 : sans liseré)
       if (el.closest('td.fmz-mem-role')) return; // v1.95 : grades de la page Membres (fmz-moderne) laissés à leurs couleurs d'origine
       const m = c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (!m) return;
       const [r, g, b] = [m[1], m[2], m[3]].map((v) => v / 255);
