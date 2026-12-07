@@ -1,6 +1,8 @@
 /* v1.89 : variante standard — page Armée */
 /* ligne d'en-tête des troupes (Unités / Terrain de chasse / Dôme / Loge) */
-#centre table.simulateur tr.fz-thead > td{background:var(--fzs-alt)!important;border-block:1px solid var(--fzs-bord)!important;font-variant:small-caps;}
+/* v1.96 : :not(:has(table)) — sur la page d'attaque, la ligne repérée par markArmyHead est celle qui contient tout le
+   formulaire (Lieu, Armée, OptiFlood) : elle assombrissait tout le panneau */
+#centre table.simulateur tr.fz-thead:not(:has(table)) > td{background:var(--fzs-alt)!important;border-block:1px solid var(--fzs-bord)!important;font-variant:small-caps;}
 /* second panneau « Statistiques » (Vie, Dégâts…) sous celui des troupes, mêmes colonnes */
 #centre table.simulateur h3.fz-band{margin:2px 0 8px!important;text-align:center!important;color:var(--fzs-titre);font-style:italic;}
 #centre table.simulateur.fz-stats{margin-top:14px!important;box-sizing:border-box;}
