@@ -5,8 +5,14 @@
 /* infobulles du skin (data-tip) au style des infobulles du jeu (.ui-tooltip) */
 #centre .fz-build-wrap{position:relative;}
 #centre .fz-build-wrap[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:50%;right:calc(100% + 10px);transform:translateY(-50%);z-index:60;white-space:nowrap;padding:3px 8px;font-size:.8em;font-weight:normal;color:#000;background:var(--fzs-fond);border:1px solid var(--fzs-bord);box-shadow:0 0 7px #000;pointer-events:none;}
-/* noms d'unités aux couleurs de la page Stat : assombries pour rester lisibles sur le fond beige (couleurs claires) */
-#centre .fz-unit,#centre .fz-unit-qty{font-weight:bold;filter:brightness(.7) saturate(1.6);}
+/* noms d'unités aux couleurs de la page Stat (assombries par couleursLisibles(), src/standard/js/55-couleurs-lisibles.js) */
+#centre .fz-unit,#centre .fz-unit-qty{font-weight:bold;}
 /* éléments d'origine masqués par le skin (leur texte reste dans la page pour les autres scripts) */
 #centre td.fz-hidden-td,#centre .fz-build-wrap.fz-hidden,#centre .ppApres.fz-pp-hidden,#centre .fz-hidden-p{display:none!important;}
 #centre input.fz-hidden-input:not(#fz-none):not(#fz-none2){display:none!important;}
+/* panneaux colorés des pages Reine / Construction / Laboratoire (ordinateur) : couleur de la zone dans --fzs-zone (posée
+   dans reine.css et construction.css) ; liseré de couleur, bandeau à gauche, fond légèrement teinté, coins arrondis */
+@media screen and (min-width:61.0625em){
+html body #centre tr.ligneAmelioration[style],html body #centre tr.ligneAmelioration{background-color:color-mix(in srgb,var(--fzs-zone,transparent) 7%,var(--fzs-panneau))!important;outline:2px solid var(--fzs-zone,transparent);outline-offset:-2px;border-radius:6px;}
+html body #centre tr.ligneAmelioration > td:first-child{box-shadow:inset 6px 0 0 var(--fzs-zone,transparent);}
+}

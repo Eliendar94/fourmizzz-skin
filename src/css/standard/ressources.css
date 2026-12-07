@@ -5,7 +5,7 @@
 #boite_ouvriere .fz-ring svg text{fill:#000!important;font-family:Verdana,sans-serif!important;}
 #boite_ouvriere .fz-ring svg circle[stroke^="rgba(255,255,255"]{stroke:rgba(0,0,0,.15)!important;}
 #boite_ouvriere .fz-ring svg circle{filter:none!important;}
-#boite_ouvriere .fz-ring-lbl{font-size:12px;font-weight:bold;filter:brightness(.6);}
+#boite_ouvriere .fz-ring-lbl{font-size:12px;font-weight:bold;}
 #boite_ouvriere .fz-ring-txt{display:inline-flex;flex-direction:column;gap:2px;}
 #boite_ouvriere .fz-ring-qty{font-size:13px;font-weight:bold;color:#000;margin-left:2px;font-variant-numeric:tabular-nums;}
 #boite_ouvriere .fz-ring-ico{width:16px!important;height:16px!important;vertical-align:-3px;margin-left:5px;}

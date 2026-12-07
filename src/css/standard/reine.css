@@ -39,3 +39,8 @@ html body #centre div.cliquable3[data-fz-dest]:is([data-fz-dest="tdc"],[data-fz-
 #centre td.fz-tcell{font-size:0!important;white-space:nowrap;}
 #centre td.fz-tcell > .fz-time{font-size:12.8px;display:inline-grid;grid-template-columns:1.9em 2.7em 2.6em 2.5em;font-variant-numeric:tabular-nums;}
 #centre td.fz-tcell .fz-t{text-align:right;}
+/* panneaux (ordinateur) : ouvrière encadrée d'orange, autres unités de rouge */
+@media screen and (min-width:61.0625em){
+html body #centre tr.ligneAmelioration.fz-u-ouv{--fzs-zone:#e08a00;}
+html body #centre tr.ligneAmelioration.fz-u-mil{--fzs-zone:#c5130f;}
+}

@@ -1,17 +1,27 @@
 /* v1.89 : boutons d'action « proxy » (relaient le clic du joueur vers le bouton d'origine du jeu, caché dans son formulaire).
-   Couleurs du tableau de CLAUDE.md, sans effet métallique : aplat, liseré plus sombre, coins arrondis comme les boutons du jeu. */
+   Couleurs du tableau de CLAUDE.md, sans effet métallique : dégradé deux tons, reflet en haut, relief et ombre portée,
+   pictogramme devant le libellé, coins arrondis comme les boutons du jeu ; s'enfonce au clic. */
 #centre .fz-build-wrap{display:block;margin:0 0 8px;}
-#centre a.fz-build-btn,#centre span.fz-build-btn{--fzs-b:#14a454;--fzs-b2:#0b7a3d;--fzs-bt:#fff;display:block;min-width:150px;box-sizing:border-box;padding:6px 14px;text-align:center;font-weight:bold;font-size:13px;text-decoration:none!important;color:var(--fzs-bt)!important;background:var(--fzs-b)!important;border:2px solid var(--fzs-b2)!important;border-radius:6px;cursor:pointer;}
-#centre a.fz-build-btn:hover{filter:brightness(1.1);}
-#centre a.fz-build-btn:active{filter:brightness(.92);}
+#centre a.fz-build-btn,#centre span.fz-build-btn{--fzs-b1:#4fd88a;--fzs-b:#14a454;--fzs-b2:#0b6e38;--fzs-bt:#fff;--fzs-bo:rgba(0,0,0,.35);
+  position:relative;display:block;min-width:150px;box-sizing:border-box;padding:6px 14px;text-align:center;font-weight:bold;font-size:13px;letter-spacing:.03em;text-decoration:none!important;
+  color:var(--fzs-bt)!important;text-shadow:0 1px 0 var(--fzs-bo);background:linear-gradient(180deg,var(--fzs-b1),var(--fzs-b) 60%)!important;
+  border:1px solid var(--fzs-b2)!important;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.18),0 2px 3px rgba(60,45,10,.45);
+  cursor:pointer;transition:transform .08s,box-shadow .08s,filter .12s;}
+/* pictogramme devant le libellé (texte, aucune image) */
+#centre a.fz-build-btn::before{content:var(--fzs-ico,"");margin-right:7px;font-weight:normal;}
+#centre a.fz-build-btn:hover{filter:brightness(1.08) saturate(1.1);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.18),0 3px 5px rgba(60,45,10,.5);}
+#centre a.fz-build-btn:active{transform:translateY(1px);filter:brightness(.95);box-shadow:inset 0 2px 3px rgba(0,0,0,.3),0 1px 1px rgba(60,45,10,.4);}
 #centre a.fz-build-btn img{display:none!important;}
-#centre a.fz-build-btn.fz-research{--fzs-b:#8b3fe6;--fzs-b2:#5f1fb0;}
-#centre a.fz-build-btn.fz-ponte{--fzs-b:#ff9f1c;--fzs-b2:#d96a00;--fzs-bt:#2a1600;}
-#centre a.fz-build-btn.fz-convoi{--fzs-b:#2a6fe0;--fzs-b2:#1747a8;}
-#centre a.fz-build-btn.fz-attack{--fzs-b:#d42a3a;--fzs-b2:#8e1220;}
-#centre a.fz-build-btn.fz-recolte{--fzs-b:#ffb020;--fzs-b2:#c98400;--fzs-bt:#2a1600;padding:4px 12px;font-size:12px;}
-/* désactivé (ressources ou prérequis manquants) : gris */
-#centre :is(a,span).fz-build-btn.fz-disabled{background:#a89a74!important;border-color:#7d7152!important;color:#e9e1c8!important;cursor:not-allowed;filter:none;}
+#centre a.fz-build-btn:not(.fz-research):not(.fz-ponte):not(.fz-convoi):not(.fz-attack):not(.fz-recolte){--fzs-ico:"⚒";}
+#centre a.fz-build-btn.fz-research{--fzs-b1:#c08cff;--fzs-b:#8b3fe6;--fzs-b2:#5f1fb0;--fzs-ico:"⚗";}
+#centre a.fz-build-btn.fz-ponte{--fzs-b1:#ffd25a;--fzs-b:#ff9f1c;--fzs-b2:#b85a00;--fzs-bt:#2a1600;--fzs-bo:rgba(255,240,200,.6);--fzs-ico:"✚";}
+#centre a.fz-build-btn.fz-convoi{--fzs-b1:#7ab8ff;--fzs-b:#2a6fe0;--fzs-b2:#1747a8;--fzs-ico:"➜";}
+#centre a.fz-build-btn.fz-attack{--fzs-b1:#ff7b86;--fzs-b:#d42a3a;--fzs-b2:#8e1220;--fzs-ico:"⚔";}
+#centre a.fz-build-btn.fz-recolte{--fzs-b1:#ffe066;--fzs-b:#ffb020;--fzs-b2:#b97800;--fzs-bt:#2a1600;--fzs-bo:rgba(255,240,200,.6);--fzs-ico:"";padding:4px 12px;font-size:12px;}
+#centre a.fz-build-btn:is(.fz-sim-chasse,.fz-flood){--fzs-ico:"";}
+/* désactivé (ressources ou prérequis manquants) : gris, à plat */
+#centre :is(a,span).fz-build-btn.fz-disabled{background:linear-gradient(180deg,#bdb08c,#a89a74)!important;border-color:#7d7152!important;color:#ece5cf!important;text-shadow:0 1px 0 rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);cursor:not-allowed;filter:none;transform:none;}
+#centre a.fz-build-btn.fz-disabled::before{content:none;}
 /* boutons d'action en ligne (Convoi, Attaquer, Floods, Récolter, simulateurs) */
 #centre .fz-build-wrap.fz-act-wrap{display:inline-block;min-width:240px;margin:6px 0 2px;vertical-align:middle;}
 #centre .fz-build-wrap.fz-act-wrap > a.fz-build-btn{white-space:nowrap;}

@@ -1,7 +1,7 @@
 /* v1.89 : variante standard — Messagerie */
 /* vignette de type devant le titre de chaque message (couleur posée par le script, assombrie pour le fond beige) */
 #messagerie .fz-tag{--fzs-tag:color-mix(in srgb,var(--tag) 55%,#000);display:inline-block;box-sizing:border-box;min-width:70px;margin-right:8px;padding:0 5px;border:1px solid var(--fzs-tag);border-radius:4px;background:color-mix(in srgb,var(--tag) 18%,transparent);color:var(--fzs-tag)!important;font-size:10px;font-weight:bold;line-height:14px;text-align:center;vertical-align:middle;white-space:nowrap;}
-#messagerie .fz-tag-arrow{margin-left:4px;font-size:9px;filter:brightness(.6);}
+#messagerie .fz-tag-arrow{margin-left:4px;font-size:9px;}
 #messagerie .fz-new{display:inline-block;margin:0 8px 0 0;padding:0 6px;border:1px solid #0000aa;border-radius:4px;color:#0000aa!important;font-size:10px;font-weight:bold;line-height:14px;vertical-align:middle;}
 #centre #messagerie tr.fz-unread a.intitule_message{font-weight:bold!important;}
 /* rapports de combat : liseré à la couleur du lieu, unités à leur couleur, victoire / défaite */
