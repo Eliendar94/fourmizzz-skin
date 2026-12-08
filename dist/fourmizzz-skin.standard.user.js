@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin standard
 // @namespace    fourmizzz-skin-standard
-// @version      1.99
+// @version      2.00
 // @description  Ergonomie du skin Fourmizzz, avec l'apparence d'origine du jeu (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -1729,6 +1729,7 @@ return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(', ')})`;
 function couleursLisibles() {
 document.querySelectorAll('#centre [style*="color"], #fz-arr-pop [style*="color"]').forEach((el) => {
 const c = el.style.color; if (!c || el.dataset.fzsCouleur === c) return;
+if (c === 'rgb(159, 232, 85)' && el.closest('.fz-unit, .fz-unit-qty')) { el.style.setProperty('color', '#6cbf24', el.style.getPropertyPriority('color')); el.dataset.fzsCouleur = el.style.color; return; }
 if (el.closest('td.fmz-mem-role, .fz-unit, .fz-unit-qty')) return;
 if (el.closest('td.fmz-mem-role')) return;
 const m = c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (!m) return;
