@@ -22,6 +22,7 @@
     if (document.querySelector('#centre :is(.photo_batiment,.photo_recherche)')) { cartesMobiles(); setInterval(cartesMobiles, 1500); FZ_MQ_CARTES.addEventListener('change', cartesMobiles); }
     if (document.querySelector('#centre .photo_unite')) { cartesReine(); setInterval(cartesReine, 1500); FZ_MQ_CARTES.addEventListener('change', cartesReine); }
     if (document.querySelector('#centre .photo_unite')) { reinePanneaux(); setInterval(reinePanneaux, 1500); } // encarts Armée / Ponte sur 24 h (ordinateur)
+    if (document.getElementById('tabChoixArmee')) { attaqueStatistiques(); setInterval(attaqueStatistiques, 700); } // v2.11 : panneau Statistiques de l'attaque
     ressourcesTableau(); setTimeout(ressourcesTableau, 1500); setInterval(ressourcesTableau, 2000); // v2.04 : tableau Remplissage à la place des anneaux
     if (document.getElementById('nbNourriture')) { productionTable(); setInterval(productionTable, 1000); }
     moveReturnTimer();

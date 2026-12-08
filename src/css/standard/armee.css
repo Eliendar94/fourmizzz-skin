@@ -29,3 +29,14 @@ html body #centre #tabChoixArmee{border-collapse:separate!important;border-spaci
 html body #centre #tabChoixArmee > tbody > tr > :is(th,td):is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(5)){border-left:2px solid var(--fzs-panneau)!important;}
 html body #centre #tabChoixArmee > tbody > tr:first-child > *{background:var(--fzs-alt)!important;border-bottom:1px solid var(--fzs-bord)!important;padding-top:3px!important;padding-bottom:3px!important;vertical-align:middle!important;}
 html body #centre #tabChoixArmee > tbody > tr > td{padding-top:1px!important;padding-bottom:1px!important;vertical-align:middle!important;}
+/* v2.11 : page d'attaque — panneau « Statistiques de l'attaque » (59-attaque-statistiques.js), au style des tableaux d'armée */
+html body #centre #fzs-stats-attaque{margin:14px auto 6px;border-collapse:separate;border-spacing:0 2px;font-variant-numeric:tabular-nums;min-width:520px;}
+html body #centre #fzs-stats-attaque caption{font:italic bold 1.25em Verdana,sans-serif;color:var(--fzs-titre);padding-bottom:6px;}
+html body #centre #fzs-stats-attaque thead th{background:var(--fzs-alt);border-bottom:1px solid var(--fzs-bord);font-variant:small-caps;padding:3px 10px;white-space:nowrap;}
+html body #centre #fzs-stats-attaque :is(td,th){padding:2px 10px;text-align:right;}
+html body #centre #fzs-stats-attaque :is(td,th):first-child{text-align:left;}
+html body #centre #fzs-stats-attaque > * > tr > :nth-child(n+2){border-left:2px solid var(--fzs-panneau);}
+html body #centre #fzs-stats-attaque tbody tr:nth-child(even) > *{background:var(--fzs-alt);}
+html body #centre #fzs-stats-attaque td.fzs-nom{font-weight:bold;}
+html body #centre #fzs-stats-attaque tfoot > tr > *{background:var(--fzs-alt);border-top:1px solid var(--fzs-bord);font-weight:bold;}
+html body #centre #fzs-stats-attaque td.fzs-vide{text-align:center;color:var(--fzs-doux);font-style:italic;}
