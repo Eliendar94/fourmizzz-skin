@@ -23,3 +23,9 @@ html body #centre table.simulateur:has(> tbody > tr.fz-thead):not(:has(table)){b
 html body #centre table.simulateur:has(> tbody > tr.fz-thead):not(:has(table)) > tbody > tr:has(> td:nth-child(10)) > td:is(:nth-child(2),:nth-child(5),:nth-child(8)),
 html body #centre table.simulateur:has(> tbody > tr.fz-thead):not(:has(table)) > tbody > tr:not(:has(> td:nth-child(5))) > td:nth-child(n+2){border-left:2px solid var(--fzs-panneau)!important;}
 html body #centre table.simulateur tr.fz-thead:not(:has(table)) > td{border-top:0!important;border-bottom:1px solid var(--fzs-bord)!important;padding-top:3px!important;padding-bottom:3px!important;}
+/* v2.10 : page d'attaque — tableau des troupes (#tabChoixArmee) harmonisé avec celui de la page Armée : fins liserés
+   clairs entre les lignes et entre les colonnes Terrain / Fourmilière / Loge / Armée, en-tête souligné sur fond plus foncé */
+html body #centre #tabChoixArmee{border-collapse:separate!important;border-spacing:0 2px!important;}
+html body #centre #tabChoixArmee > tbody > tr > :is(th,td):is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(5)){border-left:2px solid var(--fzs-panneau)!important;}
+html body #centre #tabChoixArmee > tbody > tr:first-child > *{background:var(--fzs-alt)!important;border-bottom:1px solid var(--fzs-bord)!important;padding-top:3px!important;padding-bottom:3px!important;vertical-align:middle!important;}
+html body #centre #tabChoixArmee > tbody > tr > td{padding-top:1px!important;padding-bottom:1px!important;vertical-align:middle!important;}
