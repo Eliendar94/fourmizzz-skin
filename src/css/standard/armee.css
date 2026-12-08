@@ -10,3 +10,7 @@
 #centre table.simulateur.fz-stats tr.fz-stats-cols > td{font-weight:bold;font-variant:small-caps;background:var(--fzs-alt)!important;border-bottom:1px solid var(--fzs-bord);padding:3px 6px!important;}
 /* v1.97 : page d'attaque — tableau des troupes centré dans son cadre « Armée » */
 html body #centre #tabChoixArmee{margin-left:auto!important;margin-right:auto!important;}
+/* v2.01 : page d'attaque — bouton rond « ▼ » de l'en-tête Armée redessiné en vectoriel (57-attaque-bouton-armee.js), centré */
+html body #centre #tabChoixArmee th.fzs-th-armee{text-align:center!important;vertical-align:middle!important;white-space:nowrap;}
+html body #centre #tabChoixArmee img.fzs-btn-armee{width:22px!important;height:22px!important;vertical-align:middle!important;position:relative!important;top:-1px!important;margin:0 4px 0 0!important;cursor:pointer;transition:transform .12s;}
+html body #centre #tabChoixArmee img.fzs-btn-armee:hover{transform:scale(1.12);}

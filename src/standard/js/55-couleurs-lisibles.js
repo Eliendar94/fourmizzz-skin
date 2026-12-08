@@ -18,8 +18,8 @@
   function couleursLisibles() {
     document.querySelectorAll('#centre [style*="color"], #fz-arr-pop [style*="color"]').forEach((el) => {
       const c = el.style.color; if (!c || el.dataset.fzsCouleur === c) return;
-      // v2.00 : Jeune Soldate Naine (#9FE855) un peu trop claire sur le beige : vert légèrement plus foncé, même teinte
-      if (c === 'rgb(159, 232, 85)' && el.closest('.fz-unit, .fz-unit-qty')) { el.style.setProperty('color', '#6cbf24', el.style.getPropertyPriority('color')); el.dataset.fzsCouleur = el.style.color; return; }
+      // v2.00 : Jeune Soldate Naine (#9FE855) un peu trop claire sur le beige : vert plus foncé, même teinte (v2.01 : d'un cran de plus)
+      if (c === 'rgb(159, 232, 85)' && el.closest('.fz-unit, .fz-unit-qty')) { el.style.setProperty('color', '#58a618', el.style.getPropertyPriority('color')); el.dataset.fzsCouleur = el.style.color; return; }
       if (el.closest('td.fmz-mem-role, .fz-unit, .fz-unit-qty')) return; // v1.98 : unités aux couleurs d'origine du jeu (v1.99 : sans liseré)
       if (el.closest('td.fmz-mem-role')) return; // v1.95 : grades de la page Membres (fmz-moderne) laissés à leurs couleurs d'origine
       const m = c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (!m) return;

@@ -22,6 +22,7 @@
     if (document.querySelector('#centre :is(.photo_batiment,.photo_recherche)')) { cartesMobiles(); setInterval(cartesMobiles, 1500); FZ_MQ_CARTES.addEventListener('change', cartesMobiles); }
     if (document.querySelector('#centre .photo_unite')) { cartesReine(); setInterval(cartesReine, 1500); FZ_MQ_CARTES.addEventListener('change', cartesReine); }
     if (document.querySelector('#centre .photo_unite')) { reinePanneaux(); setInterval(reinePanneaux, 1500); } // encarts Armée / Ponte sur 24 h (ordinateur)
+    if (document.getElementById('tabChoixArmee')) { attaqueBoutonArmee(); setInterval(attaqueBoutonArmee, 1500); } // v2.01 : bouton ▼ net et centré (page d'attaque)
     terrainRing(); warehouseRings(); setTimeout(warehouseRings, 1500); setTimeout(warehouseRings, 4000); setInterval(warehouseRings, 2000);
     if (document.getElementById('nbNourriture')) { productionTable(); setInterval(productionTable, 1000); }
     moveReturnTimer();
