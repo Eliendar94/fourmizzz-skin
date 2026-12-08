@@ -27,3 +27,22 @@
 /* « Les ouvrières rentreront dans » : au-dessus du réglage des récoltes, mis en avant */
 #boite_ouvriere .fz-retour{margin:10px 0 8px;text-align:center;font-size:14px;}
 #boite_ouvriere .fz-retour #retour_ouvrieres{font-weight:bold;color:var(--fzs-titre);}
+/* v2.04 : tableau « Remplissage » (58-ressources-tableau.js) à la place des anneaux, au style du tableau de production */
+#centre .fzs-cache{display:none!important;}
+#centre .fzs-recoltes-wrap{margin:4px 0 14px;}
+#centre table.fzs-recoltes{margin:0 auto;border-collapse:separate;border-spacing:0 2px;min-width:560px;font-variant-numeric:tabular-nums;}
+#centre table.fzs-recoltes thead th{background:var(--fzs-alt);border-bottom:1px solid var(--fzs-bord);font-variant:small-caps;text-align:left;padding:3px 10px;white-space:nowrap;}
+#centre table.fzs-recoltes tbody th{text-align:left;padding:4px 10px;white-space:nowrap;}
+#centre table.fzs-recoltes tbody td{padding:4px 10px;white-space:nowrap;}
+#centre table.fzs-recoltes tbody tr:nth-child(even) > *{background:var(--fzs-alt);}
+#centre table.fzs-recoltes td.fzs-qte img{height:16px;vertical-align:middle;}
+#centre table.fzs-recoltes .fzs-mini{display:inline-block;width:100px;height:10px;margin-right:8px;vertical-align:middle;background:var(--fzs-alt);border:1px solid var(--fzs-bord);box-shadow:inset 0 1px 2px rgba(0,0,0,.25);}
+#centre table.fzs-recoltes .fzs-mini i{display:block;height:100%;background:var(--fzs-c);}
+#centre table.fzs-recoltes td.fzs-rempl b{color:var(--fzs-c);}
+#centre table.fzs-recoltes td.fzs-plein-dans small{display:block;font-size:11px;color:var(--fzs-doux);}
+#centre table.fzs-recoltes .fzs-plein{color:var(--fzs-rouge);}
+@media screen and (max-width:41em){
+#centre table.fzs-recoltes{min-width:0;width:100%;font-size:12px;}
+#centre table.fzs-recoltes :is(th,td){padding:3px 4px!important;white-space:normal!important;}
+#centre table.fzs-recoltes .fzs-mini{width:50px;margin-right:4px;}
+}
