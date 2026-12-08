@@ -10,7 +10,10 @@
 #centre table.simulateur.fz-stats tr.fz-stats-cols > td{font-weight:bold;font-variant:small-caps;background:var(--fzs-alt)!important;border-bottom:1px solid var(--fzs-bord);padding:3px 6px!important;}
 /* v1.97 : page d'attaque — tableau des troupes centré dans son cadre « Armée » */
 html body #centre #tabChoixArmee{margin-left:auto!important;margin-right:auto!important;}
-/* v2.01 : page d'attaque — bouton rond « ▼ » de l'en-tête Armée redessiné en vectoriel (57-attaque-bouton-armee.js), centré */
-html body #centre #tabChoixArmee th.fzs-th-armee{text-align:center!important;vertical-align:middle!important;white-space:nowrap;}
-html body #centre #tabChoixArmee img.fzs-btn-armee{width:22px!important;height:22px!important;vertical-align:middle!important;position:relative!important;top:-1px!important;margin:0 4px 0 0!important;cursor:pointer;transition:transform .12s;}
-html body #centre #tabChoixArmee img.fzs-btn-armee:hover{transform:scale(1.12);}
+/* v2.01 : bouton rond « ▼ Tout déplacer ici » (fleche-armee.gif, pages Armée et attaque) redessiné en vectoriel — cercle
+   et triangle nets — et centré avec le titre de sa colonne. Seul le rendu change (content) : lien et clic du jeu inchangés. */
+html body #centre img[src*="fleche-armee"]{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2222%22%20height%3D%2222%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210.2%22%20fill%3D%22%23e4d091%22%20stroke%3D%22%233a2c00%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M7.2%209.4h9.6L12%2016.4z%22%20fill%3D%22%233a2c00%22%20stroke%3D%22%233a2c00%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")!important;width:22px!important;height:22px!important;position:static!important;left:auto!important;top:auto!important;vertical-align:middle!important;margin:0 5px 0 0!important;transition:transform .12s;}
+html body #centre a:hover > img[src*="fleche-armee"]{transform:scale(1.12);}
+html body #centre :is(td,th):is(:has(> a > img[src*="fleche-armee"]),:has(> img[src*="fleche-armee"])){text-align:center!important;vertical-align:middle!important;white-space:nowrap;}
+html body #centre :is(td,th):has(> a > img[src*="fleche-armee"]) > a{display:inline-block;vertical-align:middle;line-height:0;}
+html body #centre :is(td,th):has(> a > img[src*="fleche-armee"]) > strong{vertical-align:middle;}
