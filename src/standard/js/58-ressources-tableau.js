@@ -5,6 +5,50 @@
   // Couleurs choisies par le joueur : terrain du rouge (0 %) au vert (100 %), nourriture rouge, matériaux marron.
   // Les textes d'origine (ligne du terrain, « (Vous ne pouvez avoir plus d'une ouvrière par cm²) », phrases « … sera plein dans … »)
   // sont masqués, pas supprimés : les scripts tiers peuvent toujours les lire.
+  // v2.05 : « Plein dans » calculé quand le jeu n'affiche pas sa phrase « … sera plein dans … » : capacité actuelle des
+  // entrepôts (description de construction.php, lue en GET, gardée 10 min) − stock, divisé par le solde par jour
+  // (récolte = ouvrières affectées × 48, + champignonnière − consommation de l'armée, même calcul que le tableau de production).
+  let fzsCapP = null, fzsCap = null;
+  function fzsLireCapacites() {
+    if (fzsCapP) return fzsCapP;
+    try { const c = JSON.parse(localStorage.fzsCapacites || 'null'); if (c && Date.now() - c.t < 600e3) { fzsCap = c; return (fzsCapP = Promise.resolve(c)); } } catch (e) { /* cache illisible */ }
+    fzsCapP = fetch('/construction.php', { credentials: 'same-origin' }).then((r) => r.text()).then((h) => {
+      const d = new DOMParser().parseFromString(h, 'text/html'), c = { t: Date.now() };
+      d.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
+        const nom = ((tr.querySelector('h2') || {}).textContent || '').trim(), k = /^entrep.t de nourriture/i.test(nom) ? 'nourriture' : /^entrep.t de mat/i.test(nom) ? 'materiaux' : null;
+        const m = k && tr.textContent.replace(/\s+/g, ' ').match(/capacit[ée] actuelle\s*:\s*([\d\s\u00a0.]+)/i);
+        if (m) c[k] = +m[1].replace(/\D/g, '');
+      });
+      if (c.nourriture || c.materiaux) { try { localStorage.fzsCapacites = JSON.stringify(c); } catch (e) { /* stockage plein */ } }
+      fzsCap = c; return c;
+    }).catch(() => null);
+    return fzsCapP;
+  }
+  function fzsSoldeJour() {
+    const n = (id) => { const e = document.getElementById(id); return e ? +String(e.value || e.getAttribute('value') || '').replace(/\D/g, '') || 0 : 0; };
+    const r = { nourriture: n('RecolteNourriture') * 48, materiaux: n('RecolteMateriaux') * 48 };
+    const par = document.getElementById('nbNourriture') && document.getElementById('nbNourriture').closest('p');
+    if (par) {
+      let last = null, champi = 0;
+      for (const x of par.childNodes) {
+        if (x.nodeType === 1 && x.tagName === 'STRONG') last = x;
+        else if (x.nodeType === 3 && last && !last.id && /champignonni/i.test(x.textContent)) champi = +last.textContent.replace(/\D/g, '') || 0;
+      }
+      const m = par.textContent.replace(/\s+/g, ' ').match(/consomme\s+([\d\s\u00a0.]+)/i);
+      r.nourriture += champi - (m ? +m[1].replace(/\D/g, '') : 0);
+    }
+    return r;
+  }
+  function fzsPleinCalcule(k, stockTxt) {
+    if (!fzsCap || !fzsCap[k]) return null;
+    const stock = +String(stockTxt).replace(/\D/g, ''), cap = fzsCap[k], jour = fzsSoldeJour()[k];
+    if (stock >= cap) return '<b class="fzs-plein">Plein !</b>';
+    if (!(jour > 0)) return '—<small>ne se remplit pas</small>';
+    const sec = (cap - stock) / jour * 86400, j = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), mn = Math.floor(sec % 3600 / 60);
+    const fin = new Date(Date.now() + sec * 1000);
+    const le = `le ${fin.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })} à ${String(fin.getHours()).padStart(2, '0')}h${String(fin.getMinutes()).padStart(2, '0')}`;
+    return `${j ? j + ' j ' : ''}${j || h ? h + ' h ' : ''}${j ? '' : mn + ' min'}<small>${le}</small>`;
+  }
   function ressourcesTableau() {
     const box = document.getElementById('boite_ouvriere') || document.getElementById('centre'); if (!box) return;
     const strong = document.getElementById('zonePourcentageTdcUtil') || [...box.querySelectorAll('strong')].find((s) => /du terrain est exploit/i.test(s.textContent));
@@ -25,8 +69,12 @@
     const txtB = box.textContent.replace(/\s+/g, ' ');
     const plein = (re) => {
       const m = txtB.match(new RegExp('entrep.t de ' + re + ' sera plein dans ([^(]+?)\\s*\\((le [^)]+)\\)', 'i'));
-      return m ? `${m[1].trim()}<small>${m[2].trim()}</small>` : new RegExp('entrep.t de ' + re + ' est plein', 'i').test(txtB) ? '<b class="fzs-plein">Plein !</b>' : '—';
+      if (m) return `${m[1].trim()}<small>${m[2].trim()}</small>`;
+      if (new RegExp('entrep.t de ' + re + ' est plein', 'i').test(txtB)) return '<b class="fzs-plein">Plein !</b>';
+      const k = /nourr/.test(re) ? 'nourriture' : 'materiaux';
+      return fzsPleinCalcule(k, stock(k)) || (fzsCapP ? '…' : '—');
     };
+    fzsLireCapacites().then((c) => { if (c && !ressourcesTableau.relu) { ressourcesTableau.relu = true; ressourcesTableau(); } });
     const prodP = document.getElementById('nbNourriture') && document.getElementById('nbNourriture').closest('p');
     const icos = prodP ? [...prodP.querySelectorAll('img')].map((i) => i.getAttribute('src')) : [];
     const ico = (i) => icos[i] ? ` <img src="${icos[i]}" alt="">` : '';
