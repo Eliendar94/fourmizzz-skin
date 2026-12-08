@@ -65,3 +65,8 @@ html body #boite_ouvriere img[src*="fleche_haut."]{content:url("data:image/svg+x
 html body #boite_ouvriere img[src*="croix."]{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2222%22%20height%3D%2222%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210.2%22%20fill%3D%22%23e4d091%22%20stroke%3D%22%233a2c00%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M8.4%208.4l7.2%207.2M15.6%208.4l-7.2%207.2%22%20fill%3D%22none%22%20stroke%3D%22%23c5130f%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")!important;}
 html body #boite_ouvriere :is(img[src*="fleche_haut."],img[src*="croix."]){width:22px!important;height:22px!important;vertical-align:middle!important;cursor:pointer;transition:transform .12s;}
 html body #boite_ouvriere :is(img[src*="fleche_haut."],img[src*="croix."]):hover{transform:scale(1.12);}
+/* v2.08 : boutons ↑ alignés sur leur champ (le jeu les décale en position relative) */
+html body #boite_ouvriere :is(img[src*="fleche_haut."],img[src*="croix."]){position:static!important;top:auto!important;left:auto!important;margin:0 0 0 6px!important;}
+html body #boite_ouvriere td:has(> img[src*="fleche_haut."]),html body #boite_ouvriere td:has(> a > img[src*="fleche_haut."]),html body #boite_ouvriere td:has(input[id^="Recolte"]){vertical-align:middle!important;}
+html body #boite_ouvriere td:has(input[id^="Recolte"]) > :is(input,img,a){vertical-align:middle!important;}
+html body #boite_ouvriere a:has(> img[src*="fleche_haut."]){display:inline-block;vertical-align:middle;line-height:0;}
