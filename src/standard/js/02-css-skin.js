@@ -1,7 +1,7 @@
   // ---------- CSS de la variante standard (v1.89) ----------
   // Uniquement l'ergonomie, aux couleurs du jeu (palette de design7.css : fond #c9ad63, panneaux #d7c384, liserés #665832,
   // titres rouges #c5130f, vert #0d7405, bleu « paix » #0000ff). L'ordre des fichiers est l'ordre de la cascade.
-  const STD_CSS = __CSS__('standard/palette.css', 'standard/boutons-action.css', 'standard/reine.css', 'standard/construction.css',
+  const STD_CSS = __CSS__('standard/palette.css','standard/boite-info.css', 'standard/boutons-action.css', 'standard/reine.css', 'standard/construction.css',
     'standard/ressources.css', 'standard/armee.css', 'standard/convois.css', 'standard/alliance.css', 'standard/chats-classements.css',
     'standard/membre.css', 'standard/messagerie.css', 'standard/liens-annuler.css');
   // version mobile (règles sous 61em uniquement), ajoutée en dernier pour primer : mise en page commune au skin Futuriste
