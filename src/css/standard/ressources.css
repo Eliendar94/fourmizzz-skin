@@ -46,3 +46,15 @@
 #centre table.fzs-recoltes :is(th,td){padding:3px 4px!important;white-space:normal!important;}
 #centre table.fzs-recoltes .fzs-mini{width:50px;margin-right:4px;}
 }
+/* v2.06 : les trois encadrés du panneau Récoltes harmonisés (Remplissage, réglage des récoltes, Par jour) : même largeur,
+   centrés, même liseré (1px brun du jeu), même fond, en-têtes soulignés sur fond plus foncé */
+@media screen and (min-width:41.0625em){
+html body #centre table.fzs-recoltes,html body #boite_ouvriere table.fz-prod,
+html body #boite_ouvriere table:is(:has(#RecolteNourriture),:has(#nbNourriture)):not(:has(table)){width:660px!important;min-width:0!important;max-width:100%;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important;}
+}
+html body #centre table.fzs-recoltes{border-collapse:collapse!important;border:1px solid var(--fzs-bord)!important;background:var(--fzs-panneau);}
+html body #centre table.fzs-recoltes thead th{padding:3px 12px!important;}
+html body #centre table.fzs-recoltes tbody :is(th,td){padding:5px 12px!important;}
+html body #centre table.fzs-recoltes tbody th{font-weight:normal;}
+html body #boite_ouvriere table:is(:has(#RecolteNourriture),:has(#nbNourriture)):not(:has(table)){border:1px solid var(--fzs-bord)!important;border-collapse:collapse!important;background:var(--fzs-panneau)!important;box-shadow:none!important;}
+html body #boite_ouvriere table:is(:has(#RecolteNourriture),:has(#nbNourriture)):not(:has(table)) td{border:0!important;padding:4px 12px!important;}
