@@ -17,3 +17,9 @@ html body #centre a:hover > img[src*="fleche-armee"]{transform:scale(1.12);}
 html body #centre :is(td,th):is(:has(> a > img[src*="fleche-armee"]),:has(> img[src*="fleche-armee"])){text-align:center!important;vertical-align:middle!important;white-space:nowrap;}
 html body #centre :is(td,th):has(> a > img[src*="fleche-armee"]) > a{display:inline-block;vertical-align:middle;line-height:0;}
 html body #centre :is(td,th):has(> a > img[src*="fleche-armee"]) > strong{vertical-align:middle;}
+/* v2.03 : panneau des troupes harmonisé avec celui des Statistiques — fins liserés clairs (couleur du panneau) entre les
+   lignes et entre les colonnes Terrain de chasse / Dôme / Loge, en-tête souligné comme celui des Statistiques */
+html body #centre table.simulateur:has(> tbody > tr.fz-thead):not(:has(table)){border-collapse:separate!important;border-spacing:0 2px!important;}
+html body #centre table.simulateur:has(> tbody > tr.fz-thead):not(:has(table)) > tbody > tr:has(> td:nth-child(10)) > td:is(:nth-child(2),:nth-child(5),:nth-child(8)),
+html body #centre table.simulateur:has(> tbody > tr.fz-thead):not(:has(table)) > tbody > tr:not(:has(> td:nth-child(5))) > td:nth-child(n+2){border-left:2px solid var(--fzs-panneau)!important;}
+html body #centre table.simulateur tr.fz-thead:not(:has(table)) > td{border-top:0!important;border-bottom:1px solid var(--fzs-bord)!important;padding-top:3px!important;padding-bottom:3px!important;}
