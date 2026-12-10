@@ -1,0 +1,146 @@
+  // ---------- v2.14 : Messagerie, boutons de copie des rapports de combat et réglages ----------
+  // Variante standard et script « Messagerie + ». Rien n'est envoyé au jeu : la copie va dans le presse-papiers du joueur,
+  // et les réglages sont enregistrés dans le navigateur (localStorage, propre à chaque serveur).
+
+  // --- Réglages ---
+  const MSG_REGLAGES_CLE = 'fzMessagerieReglages';
+  // vignettes réglables, dans l'ordre du panneau, avec leur couleur d'origine (MSG_TAGS de 34-messagerie-tags.js)
+  const MSG_VIGNETTES = [...new Map(MSG_TAGS.map(([, l, c]) => [l, c])).entries()]
+    .concat([['Système', '#9a9a9a'], ['Message', '#b77cff'], ['Message groupé', '#b77cff']]);
+  const MSG_OPTIONS = [
+    ['couleurs', 'Couleurs des unités et panneau des rapports'],
+    ['bilan', 'Bilan en fin de combat / de chasse'],
+    ['nombres', 'Grands nombres abrégés (10.000M…)'],
+    ['copie', 'Boutons de copie sous les rapports de combat'],
+  ];
+  function msgReglages() {
+    let r = {};
+    try { r = JSON.parse(localStorage.getItem(MSG_REGLAGES_CLE)) || {}; } catch (e) { r = {}; }
+    const o = { couleurs: true, bilan: true, nombres: true, copie: true, ...r };
+    o.vignettes = { ...(r.vignettes || {}) };
+    return o;
+  }
+  function msgEnregistrer(r) { try { localStorage.setItem(MSG_REGLAGES_CLE, JSON.stringify(r)); } catch (e) { /* stockage refusé */ } }
+  // options globales : classes sur <html> (le CSS s'en sert ; posées dès le chargement, avant la mise en forme des rapports)
+  function msgAppliquerClasses(r) {
+    const h = document.documentElement;
+    h.classList.toggle('fz-msg-sans-couleurs', !r.couleurs);
+    h.classList.toggle('fz-msg-sans-bilan', !r.bilan);
+    h.classList.toggle('fz-msg-nombres-bruts', !r.nombres);
+    h.classList.toggle('fz-msg-sans-copie', !r.copie);
+  }
+  if (document.documentElement) msgAppliquerClasses(msgReglages());
+  else new MutationObserver((m, o) => { if (document.documentElement) { o.disconnect(); msgAppliquerClasses(msgReglages()); } }).observe(document, { childList: true });
+  // couleurs des vignettes : la couleur d'origine est gardée dans data-fz-defaut pour pouvoir y revenir
+  function msgCouleursVignettes() {
+    const v = msgReglages().vignettes;
+    document.querySelectorAll('#messagerie .fz-tag').forEach((t) => {
+      if (!t.dataset.fzDefaut) t.dataset.fzDefaut = t.style.getPropertyValue('--tag');
+      const l = t.firstChild && t.firstChild.textContent.trim();
+      const c = (l && v[l]) || t.dataset.fzDefaut;
+      if (t.style.getPropertyValue('--tag') !== c) t.style.setProperty('--tag', c);
+    });
+  }
+  // après un changement de « nombres » : abréviations et bilans refaits
+  function msgRafraichirNombres() {
+    document.querySelectorAll('.fz-abr-ok').forEach((el) => el.classList.remove('fz-abr-ok'));
+    document.querySelectorAll('#messagerie .fz-bilan').forEach((b) => { delete b.dataset.cle; });
+    rcAbregerTout(); bilanCombats();
+  }
+
+  // panneau des réglages : bouton dans une barre placée juste avant la messagerie (hors de son formulaire, pour que
+  // « tout cocher » et la suppression de messages du jeu n'y touchent pas)
+  function msgPanneauReglages() {
+    const m = document.getElementById('messagerie');
+    if (!m || document.getElementById('fz-msg-barre')) return;
+    const barre = document.createElement('div'); barre.id = 'fz-msg-barre';
+    const bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'fz-msg-btn';
+    bouton.textContent = '⚙ Réglages de la messagerie';
+    const panneau = document.createElement('div'); panneau.id = 'fz-msg-reglages'; panneau.hidden = true;
+    barre.append(bouton, panneau);
+    m.parentNode.insertBefore(barre, m);
+    bouton.addEventListener('click', () => { panneau.hidden = !panneau.hidden; if (!panneau.hidden) remplir(); });
+    function remplir() {
+      const r = msgReglages();
+      panneau.textContent = '';
+      const titre = (t) => { const h = document.createElement('div'); h.className = 'fz-msg-reglages-titre'; h.textContent = t; panneau.appendChild(h); };
+      titre('Modules');
+      MSG_OPTIONS.forEach(([k, lib]) => {
+        const lab = document.createElement('label'); lab.className = 'fz-msg-option';
+        const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!r[k];
+        cb.addEventListener('change', () => {
+          const n = msgReglages(); n[k] = cb.checked; msgEnregistrer(n); msgAppliquerClasses(n);
+          if (k === 'nombres') msgRafraichirNombres();
+        });
+        lab.append(cb, ' ' + lib); panneau.appendChild(lab);
+      });
+      titre('Couleurs des vignettes');
+      const grille = document.createElement('div'); grille.className = 'fz-msg-vignettes';
+      MSG_VIGNETTES.forEach(([l, defaut]) => {
+        const lab = document.createElement('label'); lab.className = 'fz-msg-vignette';
+        const apercu = document.createElement('span'); apercu.className = 'fz-tag'; apercu.textContent = l;
+        const c = r.vignettes[l] || defaut;
+        apercu.style.setProperty('--tag', c);
+        const inp = document.createElement('input'); inp.type = 'color'; inp.value = c;
+        inp.addEventListener('input', () => {
+          apercu.style.setProperty('--tag', inp.value);
+          const n = msgReglages(); n.vignettes[l] = inp.value; msgEnregistrer(n); msgCouleursVignettes();
+        });
+        lab.append(inp, apercu); grille.appendChild(lab);
+      });
+      panneau.appendChild(grille);
+      const raz = document.createElement('button'); raz.type = 'button'; raz.className = 'fz-msg-btn';
+      raz.textContent = 'Couleurs d’origine';
+      raz.addEventListener('click', () => { const n = msgReglages(); n.vignettes = {}; msgEnregistrer(n); msgCouleursVignettes(); remplir(); });
+      panneau.appendChild(raz);
+    }
+  }
+
+  // --- Copie des rapports de combat (pas des chasses) ---
+  // Texte du rapport tel que le jeu l'a écrit : les nombres complets (pas les abréviations, affichées par CSS), une ligne
+  // par <br>. BBCode pour le forum du jeu : [b]…[/b] pour le gras, [player]Pseudo[/player] pour les liens vers un joueur.
+  function rcTexte(noeud, bb) {
+    let t = '';
+    noeud.childNodes.forEach((n) => {
+      if (n.nodeType === 3) { t += n.textContent; return; }
+      if (n.nodeType !== 1 || n.classList.contains('fz-rc-copie')) return;
+      if (n.nodeName === 'BR') { t += '\n'; return; }
+      const dedans = rcTexte(n, bb);
+      if (n.nodeName === 'A' && /[?&]Pseudo=/i.test(n.getAttribute('href') || '')) t += bb ? '[player]' + dedans.trim() + '[/player]' : dedans;
+      else if (bb && /^(STRONG|B)$/.test(n.nodeName) && dedans.trim()) t += '[b]' + dedans + '[/b]';
+      else t += dedans;
+    });
+    return t;
+  }
+  const rcTexteFinal = (d, bb) => rcTexte(d, bb).split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n')
+    .replace(/\n{3,}/g, '\n\n').trim();
+  function copierTexte(txt) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } finally { ta.remove(); }
+    return Promise.resolve();
+  }
+  function rcBoutonsCopie() {
+    document.querySelectorAll('#messagerie div.contenuJoueur.fz-rc:not(.fz-rc-chasse)').forEach((d) => {
+      if (d.nextElementSibling && d.nextElementSibling.classList.contains('fz-rc-copie')) return;
+      const boite = document.createElement('div'); boite.className = 'fz-rc-copie';
+      [['Copier pour Discord', false], ['Copier en BBCode (forum)', true]].forEach(([lib, bb]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'fz-msg-btn'; b.textContent = lib;
+        b.addEventListener('click', () => {
+          copierTexte(rcTexteFinal(d, bb)).then(() => { b.textContent = 'Copié ✓'; }, () => { b.textContent = 'Copie impossible'; })
+            .then(() => setTimeout(() => { b.textContent = lib; }, 1500));
+        });
+        boite.appendChild(b);
+      });
+      d.after(boite);
+    });
+  }
+
+  function messagerieOutils() {
+    const m = document.getElementById('messagerie');
+    if (!m) return;
+    msgPanneauReglages(); msgCouleursVignettes(); rcBoutonsCopie();
+    new MutationObserver(() => { msgCouleursVignettes(); rcBoutonsCopie(); }).observe(m, { childList: true, subtree: true });
+    setInterval(msgCouleursVignettes, 1500); // les vignettes sont posées toutes les 1,5 s par tagMessages()
+  }

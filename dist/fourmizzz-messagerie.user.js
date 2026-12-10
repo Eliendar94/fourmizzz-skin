@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz - Messagerie +
 // @namespace    fourmizzz-messagerie-plus
-// @version      1.1
+// @version      1.2
 // @description  Messagerie de Fourmizzz plus lisible : vignettes de type, rapports de combat colorés, bilan des combats (affichage uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -13,7 +13,7 @@
 
 (function () {
 'use strict';
-const MSG_CSS = `:root{--fzs-fond:#c9ad63;--fzs-panneau:#d7c384;--fzs-alt:#c6ab62;--fzs-clair:#e4d091;--fzs-bord:#665832;--fzs-bord2:#997d33;--fzs-titre:#c5130f;--fzs-vert:#0d7405;--fzs-rouge:#c5130f;--fzs-bleu:#1e58b8;--fzs-orange:#b35c00;--fzs-texte:#000;--fzs-doux:#4a4030}#centre .fz-unit{font-weight:bold}@media screen and (max-width:61em){#centre #messagerie tr.contenu_conversation .date_envoi{font-size:12px!important;line-height:18px!important;margin-left:8px!important;padding:1px 7px}}#messagerie .fz-tag{--fzs-tag:color-mix(in srgb,var(--tag) 55%,#000);display:inline-block;box-sizing:border-box;min-width:70px;margin-right:8px;padding:0 5px;border:1px solid var(--fzs-tag);border-radius:4px;background:color-mix(in srgb,var(--tag) 18%,transparent);color:var(--fzs-tag)!important;font-size:10px;font-weight:bold;line-height:14px;text-align:center;vertical-align:middle;white-space:nowrap}#messagerie .fz-tag-arrow{margin-left:4px;font-size:9px}#messagerie .fz-new{display:inline-block;margin:0 8px 0 0;padding:0 6px;border:1px solid #0000aa;border-radius:4px;color:#0000aa!important;font-size:10px;font-weight:bold;line-height:14px;vertical-align:middle}#centre #messagerie tr.fz-unread a.intitule_message{font-weight:bold!important}:is(#messagerie,#fz-sim) div.fz-rc{border-left:3px solid var(--fzs-rc,var(--fzs-bord));padding-left:10px;line-height:1.55}:is(#messagerie,#fz-sim) div.fz-rc-zone-tdc{--fzs-rc:#c5130f}:is(#messagerie,#fz-sim) div.fz-rc-zone-dome{--fzs-rc:#b35c00}:is(#messagerie,#fz-sim) div.fz-rc-zone-loge{--fzs-rc:#0d7405}:is(#messagerie,#fz-sim) div.fz-rc-chasse{--fzs-rc:#0d7405}:is(#messagerie,#fz-sim) .fz-rc-lieu{padding:0 5px;border:1px solid currentColor;border-radius:4px;font-variant:small-caps;white-space:nowrap}:is(#messagerie,#fz-sim) .fz-rc-tdc{color:#c5130f!important}:is(#messagerie,#fz-sim) .fz-rc-dome{color:#b35c00!important}:is(#messagerie,#fz-sim) .fz-rc-loge{color:#0d7405!important}:is(#messagerie,#fz-sim) .fz-rc-troupes{color:var(--fzs-doux)}:is(#messagerie,#fz-sim) .fz-rc-ennemi{font-weight:bold}:is(#messagerie,#fz-sim) :is(.fz-rc-bonus,strong.fz-rc-victoire){color:var(--fzs-vert)!important}:is(#messagerie,#fz-sim) :is(strong.fz-rc-tues,strong.fz-rc-defaite){color:var(--fzs-rouge)!important}:is(#messagerie,#fz-sim) strong.fz-rc-fin{display:inline-block;margin-top:2px}:is(#messagerie,#fz-sim) div.fz-rc{--fzs-rc-texte:#f1e6c6;--fzs-rc-doux:#c9b98f;--fzs-rc-vert:#6fdc5a;--fzs-rc-rouge:#ff6b5e;--fzs-rc-orange:#ffad4d;--fzs-rc-lien:#9cc2ff;margin:2px 0 4px;padding:6px 12px 8px 12px;background:#2e2717;color:var(--fzs-rc-texte);border:1px solid var(--fzs-bord);border-left:4px solid var(--fzs-rc,var(--fzs-bord));border-radius:4px}:is(#messagerie,#fz-sim) div.fz-rc-zone-tdc{--fzs-rc:#ff5a4d}:is(#messagerie,#fz-sim) div.fz-rc-zone-dome{--fzs-rc:#ffad4d}:is(#messagerie,#fz-sim) div.fz-rc-zone-loge,:is(#messagerie,#fz-sim) div.fz-rc-chasse{--fzs-rc:#6fdc5a}:is(#messagerie,#fz-sim) div.fz-rc :is(strong,b){color:#fff8e4}:is(#messagerie,#fz-sim) div.fz-rc a{color:var(--fzs-rc-lien)!important}:is(#messagerie,#fz-sim) div.fz-rc .fz-rc-troupes{color:var(--fzs-rc-doux)}:is(#messagerie,#fz-sim) div.fz-rc .fz-rc-tdc{color:var(--fzs-rc-rouge)!important}:is(#messagerie,#fz-sim) div.fz-rc .fz-rc-dome{color:var(--fzs-rc-orange)!important}:is(#messagerie,#fz-sim) div.fz-rc .fz-rc-loge{color:var(--fzs-rc-vert)!important}:is(#messagerie,#fz-sim) div.fz-rc :is(.fz-rc-bonus,strong.fz-rc-victoire){color:var(--fzs-rc-vert)!important}:is(#messagerie,#fz-sim) div.fz-rc :is(strong.fz-rc-tues,strong.fz-rc-defaite){color:var(--fzs-rc-rouge)!important}:is(#messagerie,#fz-sim) div.fz-rc .fz-bilan-plus{color:var(--fzs-rc-vert)!important}:is(#messagerie,#fz-sim) div.fz-rc .fz-bilan-moins{color:var(--fzs-rc-rouge)!important}:is(#messagerie,#fz-sim) :is(.fz-rc-nb,strong.fz-rc-degats,strong.fz-rc-tues,.fz-rc-ennemi){white-space:nowrap}:is(#messagerie,#fz-sim) .fz-bilan{box-sizing:border-box;max-width:560px;margin:10px 0 6px;padding:6px 10px 8px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-left:3px solid var(--fzs-bord)}:is(#messagerie,#fz-sim) .fz-bilan-titre{font-weight:bold;font-variant:small-caps;font-size:14px;color:var(--fzs-titre);margin-bottom:4px}:is(#messagerie,#fz-sim) .fz-bilan-l{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;padding:2px 0;border-bottom:1px solid rgba(102,88,50,.25)}:is(#messagerie,#fz-sim) .fz-bilan-l:last-child{border-bottom:0}:is(#messagerie,#fz-sim) .fz-bilan-lib{color:var(--fzs-doux)}:is(#messagerie,#fz-sim) .fz-bilan-val{font-weight:bold;font-variant-numeric:tabular-nums;text-align:right}:is(#messagerie,#fz-sim) .fz-bilan-val small{font-weight:normal}:is(#messagerie,#fz-sim) .fz-bilan-xp{display:inline-block;margin-left:12px;font-weight:normal;white-space:nowrap}:is(#messagerie,#fz-sim) .fz-bilan-xp:first-child{margin-left:0}:is(#messagerie,#fz-sim) .fz-bilan-plus{color:var(--fzs-vert)!important}:is(#messagerie,#fz-sim) .fz-bilan-moins{color:var(--fzs-rouge)!important}:is(#messagerie,#fz-sim) .fz-flood-cm2{font-weight:bold;white-space:nowrap}:is(#messagerie,#fz-sim) table.fz-bilan-armee{width:100%;margin-top:6px;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}:is(#messagerie,#fz-sim) table.fz-bilan-armee :is(th,td){padding:2px 6px;text-align:right;border:0;border-bottom:1px solid rgba(102,88,50,.25);background:transparent!important}:is(#messagerie,#fz-sim) table.fz-bilan-armee th{font-weight:normal}:is(#messagerie,#fz-sim) table.fz-bilan-armee th:first-child{text-align:left;width:34%}:is(#messagerie,#fz-sim) table.fz-bilan-armee tr:first-child th{font-weight:bold;font-variant:small-caps}:is(#messagerie,#fz-sim) table.fz-bilan-armee td{font-weight:bold}:is(#messagerie,#fz-sim) table.fz-bilan-armee tr:last-child :is(th,td){border-bottom:0;border-top:1px solid var(--fzs-bord);font-weight:bold}:is(#messagerie,#fz-sim) .fz-bilan-note{margin-top:4px;font-size:.85em;color:var(--fzs-doux)}#fz-sim{margin:6px 0 10px}#fz-sim>.contenuJoueur{text-align:left}.fz-abr>.fz-orig{display:none}.fz-abr::after{content:attr(data-abr)}.fz-abr{cursor:help;white-space:nowrap}@media screen and (max-width:41em){:is(#messagerie,#fz-sim) table.fz-bilan-armee :is(th,td){padding:2px 1px;font-size:11px}}@media screen and (max-width:61em){html:not(.fz-msg-envoyes) #centre #messagerie tr.en_tete_message>td.td_participants{display:none!important}}`;
+const MSG_CSS = `:root{--fzs-fond:#c9ad63;--fzs-panneau:#d7c384;--fzs-alt:#c6ab62;--fzs-clair:#e4d091;--fzs-bord:#665832;--fzs-bord2:#997d33;--fzs-titre:#c5130f;--fzs-vert:#0d7405;--fzs-rouge:#c5130f;--fzs-bleu:#1e58b8;--fzs-orange:#b35c00;--fzs-texte:#000;--fzs-doux:#4a4030}#centre .fz-unit{font-weight:bold}@media screen and (max-width:61em){#centre #messagerie tr.contenu_conversation .date_envoi{font-size:12px!important;line-height:18px!important;margin-left:8px!important;padding:1px 7px}}#messagerie .fz-tag{--fzs-tag:color-mix(in srgb,var(--tag) 55%,#000);display:inline-block;box-sizing:border-box;min-width:70px;margin-right:8px;padding:0 5px;border:1px solid var(--fzs-tag);border-radius:4px;background:color-mix(in srgb,var(--tag) 18%,transparent);color:var(--fzs-tag)!important;font-size:10px;font-weight:bold;line-height:14px;text-align:center;vertical-align:middle;white-space:nowrap}#messagerie .fz-tag-arrow{margin-left:4px;font-size:9px}#messagerie .fz-new{display:inline-block;margin:0 8px 0 0;padding:0 6px;border:1px solid #0000aa;border-radius:4px;color:#0000aa!important;font-size:10px;font-weight:bold;line-height:14px;vertical-align:middle}#centre #messagerie tr.fz-unread a.intitule_message{font-weight:bold!important}:is(#messagerie,#fz-sim) div.fz-rc{border-left:3px solid var(--fzs-rc,var(--fzs-bord));padding-left:10px;line-height:1.55}:is(#messagerie,#fz-sim) div.fz-rc-zone-tdc{--fzs-rc:#c5130f}:is(#messagerie,#fz-sim) div.fz-rc-zone-dome{--fzs-rc:#b35c00}:is(#messagerie,#fz-sim) div.fz-rc-zone-loge{--fzs-rc:#0d7405}:is(#messagerie,#fz-sim) div.fz-rc-chasse{--fzs-rc:#0d7405}:is(#messagerie,#fz-sim) .fz-rc-lieu{padding:0 5px;border:1px solid currentColor;border-radius:4px;font-variant:small-caps;white-space:nowrap}:is(#messagerie,#fz-sim) .fz-rc-tdc{color:#c5130f!important}:is(#messagerie,#fz-sim) .fz-rc-dome{color:#b35c00!important}:is(#messagerie,#fz-sim) .fz-rc-loge{color:#0d7405!important}:is(#messagerie,#fz-sim) .fz-rc-troupes{color:var(--fzs-doux)}:is(#messagerie,#fz-sim) .fz-rc-ennemi{font-weight:bold}:is(#messagerie,#fz-sim) :is(.fz-rc-bonus,strong.fz-rc-victoire){color:var(--fzs-vert)!important}:is(#messagerie,#fz-sim) :is(strong.fz-rc-tues,strong.fz-rc-defaite){color:var(--fzs-rouge)!important}:is(#messagerie,#fz-sim) strong.fz-rc-fin{display:inline-block;margin-top:2px}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc{--fzs-rc-fond:#463c2a;--fzs-rc-texte:#f1e6c6;--fzs-rc-doux:#c9b98f;--fzs-rc-vert:#6fdc5a;--fzs-rc-rouge:#ff6b5e;--fzs-rc-orange:#ffad4d;--fzs-rc-lien:#9cc2ff;margin:2px 0 4px;padding:6px 12px 8px 12px;background:var(--fzs-rc-fond);color:var(--fzs-rc-texte);border:1px solid var(--fzs-bord);border-left:4px solid var(--fzs-rc,var(--fzs-bord));border-radius:4px}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc-zone-tdc{--fzs-rc:#ff5a4d}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc-zone-dome{--fzs-rc:#ffad4d}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc-zone-loge,html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc-chasse{--fzs-rc:#6fdc5a}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc :is(strong,b){color:#fff8e4}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc a{color:var(--fzs-rc-lien)!important}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc .fz-rc-troupes{color:var(--fzs-rc-doux)}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc .fz-rc-tdc{color:var(--fzs-rc-rouge)!important}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc .fz-rc-dome{color:var(--fzs-rc-orange)!important}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc .fz-rc-loge{color:var(--fzs-rc-vert)!important}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc :is(.fz-rc-bonus,strong.fz-rc-victoire){color:var(--fzs-rc-vert)!important}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc :is(strong.fz-rc-tues,strong.fz-rc-defaite){color:var(--fzs-rc-rouge)!important}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc .fz-bilan-plus{color:var(--fzs-rc-vert)!important}html:not(.fz-msg-sans-couleurs) :is(#messagerie,#fz-sim) div.fz-rc .fz-bilan-moins{color:var(--fzs-rc-rouge)!important}:is(#messagerie,#fz-sim) :is(.fz-rc-nb,strong.fz-rc-degats,strong.fz-rc-tues,.fz-rc-ennemi){white-space:nowrap}:is(#messagerie,#fz-sim) .fz-bilan{box-sizing:border-box;max-width:560px;margin:10px 0 6px;padding:6px 10px 8px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-left:3px solid var(--fzs-bord)}:is(#messagerie,#fz-sim) .fz-bilan-titre{font-weight:bold;font-variant:small-caps;font-size:14px;color:var(--fzs-titre);margin-bottom:4px}:is(#messagerie,#fz-sim) .fz-bilan-l{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;padding:2px 0;border-bottom:1px solid rgba(102,88,50,.25)}:is(#messagerie,#fz-sim) .fz-bilan-l:last-child{border-bottom:0}:is(#messagerie,#fz-sim) .fz-bilan-lib{color:var(--fzs-doux)}:is(#messagerie,#fz-sim) .fz-bilan-val{font-weight:bold;font-variant-numeric:tabular-nums;text-align:right}:is(#messagerie,#fz-sim) .fz-bilan-val small{font-weight:normal}:is(#messagerie,#fz-sim) .fz-bilan-xp{display:inline-block;margin-left:12px;font-weight:normal;white-space:nowrap}:is(#messagerie,#fz-sim) .fz-bilan-xp:first-child{margin-left:0}:is(#messagerie,#fz-sim) .fz-bilan-plus{color:var(--fzs-vert)!important}:is(#messagerie,#fz-sim) .fz-bilan-moins{color:var(--fzs-rouge)!important}:is(#messagerie,#fz-sim) .fz-flood-cm2{font-weight:bold;white-space:nowrap}:is(#messagerie,#fz-sim) table.fz-bilan-armee{width:100%;margin-top:6px;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}:is(#messagerie,#fz-sim) table.fz-bilan-armee :is(th,td){padding:2px 6px;text-align:right;border:0;border-bottom:1px solid rgba(102,88,50,.25);background:transparent!important}:is(#messagerie,#fz-sim) table.fz-bilan-armee th{font-weight:normal}:is(#messagerie,#fz-sim) table.fz-bilan-armee th:first-child{text-align:left;width:34%}:is(#messagerie,#fz-sim) table.fz-bilan-armee tr:first-child th{font-weight:bold;font-variant:small-caps}:is(#messagerie,#fz-sim) table.fz-bilan-armee td{font-weight:bold}:is(#messagerie,#fz-sim) table.fz-bilan-armee tr:last-child :is(th,td){border-bottom:0;border-top:1px solid var(--fzs-bord);font-weight:bold}:is(#messagerie,#fz-sim) .fz-bilan-note{margin-top:4px;font-size:.85em;color:var(--fzs-doux)}#fz-sim{margin:6px 0 10px}#fz-sim>.contenuJoueur{text-align:left}.fz-abr>.fz-orig{display:none}.fz-abr::after{content:attr(data-abr)}.fz-abr{cursor:help;white-space:nowrap}@media screen and (max-width:41em){:is(#messagerie,#fz-sim) table.fz-bilan-armee :is(th,td){padding:2px 1px;font-size:11px}}#fz-msg-barre{position:relative;margin:0 0 6px;text-align:right}.fz-msg-btn{padding:2px 10px;border:1px solid var(--fzs-bord);border-radius:4px;background:var(--fzs-clair);color:var(--fzs-texte);font-size:12px;cursor:pointer}.fz-msg-btn:hover{background:var(--fzs-panneau);border-color:var(--fzs-titre)}#fz-msg-reglages{position:absolute;right:0;top:calc(100% + 4px);z-index:50;width:380px;max-width:90vw;box-sizing:border-box;padding:8px 12px 10px;text-align:left;background:var(--fzs-panneau);border:1px solid var(--fzs-bord);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.45)}#fz-msg-reglages[hidden]{display:none}.fz-msg-reglages-titre{margin:6px 0 4px;font-weight:bold;font-variant:small-caps;color:var(--fzs-titre)}.fz-msg-reglages-titre:first-child{margin-top:0}.fz-msg-option{display:block;padding:2px 0;cursor:pointer}.fz-msg-vignettes{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-bottom:8px}.fz-msg-vignette{display:flex;align-items:center;gap:6px;cursor:pointer}.fz-msg-vignette input[type=color]{width:28px;height:20px;padding:0;border:1px solid var(--fzs-bord);background:none;cursor:pointer}#fz-msg-reglages .fz-tag{--fzs-tag:color-mix(in srgb,var(--tag) 55%,#000);display:inline-block;box-sizing:border-box;min-width:70px;padding:0 5px;border:1px solid var(--fzs-tag);border-radius:4px;background:color-mix(in srgb,var(--tag) 18%,transparent);color:var(--fzs-tag);font-size:10px;font-weight:bold;line-height:14px;text-align:center;white-space:nowrap}#messagerie .fz-rc-copie{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}html.fz-msg-sans-copie #messagerie .fz-rc-copie{display:none}html.fz-msg-sans-bilan :is(#messagerie,#fz-sim) .fz-bilan{display:none}html.fz-msg-sans-couleurs :is(#messagerie,#fz-sim) .fz-rc-unite{color:inherit!important}html.fz-msg-nombres-bruts .fz-abr>.fz-orig{display:inline}html.fz-msg-nombres-bruts .fz-abr::after{content:none}@media screen and (max-width:61em){html:not(.fz-msg-envoyes) #centre #messagerie tr.en_tete_message>td.td_participants{display:none!important}}`;
 const UNIT_COLORS = [
 [/jeunes? soldates? naines?/i, '#9FE855'],
 [/naines? d.?[ée]lite/i, '#21610B'],
@@ -122,6 +122,7 @@ style.textContent = MSG_CSS;
 (document.head || document.documentElement).appendChild(style);
 suivreDossierMessagerie(); tagMessages(); setInterval(tagMessages, 1500); colorCombatReports();
 new MutationObserver(colorCombatReports).observe(messagerie, { childList: true, subtree: true });
+messagerieOutils();
 couleursLisibles(); couleursLisiblesSuivre();
 };
 const demarrer = () => onReady();
@@ -248,7 +249,7 @@ const RC_ORDRE = ['JSN', 'SN', 'NE', 'JS', 'S', 'C', 'CE', 'A', 'AE', 'SE', 'Tk'
 const rcUnite = (nom) => RC_STATS.find(([re]) => re.test(nom));
 const rcStats = (nom) => { const hit = rcUnite(nom); return hit ? hit[1] : null; };
 const rcNb = (s) => parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0;
-const rcAbr = (n) => { const a = Math.abs(n); return a >= 1e12 ? (n / 1e12).toFixed(3) + 'T' : a >= 1e9 ? (n / 1e9).toFixed(3) + 'G' : a >= 1e7 ? (n / 1e6).toFixed(3) + 'M' : null; };
+const rcAbr = (n) => { if (document.documentElement.classList.contains('fz-msg-nombres-bruts')) return null; const a = Math.abs(n); return a >= 1e12 ? (n / 1e12).toFixed(3) + 'T' : a >= 1e9 ? (n / 1e9).toFixed(3) + 'G' : a >= 1e7 ? (n / 1e6).toFixed(3) + 'M' : null; };
 const rcFmt = (n) => rcAbr(Math.round(n)) || Math.round(n).toLocaleString('fr-FR');
 const RC_GRAND = /\d{1,3}(?:[ \u00a0\u202f]\d{3}){2,}|\d{8,}/g;
 function rcAbreger(root) {
@@ -465,6 +466,135 @@ const cibles = () => ['centre', 'fz-arr-pop'].map((id) => document.getElementByI
 const suivis = new WeakSet();
 const brancher = () => cibles().forEach((el) => { if (!suivis.has(el)) { suivis.add(el); obs.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] }); } });
 brancher(); setInterval(() => { brancher(); couleursLisibles(); }, 3000);
+}
+const MSG_REGLAGES_CLE = 'fzMessagerieReglages';
+const MSG_VIGNETTES = [...new Map(MSG_TAGS.map(([, l, c]) => [l, c])).entries()]
+.concat([['Système', '#9a9a9a'], ['Message', '#b77cff'], ['Message groupé', '#b77cff']]);
+const MSG_OPTIONS = [
+['couleurs', 'Couleurs des unités et panneau des rapports'],
+['bilan', 'Bilan en fin de combat / de chasse'],
+['nombres', 'Grands nombres abrégés (10.000M…)'],
+['copie', 'Boutons de copie sous les rapports de combat'],
+];
+function msgReglages() {
+let r = {};
+try { r = JSON.parse(localStorage.getItem(MSG_REGLAGES_CLE)) || {}; } catch (e) { r = {}; }
+const o = { couleurs: true, bilan: true, nombres: true, copie: true, ...r };
+o.vignettes = { ...(r.vignettes || {}) };
+return o;
+}
+function msgEnregistrer(r) { try { localStorage.setItem(MSG_REGLAGES_CLE, JSON.stringify(r)); } catch (e) {   } }
+function msgAppliquerClasses(r) {
+const h = document.documentElement;
+h.classList.toggle('fz-msg-sans-couleurs', !r.couleurs);
+h.classList.toggle('fz-msg-sans-bilan', !r.bilan);
+h.classList.toggle('fz-msg-nombres-bruts', !r.nombres);
+h.classList.toggle('fz-msg-sans-copie', !r.copie);
+}
+if (document.documentElement) msgAppliquerClasses(msgReglages());
+else new MutationObserver((m, o) => { if (document.documentElement) { o.disconnect(); msgAppliquerClasses(msgReglages()); } }).observe(document, { childList: true });
+function msgCouleursVignettes() {
+const v = msgReglages().vignettes;
+document.querySelectorAll('#messagerie .fz-tag').forEach((t) => {
+if (!t.dataset.fzDefaut) t.dataset.fzDefaut = t.style.getPropertyValue('--tag');
+const l = t.firstChild && t.firstChild.textContent.trim();
+const c = (l && v[l]) || t.dataset.fzDefaut;
+if (t.style.getPropertyValue('--tag') !== c) t.style.setProperty('--tag', c);
+});
+}
+function msgRafraichirNombres() {
+document.querySelectorAll('.fz-abr-ok').forEach((el) => el.classList.remove('fz-abr-ok'));
+document.querySelectorAll('#messagerie .fz-bilan').forEach((b) => { delete b.dataset.cle; });
+rcAbregerTout(); bilanCombats();
+}
+function msgPanneauReglages() {
+const m = document.getElementById('messagerie');
+if (!m || document.getElementById('fz-msg-barre')) return;
+const barre = document.createElement('div'); barre.id = 'fz-msg-barre';
+const bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'fz-msg-btn';
+bouton.textContent = '⚙ Réglages de la messagerie';
+const panneau = document.createElement('div'); panneau.id = 'fz-msg-reglages'; panneau.hidden = true;
+barre.append(bouton, panneau);
+m.parentNode.insertBefore(barre, m);
+bouton.addEventListener('click', () => { panneau.hidden = !panneau.hidden; if (!panneau.hidden) remplir(); });
+function remplir() {
+const r = msgReglages();
+panneau.textContent = '';
+const titre = (t) => { const h = document.createElement('div'); h.className = 'fz-msg-reglages-titre'; h.textContent = t; panneau.appendChild(h); };
+titre('Modules');
+MSG_OPTIONS.forEach(([k, lib]) => {
+const lab = document.createElement('label'); lab.className = 'fz-msg-option';
+const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!r[k];
+cb.addEventListener('change', () => {
+const n = msgReglages(); n[k] = cb.checked; msgEnregistrer(n); msgAppliquerClasses(n);
+if (k === 'nombres') msgRafraichirNombres();
+});
+lab.append(cb, ' ' + lib); panneau.appendChild(lab);
+});
+titre('Couleurs des vignettes');
+const grille = document.createElement('div'); grille.className = 'fz-msg-vignettes';
+MSG_VIGNETTES.forEach(([l, defaut]) => {
+const lab = document.createElement('label'); lab.className = 'fz-msg-vignette';
+const apercu = document.createElement('span'); apercu.className = 'fz-tag'; apercu.textContent = l;
+const c = r.vignettes[l] || defaut;
+apercu.style.setProperty('--tag', c);
+const inp = document.createElement('input'); inp.type = 'color'; inp.value = c;
+inp.addEventListener('input', () => {
+apercu.style.setProperty('--tag', inp.value);
+const n = msgReglages(); n.vignettes[l] = inp.value; msgEnregistrer(n); msgCouleursVignettes();
+});
+lab.append(inp, apercu); grille.appendChild(lab);
+});
+panneau.appendChild(grille);
+const raz = document.createElement('button'); raz.type = 'button'; raz.className = 'fz-msg-btn';
+raz.textContent = 'Couleurs d’origine';
+raz.addEventListener('click', () => { const n = msgReglages(); n.vignettes = {}; msgEnregistrer(n); msgCouleursVignettes(); remplir(); });
+panneau.appendChild(raz);
+}
+}
+function rcTexte(noeud, bb) {
+let t = '';
+noeud.childNodes.forEach((n) => {
+if (n.nodeType === 3) { t += n.textContent; return; }
+if (n.nodeType !== 1 || n.classList.contains('fz-rc-copie')) return;
+if (n.nodeName === 'BR') { t += '\n'; return; }
+const dedans = rcTexte(n, bb);
+if (n.nodeName === 'A' && /[?&]Pseudo=/i.test(n.getAttribute('href') || '')) t += bb ? '[player]' + dedans.trim() + '[/player]' : dedans;
+else if (bb && /^(STRONG|B)$/.test(n.nodeName) && dedans.trim()) t += '[b]' + dedans + '[/b]';
+else t += dedans;
+});
+return t;
+}
+const rcTexteFinal = (d, bb) => rcTexte(d, bb).split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n')
+.replace(/\n{3,}/g, '\n\n').trim();
+function copierTexte(txt) {
+if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy'); } finally { ta.remove(); }
+return Promise.resolve();
+}
+function rcBoutonsCopie() {
+document.querySelectorAll('#messagerie div.contenuJoueur.fz-rc:not(.fz-rc-chasse)').forEach((d) => {
+if (d.nextElementSibling && d.nextElementSibling.classList.contains('fz-rc-copie')) return;
+const boite = document.createElement('div'); boite.className = 'fz-rc-copie';
+[['Copier pour Discord', false], ['Copier en BBCode (forum)', true]].forEach(([lib, bb]) => {
+const b = document.createElement('button'); b.type = 'button'; b.className = 'fz-msg-btn'; b.textContent = lib;
+b.addEventListener('click', () => {
+copierTexte(rcTexteFinal(d, bb)).then(() => { b.textContent = 'Copié ✓'; }, () => { b.textContent = 'Copie impossible'; })
+.then(() => setTimeout(() => { b.textContent = lib; }, 1500));
+});
+boite.appendChild(b);
+});
+d.after(boite);
+});
+}
+function messagerieOutils() {
+const m = document.getElementById('messagerie');
+if (!m) return;
+msgPanneauReglages(); msgCouleursVignettes(); rcBoutonsCopie();
+new MutationObserver(() => { msgCouleursVignettes(); rcBoutonsCopie(); }).observe(m, { childList: true, subtree: true });
+setInterval(msgCouleursVignettes, 1500);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
 })();

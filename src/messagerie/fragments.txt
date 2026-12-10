@@ -9,4 +9,5 @@ js/47-messagerie-rapports-combat.js        # couleurs des rapports de combat et 
 js/48-messagerie-bilan-combat.js           # floods, grands nombres abrégés, bilan (le simulateur n'est pas lancé)
 js/53-messagerie-expediteur-mobile.js      # onglet « Envoyés » repéré (colonne de l'expéditeur sur téléphone)
 standard/js/55-couleurs-lisibles.js        # couleurs claires ramenées à une teinte lisible sur le beige
+standard/js/57-messagerie-outils.js        # copie des rapports de combat, réglages de la messagerie
 js/99-lancement.js

@@ -11,6 +11,7 @@
     (document.head || document.documentElement).appendChild(style);
     suivreDossierMessagerie(); tagMessages(); setInterval(tagMessages, 1500); colorCombatReports();
     new MutationObserver(colorCombatReports).observe(messagerie, { childList: true, subtree: true });
+    messagerieOutils(); // v1.2 : copie des rapports de combat, réglages
     couleursLisibles(); couleursLisiblesSuivre();
   };
   const demarrer = () => onReady();
