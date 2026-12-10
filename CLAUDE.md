@@ -88,6 +88,21 @@ vert `#0d7405`, relevés dans design7.css), sans image ni police.
 - `tools/verifier.js` la construit, vérifie syntaxe et garde-fou, et avec `--rendu` la lance sur les pages de test habillées
   de `tools/fixtures-standard/design7-extrait.css` (extrait du CSS du jeu).
 
+## Script « Fourmizzz - Messagerie + » (v2.12)
+
+`dist/fourmizzz-messagerie.user.js` (`npm run build:messagerie`, versionné, installable depuis
+https://raw.githubusercontent.com/Eliendar94/fourmizzz-skin/main/dist/fourmizzz-messagerie.user.js) : la mise en forme de la
+messagerie de la variante standard seule, à partager sans le skin complet (vignettes de type, rapports de combat et de chasse
+colorés, floods, grands nombres abrégés, bilan, colonne de l'expéditeur masquée sur téléphone). Le simulateur de combat n'est
+pas repris (choix du joueur). Ne fait rien hors de la messagerie ; cohabite avec le skin complet (pas de doublon).
+- Fragments repris tels quels : liste dans `src/messagerie/fragments.txt` ; fragments propres dans `src/messagerie/js/`
+  (`02-css.js`, `42-demarrage.js`). Le CSS des fragments repris y vaut `` : seul compte celui de `02-css.js`
+  (`standard/palette-couleurs.css`, `messagerie/messagerie-plus.css`, `standard/messagerie.css`, `mobile/messagerie.css`).
+- **Sa propre `@version`** (`src/messagerie/entete.js`) : l'augmenter quand l'un de ses fichiers change.
+- `tools/verifier.js --rendu` contrôle que `#messagerie` y est rendue exactement comme par la variante standard (DOM, styles
+  calculés, capture, aux trois largeurs) : une règle commune du standard qui touche la messagerie doit être reprise dans
+  `messagerie/messagerie-plus.css`.
+
 Les images de `assets/` doivent rester **identiques octet pour octet** aux originales : ne pas les faire transiter par un
 outil ou un dossier qui réécrit les fichiers (le dossier partagé du projet Claude y ajoute des métadonnées C2PA, +5,7 Ko
 par image). Le dépôt GitHub fait référence ; `--ref` détecte toute dérive.

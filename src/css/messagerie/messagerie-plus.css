@@ -1,0 +1,5 @@
+/* v2.12 : script « Messagerie + » — règles communes de la variante standard dont la messagerie a besoin
+   (src/css/standard/palette.css et src/css/mobile/pages.css, qui ne sont pas repris en entier) */
+#centre .fz-unit{font-weight:bold;}
+/* date d'envoi plus compacte sur téléphone (repris de src/css/mobile/pages.css, à garder alignés) */
+@media screen and (max-width:61em){#centre #messagerie tr.contenu_conversation .date_envoi{font-size:12px!important;line-height:18px!important;margin-left:8px!important;padding:1px 7px;}}

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin standard
 // @namespace    fourmizzz-skin-standard
-// @version      2.11
+// @version      2.12
 // @description  Ergonomie du skin Fourmizzz, avec l'apparence d'origine du jeu (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*

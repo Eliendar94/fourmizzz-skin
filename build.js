@@ -4,6 +4,7 @@
 //   node build.js                       → dist/fourmizzz-skin.user.js        (images embarquées, autonome)
 //   node build.js --resources <URL>     → dist/fourmizzz-skin.leger.user.js  (images en @resource, script léger)
 //   node build.js --standard            → dist/fourmizzz-skin.standard.user.js (v1.89 : apparence du jeu d'origine, sans image)
+//   node build.js --messagerie          → dist/fourmizzz-messagerie.user.js   (v2.12 : mise en forme de la messagerie seule)
 //
 // Assemblage :
 //   src/entete.js                  bloc ==UserScript==
@@ -17,6 +18,9 @@
 //         un fragment de src/standard/js/ remplace celui de même nom dans src/js/ (ou s'y ajoute, à sa place dans l'ordre).
 //         En-tête : src/standard/entete.js, avec la @version de src/entete.js (une seule version à tenir).
 //         Aucune image : __ASSET__(…) y vaut '' (les fragments communs testent l'image avant de s'en servir).
+// v2.12 : variante « messagerie » : script autonome à partager, limité à la messagerie.
+//         Fragments repris de src/ listés dans src/messagerie/fragments.txt, plus ceux de src/messagerie/js/ ; CSS des
+//         fragments repris vidé comme dans le standard ; en-tête et @version propres (src/messagerie/entete.js).
 // v1.62 : le script livré est allégé (commentaires, indentation et espaces inutiles retirés du JS et du CSS) ;
 //         les sources restent commentées. `--brut` construit sans allègement (pour déboguer).
 'use strict';
@@ -99,7 +103,9 @@ function minJs(code) {
 function cssLiteral(files, from, brut, standard) {
   // v1.89 : dans la variante standard, le CSS appelé par les fragments communs (src/js/) y vaut `` : seul compte celui que
   // nomment les fragments de src/standard/js/ (src/css/standard/, et des fichiers communs de mise en page choisis un à un)
-  if (standard && from.startsWith('src/js/')) files = [];
+  if (standard === 'standard' && from.startsWith('src/js/')) files = [];
+  // v2.12 : dans le script « Messagerie + », seul compte le CSS nommé par src/messagerie/js/
+  if (standard === 'messagerie' && !from.startsWith('src/messagerie/')) files = [];
   const body = files.map((f) => {
     const p = path.join(SRC, 'css', f);
     if (!fs.existsSync(p)) throw new Error(`${from} : fichier CSS introuvable « ${f} »`);
@@ -123,8 +129,18 @@ function fragmentsStandard() {
   return [...liste].sort(([a], [b]) => (a < b ? -1 : 1)).map(([f, p]) => [path.relative(ROOT, p).split(path.sep).join('/'), p]);
 }
 
+// v2.12 : fragments du script « Messagerie + » (voir l'en-tête de ce fichier)
+function fragmentsMessagerie() {
+  const dir = path.join(SRC, 'messagerie');
+  const repris = readText(path.join(dir, 'fragments.txt')).split('\n').map((l) => l.replace(/#.*/, '').trim()).filter(Boolean);
+  repris.forEach((x) => { if (!fs.existsSync(path.join(SRC, x))) throw new Error(`src/messagerie/fragments.txt : fragment inconnu « ${x} »`); });
+  const liste = repris.map((x) => [path.join(SRC, x), path.basename(x)])
+    .concat(fs.readdirSync(path.join(dir, 'js')).filter((f) => f.endsWith('.js')).map((f) => [path.join(dir, 'js', f), f]));
+  return liste.sort(([, a], [, b]) => (a < b ? -1 : 1)).map(([p]) => [path.relative(ROOT, p).split(path.sep).join('/'), p]);
+}
+
 function build({ resources = null, brut = false, variante = null } = {}) {
-  const standard = variante === 'standard';
+  const standard = variante === 'standard' ? 'standard' : variante === 'messagerie' ? 'messagerie' : false;
   const used = new Map(); // chemin d'asset → nom de ressource
   const asset = (rel, from) => {
     if (standard) return "''"; // v1.89 : la variante standard n'embarque aucune image
@@ -138,7 +154,7 @@ function build({ resources = null, brut = false, variante = null } = {}) {
   };
 
   const jsDir = path.join(SRC, 'js');
-  const liste = standard ? fragmentsStandard()
+  const liste = standard === 'messagerie' ? fragmentsMessagerie() : standard ? fragmentsStandard()
     : fs.readdirSync(jsDir).filter((f) => f.endsWith('.js')).sort().map((f) => ['src/js/' + f, path.join(jsDir, f)]);
   const fragments = liste.map(([from, p]) => {
     const src = readText(p);
@@ -148,7 +164,8 @@ function build({ resources = null, brut = false, variante = null } = {}) {
   });
 
   let header = readText(path.join(SRC, 'entete.js'));
-  if (standard) {
+  if (standard === 'messagerie') header = readText(path.join(SRC, 'messagerie', 'entete.js'));
+  else if (standard) {
     const version = header.match(/\/\/ @version +(\S+)/)[1];
     header = readText(path.join(SRC, 'standard', 'entete.js')).replace(/(\/\/ @version +)\S+/, `$1${version}`);
   } else if (resources) {
@@ -177,9 +194,9 @@ if (require.main === module) {
   const i = args.indexOf('--resources');
   const resources = i >= 0 ? args[i + 1] : null;
   const brut = args.includes('--brut');
-  const variante = args.includes('--standard') ? 'standard' : null;
+  const variante = args.includes('--standard') ? 'standard' : args.includes('--messagerie') ? 'messagerie' : null;
   if (i >= 0 && !/^https:\/\//.test(resources || '')) { console.error('Usage : node build.js --resources https://…/assets/'); process.exit(1); }
-  const out = path.join(ROOT, 'dist', variante ? 'fourmizzz-skin.standard.user.js' : resources ? 'fourmizzz-skin.leger.user.js' : 'fourmizzz-skin.user.js');
+  const out = path.join(ROOT, 'dist', variante === 'messagerie' ? 'fourmizzz-messagerie.user.js' : variante ? 'fourmizzz-skin.standard.user.js' : resources ? 'fourmizzz-skin.leger.user.js' : 'fourmizzz-skin.user.js');
   const code = build({ resources: variante ? null : resources, brut, variante });
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, code);
