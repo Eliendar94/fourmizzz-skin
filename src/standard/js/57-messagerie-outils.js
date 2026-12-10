@@ -147,7 +147,63 @@
   function messagerieOutils() {
     const m = document.getElementById('messagerie');
     if (!m) return;
-    msgPanneauReglages(); msgCouleursVignettes(); rcBoutonsCopie();
-    new MutationObserver(() => { msgCouleursVignettes(); rcBoutonsCopie(); }).observe(m, { childList: true, subtree: true });
+    msgPanneauReglages(); msgCouleursVignettes(); rcBoutonsCopie(); convoisGras();
+    new MutationObserver(() => { msgCouleursVignettes(); rcBoutonsCopie(); convoisGras(); }).observe(m, { childList: true, subtree: true });
     setInterval(msgCouleursVignettes, 1500); // les vignettes sont posées toutes les 1,5 s par tagMessages()
+  }
+
+  // --- v2.16 : messages de convoi, quantités livrées et pseudos en gras ---
+  /* Le titre (« Convoi livré à X », « Convoi reçu de X ») est dans la ligne d'en-tête qui précède la conversation : il dit
+     qu'il s'agit d'un convoi et donne le pseudo, mis en gras partout où il apparaît dans le message (lien ou texte simple).
+     Seul le texte est enveloppé dans des <span> : le texte d'origine reste lisible par les autres scripts. */
+  const CONVOI_NB = /\d{1,3}(?:[   ]\d{3})+|\d+/g;
+  const convoiEchapper = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // titre « Convoi livré à 1234 : 582 239 300 962 » : pseudo et quantité en gras (la quantité peut déjà être abrégée)
+  const CONVOI_TITRE = /^(\s*convoi\s[\s\S]*?\s(?:à|de|par|pour)\s+)([^:]+?)(\s*:\s*|\s*$)([\d \u00a0\u202f]*\d)?([\s\S]*)$/i;
+  function convoisTitres() {
+    document.querySelectorAll('#messagerie a.intitule_message:not(.fz-convoi-ok)').forEach((a) => {
+      if (!/^\s*convoi/i.test(a.textContent)) return;
+      const n = [...a.childNodes].find((x) => x.nodeType === 3 && CONVOI_TITRE.test(x.textContent));
+      if (!n) return; // titre pas encore complet : on réessaiera
+      a.classList.add('fz-convoi-ok');
+      const [, debut, pseudo, sep, nb, fin] = n.textContent.match(CONVOI_TITRE);
+      const frag = document.createDocumentFragment();
+      frag.append(debut, rcSpan('fz-convoi-pseudo', pseudo), sep);
+      if (nb) frag.appendChild(rcSpan('fz-convoi-val', nb));
+      if (fin) frag.append(fin);
+      n.replaceWith(frag);
+      a.querySelectorAll('.fz-abr').forEach((x) => x.classList.add('fz-convoi-val')); // quantité déjà abrégée
+    });
+  }
+  function convoisGras() {
+    convoisTitres();
+    document.querySelectorAll('#messagerie tr.contenu_conversation').forEach((tr) => {
+      const tete = tr.previousElementSibling, a = tete && tete.querySelector('a.intitule_message');
+      if (!a || !/^\s*convoi/i.test(a.textContent)) return;
+      const pm = a.textContent.replace(/\s+/g, ' ').match(/\s(?:à|de|par|pour)\s+([^:]+?)\s*(?::.*)?$/i);
+      const pseudo = pm && pm[1].trim();
+      tr.querySelectorAll('div.contenuJoueur:not(.fz-convoi)').forEach((d) => {
+        d.classList.add('fz-convoi');
+        d.querySelectorAll('a[href*="Pseudo="]').forEach((l) => l.classList.add('fz-convoi-pseudo'));
+        const motif = new RegExp((pseudo ? '(' + convoiEchapper(pseudo) + ')|' : '') + '(\\d{1,2}h\\d{2})|(' + CONVOI_NB.source + ')', 'g');
+        const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), nodes = [];
+        let n;
+        while ((n = w.nextNode())) if (!n.parentNode.closest('a, .fz-convoi-val, .fz-convoi-pseudo')) nodes.push(n);
+        nodes.forEach((node) => {
+          const t = node.textContent; let last = 0, frag = null, m;
+          motif.lastIndex = 0;
+          while ((m = motif.exec(t))) {
+            const heure = pseudo ? m[2] : m[1];
+            if (heure) continue; // heures (12h30) laissées telles quelles
+            frag = frag || document.createDocumentFragment();
+            frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+            frag.appendChild(rcSpan(pseudo && m[1] ? 'fz-convoi-pseudo' : 'fz-convoi-val', m[0]));
+            last = m.index + m[0].length;
+          }
+          if (!frag) return;
+          frag.appendChild(document.createTextNode(t.slice(last)));
+          node.replaceWith(frag);
+        });
+      });
+    });
   }

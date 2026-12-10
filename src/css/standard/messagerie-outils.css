@@ -21,3 +21,5 @@ html.fz-msg-sans-bilan :is(#messagerie,#fz-sim) .fz-bilan{display:none;}
 html.fz-msg-sans-couleurs :is(#messagerie,#fz-sim) .fz-rc-unite{color:inherit!important;}
 html.fz-msg-nombres-bruts .fz-abr > .fz-orig{display:inline;}
 html.fz-msg-nombres-bruts .fz-abr::after{content:none;}
+/* v2.16 : messages de convoi, quantités livrées et pseudos en gras */
+#messagerie :is(div.fz-convoi,a.intitule_message) :is(.fz-convoi-val,.fz-convoi-pseudo){font-weight:bold;}
