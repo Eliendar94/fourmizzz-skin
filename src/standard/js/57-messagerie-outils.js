@@ -158,21 +158,23 @@
      Seul le texte est enveloppé dans des <span> : le texte d'origine reste lisible par les autres scripts. */
   const CONVOI_NB = /\d{1,3}(?:[   ]\d{3})+|\d+/g;
   const convoiEchapper = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  // titre « Convoi livré à 1234 : 582 239 300 962 » : pseudo et quantité en gras (la quantité peut déjà être abrégée)
-  const CONVOI_TITRE = /^(\s*convoi\s[\s\S]*?\s(?:à|de|par|pour)\s+)([^:]+?)(\s*:\s*|\s*$)([\d \u00a0\u202f]*\d)?([\s\S]*)$/i;
+  // titres des messages du jeu : pseudo en gras (v2.17 : combats, invasions, butins, vols ; v2.16 : convois, avec la quantité)
+  //   « Attaque réussie contre X : … », « Attaque annulée contre X : … », « Invasion de X : … », « Butin chez X : 144 435 cm² »,
+  //   « Vol par X : 96 127 cm² », « Convoi livré à 1234 : 582 239 300 962 » (quantité déjà abrégée parfois)
+  const TITRE_PSEUDO = /^(\s*(?:convoi\s[\s\S]*?\s(?:à|de|par|pour)|attaque\s[\s\S]*?\scontre|invasion\s+de|butin\s+chez|vol\s+par)\s+)([^:]+?)(\s*:\s*|\s*$)([\s\S]*)$/i;
   function convoisTitres() {
-    document.querySelectorAll('#messagerie a.intitule_message:not(.fz-convoi-ok)').forEach((a) => {
-      if (!/^\s*convoi/i.test(a.textContent)) return;
-      const n = [...a.childNodes].find((x) => x.nodeType === 3 && CONVOI_TITRE.test(x.textContent));
-      if (!n) return; // titre pas encore complet : on réessaiera
-      a.classList.add('fz-convoi-ok');
-      const [, debut, pseudo, sep, nb, fin] = n.textContent.match(CONVOI_TITRE);
+    document.querySelectorAll('#messagerie a.intitule_message:not(.fz-titre-ok)').forEach((a) => {
+      const n = [...a.childNodes].find((x) => x.nodeType === 3 && TITRE_PSEUDO.test(x.textContent));
+      if (!n) return;
+      a.classList.add('fz-titre-ok');
+      const [, debut, pseudo, sep, reste] = n.textContent.match(TITRE_PSEUDO);
       const frag = document.createDocumentFragment();
-      frag.append(debut, rcSpan('fz-convoi-pseudo', pseudo), sep);
-      if (nb) frag.appendChild(rcSpan('fz-convoi-val', nb));
-      if (fin) frag.append(fin);
+      frag.append(debut, rcSpan('fz-msg-pseudo', pseudo), sep);
+      const convoi = /^\s*convoi/i.test(debut), q = convoi && reste.match(/^([\d \u00a0\u202f]*\d)([\s\S]*)$/);
+      if (q) { frag.appendChild(rcSpan('fz-convoi-val', q[1])); if (q[2]) frag.append(q[2]); }
+      else if (reste) frag.append(reste); // butin / vol : les cm² restent du texte, colorés par colorFloods()
       n.replaceWith(frag);
-      a.querySelectorAll('.fz-abr').forEach((x) => x.classList.add('fz-convoi-val')); // quantité déjà abrégée
+      if (convoi) a.querySelectorAll('.fz-abr').forEach((x) => x.classList.add('fz-convoi-val')); // quantité déjà abrégée
     });
   }
   function convoisGras() {
