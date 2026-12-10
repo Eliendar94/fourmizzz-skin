@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz - Messagerie +
 // @namespace    fourmizzz-messagerie-plus
-// @version      1.2
+// @version      1.3
 // @description  Messagerie de Fourmizzz plus lisible : vignettes de type, rapports de combat colorés, bilan des combats (affichage uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -565,7 +565,13 @@ else t += dedans;
 });
 return t;
 }
-const rcTexteFinal = (d, bb) => rcTexte(d, bb).split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n')
+function rcDate(d) {
+const tr = d.closest('tr');
+const td = tr && tr.querySelector('td.expe'), de = tr && tr.querySelector('.date_envoi');
+const t = [td, de].map((el) => el && el.textContent.replace(/\s+/g, ' ').trim()).find((x) => x && /\d{1,2}h\d{2}/.test(x));
+return t || '';
+}
+const rcTexteFinal = (d, bb) => (rcDate(d) ? (bb ? '[b]' + rcDate(d) + '[/b]' : rcDate(d)) + '\n' : '') + rcTexte(d, bb).split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n')
 .replace(/\n{3,}/g, '\n\n').trim();
 function copierTexte(txt) {
 if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);

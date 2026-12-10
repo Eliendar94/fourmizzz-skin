@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz - Messagerie +
 // @namespace    fourmizzz-messagerie-plus
-// @version      1.2
+// @version      1.3
 // @description  Messagerie de Fourmizzz plus lisible : vignettes de type, rapports de combat colorés, bilan des combats (affichage uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
