@@ -19,9 +19,28 @@
 :is(#messagerie,#fz-sim) :is(.fz-rc-bonus,strong.fz-rc-victoire){color:var(--fzs-vert)!important;}
 :is(#messagerie,#fz-sim) :is(strong.fz-rc-tues,strong.fz-rc-defaite){color:var(--fzs-rouge)!important;}
 :is(#messagerie,#fz-sim) strong.fz-rc-fin{display:inline-block;margin-top:2px;}
+/* v2.13 : chaque rapport de combat / chasse dans un panneau brun foncé à texte clair (demande du joueur) : les couleurs
+   d'origine des unités (graphiques de la page Stat, prévues pour un fond sombre) y restent lisibles telles quelles.
+   Le liseré gauche garde la couleur du lieu ; les autres couleurs sont éclaircies pour le fond sombre. */
+:is(#messagerie,#fz-sim) div.fz-rc{--fzs-rc-texte:#f1e6c6;--fzs-rc-doux:#c9b98f;--fzs-rc-vert:#6fdc5a;--fzs-rc-rouge:#ff6b5e;
+  --fzs-rc-orange:#ffad4d;--fzs-rc-lien:#9cc2ff;margin:2px 0 4px;padding:6px 12px 8px 12px;background:#2e2717;color:var(--fzs-rc-texte);
+  border:1px solid var(--fzs-bord);border-left:4px solid var(--fzs-rc,var(--fzs-bord));border-radius:4px;}
+:is(#messagerie,#fz-sim) div.fz-rc-zone-tdc{--fzs-rc:#ff5a4d;}
+:is(#messagerie,#fz-sim) div.fz-rc-zone-dome{--fzs-rc:#ffad4d;}
+:is(#messagerie,#fz-sim) div.fz-rc-zone-loge,:is(#messagerie,#fz-sim) div.fz-rc-chasse{--fzs-rc:#6fdc5a;}
+:is(#messagerie,#fz-sim) div.fz-rc :is(strong,b){color:#fff8e4;}
+:is(#messagerie,#fz-sim) div.fz-rc a{color:var(--fzs-rc-lien)!important;}
+:is(#messagerie,#fz-sim) div.fz-rc .fz-rc-troupes{color:var(--fzs-rc-doux);}
+:is(#messagerie,#fz-sim) div.fz-rc .fz-rc-tdc{color:var(--fzs-rc-rouge)!important;}
+:is(#messagerie,#fz-sim) div.fz-rc .fz-rc-dome{color:var(--fzs-rc-orange)!important;}
+:is(#messagerie,#fz-sim) div.fz-rc .fz-rc-loge{color:var(--fzs-rc-vert)!important;}
+:is(#messagerie,#fz-sim) div.fz-rc :is(.fz-rc-bonus,strong.fz-rc-victoire){color:var(--fzs-rc-vert)!important;}
+:is(#messagerie,#fz-sim) div.fz-rc :is(strong.fz-rc-tues,strong.fz-rc-defaite){color:var(--fzs-rc-rouge)!important;}
+:is(#messagerie,#fz-sim) div.fz-rc .fz-bilan-plus{color:var(--fzs-rc-vert)!important;}
+:is(#messagerie,#fz-sim) div.fz-rc .fz-bilan-moins{color:var(--fzs-rc-rouge)!important;}
 :is(#messagerie,#fz-sim) :is(.fz-rc-nb,strong.fz-rc-degats,strong.fz-rc-tues,.fz-rc-ennemi){white-space:nowrap;}
 /* bilan des combats et des chasses, en fin de conversation */
-:is(#messagerie,#fz-sim) .fz-bilan{margin:10px 0 6px;padding:6px 10px 8px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-left:3px solid var(--fzs-bord);}
+:is(#messagerie,#fz-sim) .fz-bilan{box-sizing:border-box;max-width:560px;margin:10px 0 6px;padding:6px 10px 8px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-left:3px solid var(--fzs-bord);}
 :is(#messagerie,#fz-sim) .fz-bilan-titre{font-weight:bold;font-variant:small-caps;font-size:14px;color:var(--fzs-titre);margin-bottom:4px;}
 :is(#messagerie,#fz-sim) .fz-bilan-l{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;padding:2px 0;border-bottom:1px solid rgba(102,88,50,.25);}
 :is(#messagerie,#fz-sim) .fz-bilan-l:last-child{border-bottom:0;}

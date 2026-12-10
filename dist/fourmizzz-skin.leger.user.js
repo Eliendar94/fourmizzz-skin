@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin perso
 // @namespace    fourmizzz-skin
-// @version      2.12
+// @version      2.13
 // @description  Thème personnalisable pour Fourmizzz (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -1021,7 +1021,12 @@ const MSG_TAGS = [
 [/^\s*convoi\s+livr/i, 'Convoi', '#6cc8ff', ['▼', '#ff4d4d']],
 [/^\s*convoi\s+re[çc]u/i, 'Convoi', '#6cc8ff', ['▲', '#5dff7a']],
 [/^\s*convoi/i, 'Convoi', '#6cc8ff'],
+[/coloni/i, 'Colonie', '#b89a6a'],
 ];
+const msgSysteme = (a) => {
+const tr = a.closest('tr'), td = tr && tr.querySelector('td.td_participants');
+return !!td && /^\s*fourmizzz\s*$/i.test(td.textContent);
+};
 const msgGroupe = (a) => {
 const tr = a.closest('tr'); if (!tr) return false;
 if (tr.dataset.type === 'Alliance') return true;
@@ -1034,7 +1039,8 @@ if (a.parentNode.querySelector('.fz-tag')) return;
 const title = a.textContent.trim();
 if (!title) return;
 const hit = MSG_TAGS.find(([re]) => re.test(title));
-const [, label, color, arrow] = hit || [null, msgGroupe(a) ? 'Message groupé' : 'Message', '#b77cff'];
+const [, label, color, arrow] = hit || (msgSysteme(a) ? [null, 'Système', '#9a9a9a']
+: [null, msgGroupe(a) ? 'Message groupé' : 'Message', '#b77cff']);
 const tag = document.createElement('span');
 tag.className = 'fz-tag';
 tag.textContent = label;
@@ -2298,7 +2304,7 @@ const sens = floodSens(d);
 if (sens) { d.classList.add('fz-flood'); rcColorCm2(d, sens > 0 ? 'plus' : 'moins'); }
 });
 document.querySelectorAll('#messagerie a.intitule_message:not(.fz-flood-ok)').forEach(a => {
-const sens = /^\s*butin\b/i.test(a.textContent) ? 'plus' : /^\s*vol\b/i.test(a.textContent) ? 'moins' : '';
+const sens = /^\s*butin\b|chasseuses? ont conquis/i.test(a.textContent) ? 'plus' : /^\s*vol\b/i.test(a.textContent) ? 'moins' : '';
 a.classList.add('fz-flood-ok');
 if (!sens) return;
 rcColorCm2(a, sens);

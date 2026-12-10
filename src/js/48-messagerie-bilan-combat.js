@@ -193,7 +193,8 @@
       if (sens) { d.classList.add('fz-flood'); rcColorCm2(d, sens > 0 ? 'plus' : 'moins'); }
     });
     document.querySelectorAll('#messagerie a.intitule_message:not(.fz-flood-ok)').forEach(a => {
-      const sens = /^\s*butin\b/i.test(a.textContent) ? 'plus' : /^\s*vol\b/i.test(a.textContent) ? 'moins' : '';
+      // v2.13 : titres des chasses (« Vos chasseuses ont conquis 101 937 cm² en 3 expéditions ») : terrain gagné, en vert
+      const sens = /^\s*butin\b|chasseuses? ont conquis/i.test(a.textContent) ? 'plus' : /^\s*vol\b/i.test(a.textContent) ? 'moins' : '';
       a.classList.add('fz-flood-ok');
       if (!sens) return;
       rcColorCm2(a, sens);

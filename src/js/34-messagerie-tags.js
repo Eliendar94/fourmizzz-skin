@@ -9,7 +9,15 @@
     [/^\s*convoi\s+livr/i, 'Convoi', '#6cc8ff', ['▼', '#ff4d4d']],
     [/^\s*convoi\s+re[çc]u/i, 'Convoi', '#6cc8ff', ['▲', '#5dff7a']],
     [/^\s*convoi/i, 'Convoi', '#6cc8ff'],
+    /* v2.13 : rapports de colonisation et de décolonisation (envoyés par le jeu, pas des messages privés) */
+    [/coloni/i, 'Colonie', '#b89a6a'],
   ];
+  /* v2.13 : tout autre message envoyé par le jeu (colonne des participants « Fourmizzz ») : vignette « Système »,
+     au lieu de « Message » réservé aux messages entre joueurs */
+  const msgSysteme = (a) => {
+    const tr = a.closest('tr'), td = tr && tr.querySelector('td.td_participants');
+    return !!td && /^\s*fourmizzz\s*$/i.test(td.textContent);
+  };
   /* v1.70 : messages entre joueurs. « Message groupé » quand la conversation est rangée par le jeu dans « Alliance »
      (tr[data-type], message collectif) ou que la colonne des participants cite au moins deux autres joueurs
      (« GameOver [C6P], Willow [C6P] », « Moi » non compté) ; sinon « Message » (conversation à deux). */
@@ -26,7 +34,8 @@
       const title = a.textContent.trim();
       if (!title) return;
       const hit = MSG_TAGS.find(([re]) => re.test(title));
-      const [, label, color, arrow] = hit || [null, msgGroupe(a) ? 'Message groupé' : 'Message', '#b77cff']; // messages entre joueurs
+      const [, label, color, arrow] = hit || (msgSysteme(a) ? [null, 'Système', '#9a9a9a']
+        : [null, msgGroupe(a) ? 'Message groupé' : 'Message', '#b77cff']); // messages entre joueurs
       const tag = document.createElement('span');
       tag.className = 'fz-tag';
       tag.textContent = label;
