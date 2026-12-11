@@ -7,4 +7,4 @@
   // version mobile (règles sous 61em uniquement), ajoutée en dernier pour primer : mise en page commune au skin Futuriste
   // (cartes Construction / Laboratoire / Reine, bouton des boîtes de gauche, Info+…), puis ses couleurs ramenées à celles du jeu
   const STD_MOBILE_CSS = __CSS__('mobile/boites-gauche.css', 'mobile/pages.css', 'mobile/chantier.css', 'mobile/cartes-construction.css',
-    'mobile/cartes-reine.css', 'mobile/messagerie.css', 'mobile/membres-tdc-arrivee.css', 'standard/mobile.css');
+    'mobile/cartes-reine.css', 'mobile/messagerie.css', 'standard/mobile.css');

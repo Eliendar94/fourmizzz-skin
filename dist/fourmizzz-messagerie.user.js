@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz - Messagerie +
 // @namespace    fourmizzz-messagerie-plus
-// @version      1.8
+// @version      1.9
 // @description  Messagerie de Fourmizzz plus lisible : vignettes de type, rapports de combat colorés, bilan des combats (affichage uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -446,7 +446,7 @@ const c = el.style.color; if (!c || el.dataset.fzsCouleur === c) return;
 if (el.closest('div.fz-rc')) { fzsEclaircir(el, c); el.dataset.fzsCouleur = el.style.color; return; }
 if (c === 'rgb(159, 232, 85)' && el.closest('.fz-unit, .fz-unit-qty')) { el.style.setProperty('color', '#58a618', el.style.getPropertyPriority('color')); el.dataset.fzsCouleur = el.style.color; return; }
 if (el.closest('td.fmz-mem-role, .fz-unit, .fz-unit-qty')) return;
-if (el.closest('td.fmz-mem-role')) return;
+if (el.closest('#tabMembresAlliance')) return;
 const m = c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (!m) return;
 const [r, g, b] = [m[1], m[2], m[3]].map((v) => v / 255);
 const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;

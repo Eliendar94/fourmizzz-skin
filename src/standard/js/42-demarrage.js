@@ -17,7 +17,8 @@
     if (document.getElementById('nouveauxMessages') || /chat\.php|alliance/i.test(location.pathname)) { colorChatTags(); setInterval(colorChatTags, 1000); }
     if (/reine/i.test(location.pathname)) { ponteArmyBadges(); fzsBadgesFile(); setInterval(() => { ponteArmyBadges(); fzsBadgesFile(); }, 1000); armyCopyButton(); reineDescriptionButtons(); }
     if (/armee/i.test(location.pathname)) { splitArmyStats(); setTimeout(() => { splitArmyStats(); syncArmyStatsCols(); }, 1500); window.addEventListener('resize', syncArmyStatsCols); }
-    if (/alliance/i.test(location.pathname)) { markMeInMembers(); setInterval(() => { markMeInMembers(); placeCollectiveSmileys(); enhanceCollectiveSend(); }, 700); placeCollectiveSmileys(); }
+    // v2.22 : la page Membres n'est plus modifiée (le script fmz-moderne s'en charge), sauf ma ligne en vert (v2.23)
+    if (/alliance/i.test(location.pathname)) { membresMaLigne(); setInterval(() => { membresMaLigne(); placeCollectiveSmileys(); enhanceCollectiveSend(); }, 700); placeCollectiveSmileys(); }
     batimentsEffets(); setTimeout(batimentsEffets, 1500);
     if (document.querySelector('#centre span.niveau_amelioration')) { levelBadges(); setInterval(levelBadges, 1500); waitTimes(); setInterval(waitTimes, 1500); }
     if (document.querySelector('#centre :is(.photo_batiment,.photo_recherche)')) { chantiersEnCours(); setInterval(chantiersEnCours, 1000); }
@@ -29,7 +30,6 @@
     if (document.getElementById('nbNourriture')) { productionTable(); setInterval(productionTable, 1000); }
     moveReturnTimer();
     markArmyHead(); colorArmyUnits();
-    if (/alliance/i.test(location.pathname)) { fixMembers(); setInterval(fixMembers, 1000); }
     if (document.getElementById('messagerie')) { suivreDossierMessagerie(); tagMessages(); setInterval(tagMessages, 1500); colorCombatReports(); new MutationObserver(colorCombatReports).observe(document.getElementById('messagerie'), { childList: true, subtree: true }); messagerieOutils(); } // v2.14 : copie des rapports, réglages
     simulateurCombat(); // rapport du simulateur de combat (Compte +)
     couleursLisibles(); couleursLisiblesSuivre(); // couleurs claires posées en ligne, ramenées à une teinte lisible sur le beige (v1.94 : dès qu’elles changent)

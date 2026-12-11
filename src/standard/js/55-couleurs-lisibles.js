@@ -35,7 +35,7 @@
       if (el.closest('div.fz-rc')) { fzsEclaircir(el, c); el.dataset.fzsCouleur = el.style.color; return; }
       if (c === 'rgb(159, 232, 85)' && el.closest('.fz-unit, .fz-unit-qty')) { el.style.setProperty('color', '#58a618', el.style.getPropertyPriority('color')); el.dataset.fzsCouleur = el.style.color; return; }
       if (el.closest('td.fmz-mem-role, .fz-unit, .fz-unit-qty')) return; // v1.98 : unités aux couleurs d'origine du jeu (v1.99 : sans liseré)
-      if (el.closest('td.fmz-mem-role')) return; // v1.95 : grades de la page Membres (fmz-moderne) laissés à leurs couleurs d'origine
+      if (el.closest('#tabMembresAlliance')) return; // v2.22 : page Membres laissée telle que le jeu et fmz-moderne l'affichent (v1.95 : grades)
       const m = c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (!m) return;
       const [r, g, b] = [m[1], m[2], m[3]].map((v) => v / 255);
       const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
