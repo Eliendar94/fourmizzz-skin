@@ -44,14 +44,15 @@
       // v2.19 : la répartition TdC / Dôme / Loge forme une 2e colonne, à droite de Vie / Attaque / Défense (nombres entiers)
       const v = (i) => total && u.bonus ? fzCourt(total * u.bonus[i]) : '…';
       const rep = [['TdC', 'tdc', 1], ['Dôme', 'dome', 2], ['Loge', 'loge', 3]];
-      h = '<div class="fzs-bloc fzs-gauche fzs-forces"><table>';
+      // v2.20 : deux colonnes de largeur fixe (la même sur toutes les unités, voir fzsAligner) : les valeurs tombent l'une
+      // sous l'autre d'une unité à l'autre
+      let c1 = '<table class="fzs-f1">', c2 = '';
       [['Vie', 0], ['Attaque', 1], ['Défense', 2]].forEach(([nom, i], k) => {
-        h += `<tr><td>${nom}</td><td>${v(i)}</td>`;
-        if (garn) h += `<td class="fzs-rep fzs-${rep[k][1]}">${rep[k][0]}</td><td>${fzNb((g && g[rep[k][2]]) || 0)}</td>`;
-        else if (!k) h += `<td class="fzs-rep fzs-sans" rowspan="3">${fzsOuvrir('/Armee.php', 'Armée')}<br>pour la répartition</td>`;
-        h += '</tr>';
+        c1 += `<tr><td>${nom}</td><td>${v(i)}</td></tr>`;
+        if (garn) c2 += `<tr><td class="fzs-${rep[k][1]}">${rep[k][0]}</td><td>${fzNb((g && g[rep[k][2]]) || 0)}</td></tr>`;
       });
-      h += '</table></div>';
+      c2 = garn ? `<table class="fzs-f2">${c2}</table>` : `<div class="fzs-f2 fzs-sans">${fzsOuvrir('/Armee.php', 'Armée')}<br>pour la répartition</div>`;
+      h = `<div class="fzs-bloc fzs-gauche fzs-forces">${c1}</table>${c2}</div>`;
     } else {
       h = '<div class="fzs-bloc fzs-gauche fzs-livraison"><b class="fzs-titre">Livraisons</b>';
       const conv = fzsConvoi(u, niv);
@@ -100,8 +101,8 @@
   // la plus grande largeur de chaque sorte de panneau est posée sur le tableau (--fzs-l, --fzs-r) comme largeur minimale.
   function fzsAligner() {
     const t = document.querySelector('#centre table:has(> tbody > tr.ligneAmelioration .fzs-infos)'); if (!t) return;
-    for (const [sel, v] of [['.fzs-gauche', '--fzs-l'], ['.fzs-ponte', '--fzs-r']]) {
-      const w = Math.ceil(Math.max(0, ...[...t.querySelectorAll('.fzs-infos > ' + sel)].map((e) => e.getBoundingClientRect().width)));
+    for (const [sel, v] of [['.fzs-forces > .fzs-f1', '--fzs-f1'], ['.fzs-forces > .fzs-f2', '--fzs-f2'], ['.fzs-infos > .fzs-gauche', '--fzs-l'], ['.fzs-infos > .fzs-ponte', '--fzs-r']]) {
+      const w = Math.ceil(Math.max(0, ...[...t.querySelectorAll(sel)].map((e) => e.getBoundingClientRect().width)));
       if (w && t.style.getPropertyValue(v) !== w + 'px') t.style.setProperty(v, w + 'px');
     }
   }

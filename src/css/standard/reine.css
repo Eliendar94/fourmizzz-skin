@@ -89,14 +89,15 @@ html body #centre .fzs-infos *{font-size:inherit;}
 #centre .fzs-repart .fzs-tdc{color:#c5130f;} #centre .fzs-repart .fzs-dome{color:#b35c00;} #centre .fzs-repart .fzs-loge{color:#0d7405;}
 #centre .fzs-repart b{color:#000;}
 #centre .fzs-bloc table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
-#centre .fzs-forces table{flex:1;font-size:12.5px!important;}
+/* v2.20 : panneau des forces coupé en deux colonnes de largeur fixe (la plus grande des unités, --fzs-f1 / --fzs-f2) */
+#centre .fzs-gauche.fzs-forces{flex-direction:row;align-items:stretch;padding-left:0;padding-right:0;}
+#centre .fzs-forces > :is(.fzs-f1,.fzs-f2){flex:none;border-collapse:separate;border-spacing:0;width:max-content;box-sizing:border-box;padding:0 9px;font-size:12.5px!important;}
+#centre .fzs-forces > .fzs-f1{min-width:var(--fzs-f1,0px);}
+#centre .fzs-forces > .fzs-f2{flex:1 0 auto;min-width:var(--fzs-f2,0px);border-left:1px dotted var(--fzs-bord2);}
 #centre .fzs-forces td{padding:0;color:var(--fzs-doux);white-space:nowrap;}
-#centre .fzs-forces td.fzs-rep{padding-left:12px;border-left:1px dotted var(--fzs-bord2);}
-#centre .fzs-forces td:nth-child(2){padding-left:10px;}
-#centre .fzs-forces td.fzs-rep + td{padding-left:8px;}
+#centre .fzs-forces td+td{padding-left:12px;text-align:right;font-weight:bold;color:#000;}
 #centre .fzs-forces .fzs-tdc{color:#c5130f;} #centre .fzs-forces .fzs-dome{color:#b35c00;} #centre .fzs-forces .fzs-loge{color:#0d7405;}
-#centre .fzs-forces td.fzs-sans{text-align:center;font-weight:normal;color:var(--fzs-doux);}
-#centre .fzs-forces td+td:not(.fzs-rep){text-align:right;font-weight:bold;color:#000;}
+#centre .fzs-forces .fzs-sans{display:flex;flex-direction:column;justify-content:center;text-align:center;color:var(--fzs-doux);font-size:11px!important;}
 #centre .fzs-ponte :is(th,td){padding:0 0 0 12px;text-align:right;white-space:nowrap;}
 #centre .fzs-ponte :is(th,td):first-child{padding-left:0;text-align:left;}
 #centre .fzs-ponte th{font-weight:normal;color:var(--fzs-doux);}
