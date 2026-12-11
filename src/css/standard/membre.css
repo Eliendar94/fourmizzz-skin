@@ -1,0 +1,3 @@
+/* v1.89 : variante standard — profil d'un joueur : temps de trajet coloré du vert (< 1 h) au rouge (> 10 h).
+   La couleur, claire, est assombrie par couleursLisibles() (src/standard/js/55-couleurs-lisibles.js). */
+#centre td.fz-trajet{font-weight:bold;}

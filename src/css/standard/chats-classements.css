@@ -1,0 +1,8 @@
+/* v1.89 : variante standard — chats et classements */
+/* chats : tags d'alliance colorés (mon alliance et pactes en vert, autres en brun orangé) */
+html body #centre :is(#nouveauxMessages,#anciensMessages) > p.fz-chat-me > :is(a[href*="classementAlliance"],strong,strong a),
+html body #centre :is(#nouveauxMessages,#anciensMessages) > p.fz-chat-ally > a[href*="classementAlliance"]{color:var(--fzs-vert)!important;font-weight:bold;}
+html body #centre :is(#nouveauxMessages,#anciensMessages) > p.fz-chat-other > a[href*="classementAlliance"]{color:#8a4b00!important;font-weight:bold;}
+/* classements : mon alliance surlignée (le jeu colore déjà mon alliance en vert, les pactes en bleu, les guerres en rouge) */
+#centre table.tab_triable tr#ancre > td{font-weight:bold;background:rgba(13,116,5,.14)!important;border-block:1px solid var(--fzs-vert)!important;}
+#centre table.tab_triable tr#ancre > td:first-child{border-left:3px solid var(--fzs-vert)!important;}

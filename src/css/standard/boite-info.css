@@ -1,0 +1,13 @@
+/* v2.09 : boîte d'infos (haut gauche, toutes les pages) — barres séparées des icônes, au concept du tableau de la page
+   Ressources : icône à gauche, nombre, puis une fine barre arrondie sous le nombre (et plus sous l'icône).
+   Nourriture rouge, matériaux marron, terrain de chasse vert (part du terrain occupée par les ouvrières).
+   Le jeu place tout en position absolue (.ligne_boite_info div, img) : on décale la jauge à droite de l'icône.
+   Les jauges du jeu sont gardées (même éléments, même largeur en %), seul leur dessin change. */
+#tableau_boite_info .ligne_boite_info:has(.jauge){height:30px!important;}
+#tableau_boite_info .ligne_boite_info .jauge{left:40px!important;top:20px!important;width:calc(100% - 40px)!important;height:6px!important;box-sizing:border-box;
+  background:#2a2b24!important;border:1px solid #1a1b16!important;border-radius:4px!important;overflow:hidden!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.5);}
+#tableau_boite_info .ligne_boite_info .jauge > div{top:0!important;height:100%!important;border:0!important;border-radius:4px;}
+#tableau_boite_info .ligne_boite_info .jauge > .jauge_nourriture{background:#d8322b!important;}
+#tableau_boite_info .ligne_boite_info .jauge > .jauge_materiaux{background:#a8692c!important;}
+/* terrain de chasse : une seule barre verte (part occupée) ; la part aux matériaux, posée par-dessus par le jeu, prend le même vert */
+#tableau_boite_info #boite_info_tdc .jauge > :is(.jauge_nourriture,.jauge_materiaux){background:#3fa62a!important;}

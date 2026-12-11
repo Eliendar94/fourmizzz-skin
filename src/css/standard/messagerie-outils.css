@@ -1,0 +1,37 @@
+/* v2.14 : Messagerie — bouton et panneau des réglages, boutons de copie des rapports de combat (aux couleurs du jeu) */
+#fz-msg-barre{position:relative;margin:0 0 6px;text-align:right;}
+.fz-msg-btn{padding:2px 10px;border:1px solid var(--fzs-bord);border-radius:4px;background:var(--fzs-clair);color:var(--fzs-texte);font-size:12px;cursor:pointer;}
+.fz-msg-btn:hover{background:var(--fzs-panneau);border-color:var(--fzs-titre);}
+#fz-msg-reglages{position:absolute;right:0;top:calc(100% + 4px);z-index:50;width:380px;max-width:90vw;box-sizing:border-box;padding:8px 12px 10px;
+  text-align:left;background:var(--fzs-panneau);border:1px solid var(--fzs-bord);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.45);}
+#fz-msg-reglages[hidden]{display:none;}
+.fz-msg-reglages-titre{margin:6px 0 4px;font-weight:bold;font-variant:small-caps;color:var(--fzs-titre);}
+.fz-msg-reglages-titre:first-child{margin-top:0;}
+.fz-msg-option{display:block;padding:2px 0;cursor:pointer;}
+.fz-msg-vignettes{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-bottom:8px;}
+.fz-msg-vignette{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.fz-msg-vignette input[type=color]{width:28px;height:20px;padding:0;border:1px solid var(--fzs-bord);background:none;cursor:pointer;}
+/* aperçu des vignettes dans le panneau (même style que dans la liste des messages) */
+#fz-msg-reglages .fz-tag{--fzs-tag:color-mix(in srgb,var(--tag) 55%,#000);display:inline-block;box-sizing:border-box;min-width:70px;padding:0 5px;border:1px solid var(--fzs-tag);border-radius:4px;background:color-mix(in srgb,var(--tag) 18%,transparent);color:var(--fzs-tag);font-size:10px;font-weight:bold;line-height:14px;text-align:center;white-space:nowrap;}
+/* boutons de copie, sous chaque rapport de combat */
+#messagerie .fz-rc-copie{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;}
+/* modules désactivés */
+html.fz-msg-sans-copie #messagerie .fz-rc-copie{display:none;}
+html.fz-msg-sans-bilan :is(#messagerie,#fz-sim) .fz-bilan{display:none;}
+html.fz-msg-sans-couleurs :is(#messagerie,#fz-sim) .fz-rc-unite{color:inherit!important;}
+html.fz-msg-nombres-bruts .fz-abr > .fz-orig{display:inline;}
+html.fz-msg-nombres-bruts .fz-abr::after{content:none;}
+/* v2.16 : messages de convoi, quantités livrées et pseudos en gras */
+#messagerie :is(div.fz-convoi,a.intitule_message) :is(.fz-convoi-val,.fz-convoi-pseudo,.fz-msg-pseudo){font-weight:bold;}
+/* v2.18 : téléphone — colonne de gauche = vignette seule, expéditeur devant le titre des messages entre joueurs.
+   v2.19 : même présentation sur ordinateur (demande du joueur). La règle qui masquait la colonne sur téléphone
+   (mobile/messagerie.css) est dépassée par la classe .fz-ligne-col (spécificité plus forte). */
+html #centre #messagerie tr.en_tete_message.fz-ligne-col.fz-ligne-col > td.td_participants{display:table-cell!important;width:1px;padding-right:6px;white-space:nowrap;}
+#messagerie tr.fz-ligne-col > td.td_participants > :not(.fz-tag-col){display:none!important;}
+#messagerie tr.fz-ligne-col > td.td_participants > .fz-tag-col{display:inline-block;margin:0;}
+#messagerie tr.fz-ligne-col > td.td_objet .fz-tag:not(.fz-tag-col){display:none;}
+#messagerie .fz-expe-nom{font-weight:bold;}
+html.fz-msg-envoyes #messagerie .fz-expe-nom::before{content:"À ";font-weight:normal;}
+@media screen and (max-width:61em){
+#messagerie tr.fz-ligne-col > td.td_participants > .fz-tag-col{min-width:58px;padding:0 3px;font-size:9px;line-height:13px;}
+}

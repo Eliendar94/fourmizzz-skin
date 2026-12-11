@@ -70,6 +70,41 @@ ses `@downloadURL` / `@updateURL` pointent dessus, Tampermonkey propose donc les
 Relancer `npm run build:leger` avant chaque commit (le vérificateur le contrôle). Ne pas faire copier-coller le script
 au joueur : ses lignes très longues sont facilement tronquées (erreur « Unexpected end of input »).
 
+## Variante standard (v1.89)
+
+`dist/fourmizzz-skin.standard.user.js` (`npm run build:standard`, versionné comme le léger, installable depuis
+https://raw.githubusercontent.com/Eliendar94/fourmizzz-skin/main/dist/fourmizzz-skin.standard.user.js) : l'ergonomie du skin
+**sans le thème Futuriste**, aux couleurs du jeu (fond `#c9ad63`, panneaux `#d7c384`, liserés `#665832`, titres rouges `#c5130f`,
+vert `#0d7405`, relevés dans design7.css), sans image ni police.
+- Mêmes fragments `src/js/` que le Futuriste, **sauf** ceux listés dans `src/standard/exclus.txt` (thème seulement).
+- `src/standard/js/NN-nom.js` remplace le fragment de même nom : `01` (cfg fixe), `02` (CSS), `40` (application, sans voile ni
+  cache anti-flash), `42` (démarrage sans les appels au thème). **Ajouter tout nouvel appel d'ergonomie aux deux `42-demarrage.js`.**
+  Fragments propres au standard : `55-couleurs-lisibles.js` (couleurs claires posées en ligne assombries pour le fond beige),
+  `56-reine-panneaux.js` (Reine sur ordinateur : encarts Armée et Ponte sur 24 h à la place de la description et de la fiche).
+  `57-messagerie-outils.js` (v2.14 : boutons de copie Discord / BBCode sous les rapports de combat, panneau ⚙ des réglages de la
+  messagerie, enregistrés dans `localStorage.fzMessagerieReglages`, appliqués par des classes `html.fz-msg-…`).
+- CSS : `src/css/standard/` (variables `--fzs-…`). Le CSS que nomment les fragments communs y vaut `` ; la version mobile reprend
+  la mise en page de `src/css/mobile/` puis `standard/mobile.css` en ramène les couleurs à celles du jeu.
+- `__ASSET__` y vaut `''` (le code commun teste l'image avant de s'en servir). En-tête : `src/standard/entete.js`, avec la
+  `@version` de `src/entete.js` (une seule version pour les deux scripts).
+- `tools/verifier.js` la construit, vérifie syntaxe et garde-fou, et avec `--rendu` la lance sur les pages de test habillées
+  de `tools/fixtures-standard/design7-extrait.css` (extrait du CSS du jeu).
+
+## Script « Fourmizzz - Messagerie + » (v2.12)
+
+`dist/fourmizzz-messagerie.user.js` (`npm run build:messagerie`, versionné, installable depuis
+https://raw.githubusercontent.com/Eliendar94/fourmizzz-skin/main/dist/fourmizzz-messagerie.user.js) : la mise en forme de la
+messagerie de la variante standard seule, à partager sans le skin complet (vignettes de type, rapports de combat et de chasse
+colorés, floods, grands nombres abrégés, bilan, colonne de l'expéditeur masquée sur téléphone). Le simulateur de combat n'est
+pas repris (choix du joueur). Ne fait rien hors de la messagerie ; cohabite avec le skin complet (pas de doublon).
+- Fragments repris tels quels : liste dans `src/messagerie/fragments.txt` ; fragments propres dans `src/messagerie/js/`
+  (`02-css.js`, `42-demarrage.js`). Le CSS des fragments repris y vaut `` : seul compte celui de `02-css.js`
+  (`standard/palette-couleurs.css`, `messagerie/messagerie-plus.css`, `standard/messagerie.css`, `mobile/messagerie.css`).
+- **Sa propre `@version`** (`src/messagerie/entete.js`) : l'augmenter quand l'un de ses fichiers change.
+- `tools/verifier.js --rendu` contrôle que `#messagerie` y est rendue exactement comme par la variante standard (DOM, styles
+  calculés, capture, aux trois largeurs) : une règle commune du standard qui touche la messagerie doit être reprise dans
+  `messagerie/messagerie-plus.css`.
+
 Les images de `assets/` doivent rester **identiques octet pour octet** aux originales : ne pas les faire transiter par un
 outil ou un dossier qui réécrit les fichiers (le dossier partagé du projet Claude y ajoute des métadonnées C2PA, +5,7 Ko
 par image). Le dépôt GitHub fait référence ; `--ref` détecte toute dérive.

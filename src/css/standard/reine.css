@@ -1,0 +1,105 @@
+/* v1.89 : variante standard — page Reine */
+/* noms des unités : ouvrière orange (comme Pondre), unité débloquée verte, non débloquée rouge (couleurs du jeu) */
+html body #centre tr.ligneAmelioration.fz-u-ouv h2{color:var(--fzs-orange)!important;}
+html body #centre tr.ligneAmelioration.fz-u-mil h2{color:var(--fzs-rouge)!important;}
+html body #centre tr.ligneAmelioration.fz-u-mil.fz-u-ok h2{color:var(--fzs-vert)!important;}
+/* destination de ponte : TdC rouge, Dôme orange, Loge vert */
+html body #centre div.cliquable3[data-fz-dest="tdc"]{--fzs-dest:#c5130f;}
+html body #centre div.cliquable3[data-fz-dest="dome"]{--fzs-dest:#b35c00;}
+html body #centre div.cliquable3[data-fz-dest="loge"]{--fzs-dest:#0d7405;}
+html body #centre div.cliquable3[data-fz-dest]:is([data-fz-dest="tdc"],[data-fz-dest="dome"],[data-fz-dest="loge"]){border:1px solid var(--fzs-dest)!important;border-radius:4px;background:color-mix(in srgb,var(--fzs-dest) 10%,var(--fzs-panneau))!important;}
+html body #centre div.cliquable3[data-fz-dest]:is([data-fz-dest="tdc"],[data-fz-dest="dome"],[data-fz-dest="loge"]) span{color:var(--fzs-dest)!important;font-weight:bold;}
+html body #centre div.cliquable3[data-fz-dest]:is([data-fz-dest="tdc"],[data-fz-dest="dome"],[data-fz-dest="loge"]):hover{background:color-mix(in srgb,var(--fzs-dest) 22%,var(--fzs-panneau))!important;}
+/* case de ponte : bouton « Pondre » en haut, coûts alignés dessous (icône à gauche, valeur à droite) */
+#centre td.cout_amelioration.fz-ponte-cell{vertical-align:top!important;padding-top:10px!important;}
+#centre td.cout_ponte{text-align:left!important;padding:2px 0 0 4px!important;}
+#centre td.cout_ponte > div{display:block!important;margin:1px 0!important;height:auto!important;}
+#centre td.cout_ponte > div > span{display:flex!important;align-items:center;gap:8px;width:auto!important;}
+#centre td.cout_ponte > div > span img{display:block!important;width:18px!important;height:18px!important;object-fit:contain;flex:0 0 18px;margin:0!important;}
+#centre td.cout_ponte > div > span > span{display:inline!important;text-align:left!important;width:auto!important;}
+/* vignette d'armée sur l'image de l'unité : « armée actuelle + abréviation (+ en ponte) », coin haut droit */
+#centre .photo_unite{position:relative!important;}
+#centre .photo_unite .fz-army-badge{position:absolute;top:0;right:0;z-index:2;display:block;padding:1px 6px;background:rgba(215,195,132,.92);border:solid var(--fzs-bord);border-width:0 0 1px 1px;border-bottom-left-radius:4px;font-size:11px;line-height:15px;color:#000;white-space:nowrap;}
+#centre .photo_unite .fz-army-badge b{font-weight:bold;}
+#centre .photo_unite .fz-army-badge i{font-style:normal;font-weight:bold;margin-left:3px;}
+#centre .photo_unite .fz-army-badge em{font-style:normal;color:var(--fzs-vert);margin-left:3px;}
+#centre tr.fz-u-ouv .photo_unite .fz-army-badge i{color:var(--fzs-orange);}
+#centre tr.fz-u-mil .photo_unite .fz-army-badge i{color:var(--fzs-rouge);}
+/* bouton « Copier mon armée » (au-dessus des unités), au style des boutons de la messagerie du jeu */
+#centre .fz-copy-army-wrap{text-align:center;margin:4px 0 10px;}
+#centre a.fz-copy-army{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 4px;font-size:13px;color:#000!important;text-decoration:none!important;background:linear-gradient(#e4d091,#ccb879);border:2px solid var(--fzs-bord2);border-radius:6px;}
+#centre a.fz-copy-army:hover{background:linear-gradient(#f4e0a1,#dcc889);}
+#centre a.fz-copy-army .fz-plus{font-weight:bold;}
+#centre a.fz-copy-army.fz-ok{border-color:var(--fzs-vert);color:var(--fzs-vert)!important;}
+/* file de ponte : titre et tableau centrés, temps alignés en colonnes (J / H / m / s) */
+#centre > h4:has(+ table.tableau_leger){text-align:center!important;margin:12px 0 8px!important;display:block!important;}
+#centre > h4 + table.tableau_leger{margin:0 auto 14px!important;background:var(--fzs-panneau);}
+#centre > h4 + table.tableau_leger :is(td,th){padding:3px 10px!important;}
+#centre > h4 + table.tableau_leger tr:first-child > :is(td,th){font-weight:bold;font-variant:small-caps;background:var(--fzs-alt);white-space:nowrap;}
+#centre td.fz-tcell{font-size:0!important;white-space:nowrap;}
+#centre td.fz-tcell > .fz-time{font-size:12.8px;display:inline-grid;grid-template-columns:1.9em 2.7em 2.6em 2.5em;font-variant-numeric:tabular-nums;}
+#centre td.fz-tcell .fz-t{text-align:right;}
+/* panneaux au survol (ordinateur, voir palette.css) : ouvrière orange, unité débloquée verte, non débloquée rouge */
+@media screen and (min-width:61.0625em){
+html body #centre tr.ligneAmelioration.fz-u-ouv{--fzs-zone:#e08a00;}
+html body #centre tr.ligneAmelioration.fz-u-mil{--fzs-zone:#c5130f;}
+html body #centre tr.ligneAmelioration.fz-u-mil.fz-u-ok{--fzs-zone:#0d7405;}
+}
+/* bouton de destination (Loge / Dôme / TdC) à gauche du bouton « Pondre », à sa hauteur, au lieu d'une ligne sous les coûts :
+   la ligne de l'unité garde la hauteur de son image. La description lui laisse la place (ordinateur seulement ; sur téléphone,
+   la carte a sa propre disposition) */
+@media screen and (min-width:61.0625em){
+html body #centre td.cout_amelioration.fz-ponte-cell{position:relative;}
+html body #centre td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]{position:absolute!important;top:14px;right:calc(100% + 8px);height:24px;box-sizing:border-box;display:flex!important;align-items:center;margin:0!important;padding:0 8px!important;white-space:nowrap;}
+html body #centre tr.ligneAmelioration:is(.fz-u-ok,.fz-u-ouv):has(td.fz-ponte-cell div.cliquable3[title="Changer la Destination"]) > td.desciption_amelioration{padding-right:96px!important;}
+}
+/* Reine sur ordinateur : pas de fenêtre de détail de l'unité (fiche du Futuriste, ouverte au clic sur la ligne), et pas de
+   texte de description (le livre « En savoir plus » part avec lui) ; nom, armée et « Requis » restent. Le texte d'origine
+   reste dans la page (taille 0) pour les autres scripts. Sur téléphone, rien ne change pour l'instant. */
+@media screen and (min-width:61.0625em){
+html body #centre tr.ligneAmelioration:has(.photo_unite){cursor:default;}
+html body:has(#fz-fiche.fz-fiche-reine) #centre :is(#fz-fiche,#fz-fiche-voile){display:none!important;}
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration,
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration [id^="descriptionComplete"]{font-size:0!important;}
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration > :is(span,input,table,div:not([id^="descriptionComplete"])),
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration [id^="descriptionComplete"] > :not(br){font-size:.9rem;}
+html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration :is(a[href*="fourmis.php"],[id^="ouvrirDescription"],[id^="descriptionComplete"] > br){display:none!important;}
+}
+/* encarts « Armée » et « Ponte sur 24 h » sous le nom de l'unité (ordinateur, src/standard/js/56-reine-panneaux.js) */
+.fzs-infos{display:none;}
+@media screen and (min-width:61.0625em){
+html body #centre .fzs-infos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:6px 0 4px;font-size:12px!important;line-height:1.35;}
+html body #centre .fzs-infos *{font-size:inherit;}
+#centre .fzs-bloc{padding:3px 9px 4px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-radius:5px;}
+#centre .fzs-titre{display:block;font-variant:small-caps;font-size:13px!important;color:var(--fzs-titre);margin-bottom:1px;}
+#centre .fzs-total{font-size:16px!important;font-weight:bold;font-variant-numeric:tabular-nums;}
+#centre .fzs-repart{display:flex;gap:10px;font-variant-numeric:tabular-nums;}
+#centre .fzs-repart .fzs-tdc{color:#c5130f;} #centre .fzs-repart .fzs-dome{color:#b35c00;} #centre .fzs-repart .fzs-loge{color:#0d7405;}
+#centre .fzs-repart b{color:#000;}
+#centre .fzs-puiss{color:var(--fzs-doux);} #centre .fzs-puiss b{color:#000;}
+#centre .fzs-ponte table{border-collapse:collapse;font-variant-numeric:tabular-nums;}
+#centre .fzs-ponte :is(th,td){padding:0 0 0 12px;text-align:right;white-space:nowrap;}
+#centre .fzs-ponte :is(th,td):first-child{padding-left:0;text-align:left;}
+#centre .fzs-ponte th{font-weight:normal;color:var(--fzs-doux);}
+#centre .fzs-ponte tr.fzs-actuel td{font-weight:bold;}
+/* v1.90 : encart Livraisons (ouvrières) */
+#centre .fzs-livraison table{border-collapse:collapse;font-variant-numeric:tabular-nums;}
+#centre .fzs-livraison td{padding:0;white-space:nowrap;}
+#centre .fzs-livraison td+td{padding-left:12px;text-align:right;font-weight:bold;color:var(--fzs-vert);}
+#centre .fzs-livraison small{display:block;color:var(--fzs-doux);font-size:11px!important;}
+#centre .fzs-ponte small{color:var(--fzs-doux);font-size:11px!important;}
+}
+
+/* v1.90 : Compte + — total cliquable du jeu déplacé dans l'encart Armée (src/standard/js/56-reine-panneaux.js) */
+html body #centre .fzs-cplus span[id^="cout_armee"]{height:auto!important;padding:0 5px;margin-left:-5px;border-radius:4px;cursor:pointer;border-bottom:1px dashed var(--fzs-bord2);}
+html body #centre .fzs-cplus span[id^="cout_armee"]:hover{background:var(--fzs-panneau);}
+html body #centre .fzs-cplus input[id^="input_cout_armee"]{width:100px!important;height:22px!important;font-size:14px!important;font-weight:bold;}
+
+/* v1.91 : Reine sur ordinateur — tableau des unités centré ; curseur (glissière jQuery du jeu) masqué, le nombre se change
+   toujours en cliquant sur les valeurs (fourmi, sablier, pomme) ou sur le total du Compte + ; Pondre et valeurs alignés à gauche */
+@media screen and (min-width:61.0625em){
+html body #centre > table:has(> tbody > tr.ligneAmelioration){margin-left:auto!important;margin-right:auto!important;}
+html body #centre td.cout_amelioration tr:has(> td > div.slider){display:none!important;}
+html body #centre td.cout_amelioration table:has(div.slider){height:auto!important;}
+html body #centre td.cout_ponte{padding:4px 0 0 4px!important;}
+}

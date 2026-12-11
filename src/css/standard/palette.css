@@ -1,0 +1,18 @@
+/* v1.89 : variante standard — réglages communs (v2.12 : la palette est dans palette-couleurs.css).
+   Aucune police, aucune lueur, aucun fond sombre : seuls les ajouts d'ergonomie sont habillés, aux couleurs du jeu. */
+/* infobulles du skin (data-tip) au style des infobulles du jeu (.ui-tooltip) */
+#centre .fz-build-wrap{position:relative;}
+#centre .fz-build-wrap[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:50%;right:calc(100% + 10px);transform:translateY(-50%);z-index:60;white-space:nowrap;padding:3px 8px;font-size:.8em;font-weight:normal;color:#000;background:var(--fzs-fond);border:1px solid var(--fzs-bord);box-shadow:0 0 7px #000;pointer-events:none;}
+/* noms d'unités aux couleurs de la page Stat (assombries par couleursLisibles(), src/standard/js/55-couleurs-lisibles.js) */
+#centre .fz-unit,#centre .fz-unit-qty{font-weight:bold;}
+/* v1.99 : unités aux couleurs d'origine du jeu (page Stat), sans liseré (choix du joueur) */
+/* éléments d'origine masqués par le skin (leur texte reste dans la page pour les autres scripts) */
+#centre td.fz-hidden-td,#centre .fz-build-wrap.fz-hidden,#centre .ppApres.fz-pp-hidden,#centre .fz-hidden-p{display:none!important;}
+#centre input.fz-hidden-input:not(#fz-none):not(#fz-none2){display:none!important;}
+/* panneaux des pages Reine / Construction / Laboratoire (ordinateur) : au survol de la souris, la ligne s'encadre à la couleur
+   de --fzs-zone (posée dans reine.css et construction.css) : liseré, fond légèrement teinté, coins arrondis
+   (sans bandeau à gauche : l'image le masquait, sauf deux petits carrés en haut et en bas) */
+@media screen and (min-width:61.0625em){
+html body #centre tr.ligneAmelioration{transition:background-color .12s;}
+html body #centre tr.ligneAmelioration:hover{background-color:color-mix(in srgb,var(--fzs-zone,transparent) 9%,var(--fzs-panneau))!important;outline:2px solid var(--fzs-zone,transparent);outline-offset:-2px;border-radius:6px;}
+}

@@ -1,0 +1,13 @@
+# v2.12 : script « Messagerie + » (node build.js --messagerie) — mise en forme de la messagerie seule, à partager
+# sans le skin complet. Fragments repris tels quels (un chemin par ligne, depuis src/ ; « # » commence un commentaire),
+# complétés par ceux de src/messagerie/js/ et assemblés dans l'ordre de leur numéro. Le CSS appelé par ces fragments
+# y vaut `` (comme dans la variante standard) : seul compte celui de src/messagerie/js/02-css.js.
+# Ce script a sa propre @version (src/messagerie/entete.js) : l'augmenter quand l'un de ces fichiers change.
+js/23-ponte-couleurs-unites.js             # UNIT_COLORS (couleur de chaque unité)
+js/34-messagerie-tags.js                   # vignettes de type et « Nouveau »
+js/47-messagerie-rapports-combat.js        # couleurs des rapports de combat et de chasse
+js/48-messagerie-bilan-combat.js           # floods, grands nombres abrégés, bilan (le simulateur n'est pas lancé)
+js/53-messagerie-expediteur-mobile.js      # onglet « Envoyés » repéré (colonne de l'expéditeur sur téléphone)
+standard/js/55-couleurs-lisibles.js        # couleurs claires ramenées à une teinte lisible sur le beige
+standard/js/57-messagerie-outils.js        # copie des rapports de combat, réglages de la messagerie
+js/99-lancement.js

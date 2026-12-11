@@ -1,0 +1,34 @@
+/* v1.89 : boutons d'action « proxy » (relaient le clic du joueur vers le bouton d'origine du jeu, caché dans son formulaire).
+   Style « pilule à pastille » (choisi par le joueur) : aplat aux couleurs du tableau de CLAUDE.md, bords arrondis,
+   pictogramme dans une pastille ronde blanche à gauche ; désactivé = gris avec une croix dans la pastille. */
+#centre .fz-build-wrap{display:block;margin:0 0 8px;}
+#centre a.fz-build-btn,#centre span.fz-build-btn{--fzs-b:#14a454;--fzs-b2:#0b6e38;--fzs-bt:#fff;--fzs-ico:"⚒";
+  position:relative;display:flex!important;align-items:center;gap:8px;min-width:150px;height:32px;box-sizing:border-box;padding:0 16px 0 3px!important;
+  text-align:left;font-weight:bold;font-size:13px;text-decoration:none!important;white-space:nowrap;overflow:hidden;
+  color:var(--fzs-bt)!important;background:var(--fzs-b)!important;border:0!important;border-radius:16px;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),0 1px 2px rgba(60,45,10,.4);cursor:pointer;transition:filter .12s,transform .08s;}
+/* pastille ronde à gauche : pictogramme (texte, aucune image) dans un rond blanc */
+#centre :is(a,span).fz-build-btn::before{content:var(--fzs-ico);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:rgba(255,255,255,.92);color:var(--fzs-b2);font-size:14px;font-weight:bold;line-height:1;letter-spacing:0;}
+#centre a.fz-build-btn:hover{filter:brightness(1.1);}
+#centre a.fz-build-btn:active{transform:translateY(1px);filter:brightness(.95);box-shadow:inset 0 2px 3px rgba(0,0,0,.25);}
+#centre a.fz-build-btn img{display:none!important;}
+#centre a.fz-build-btn.fz-research{--fzs-b:#8b3fe6;--fzs-b2:#5f1fb0;--fzs-ico:"⚗";}
+#centre a.fz-build-btn.fz-ponte{--fzs-b:#ff9f1c;--fzs-b2:#b85a00;--fzs-bt:#2a1600;--fzs-ico:"✚";}
+#centre a.fz-build-btn.fz-convoi{--fzs-b:#2a6fe0;--fzs-b2:#1747a8;--fzs-ico:"➜";}
+#centre a.fz-build-btn.fz-attack{--fzs-b:#d42a3a;--fzs-b2:#8e1220;--fzs-ico:"⚔";}
+#centre a.fz-build-btn.fz-recolte{--fzs-b:#ffb020;--fzs-b2:#b97800;--fzs-bt:#2a1600;--fzs-ico:"✿";height:28px;font-size:12px;}
+#centre a.fz-build-btn.fz-recolte::before{width:22px;height:22px;font-size:12px;}
+#centre a.fz-build-btn:is(.fz-sim-chasse,.fz-flood){--fzs-ico:"➤";}
+/* désactivé (ressources ou prérequis manquants) : gris, croix dans la pastille ronde */
+#centre :is(a,span).fz-build-btn.fz-disabled{--fzs-b:#a89a74;--fzs-b2:#7d7152;--fzs-bt:#f3eddc;--fzs-ico:"✕";cursor:not-allowed;filter:none;transform:none;}
+/* boutons d'action en ligne (Convoi, Attaquer, Floods, Récolter, simulateurs) */
+#centre .fz-build-wrap.fz-act-wrap{display:inline-block;min-width:240px;margin:6px 0 2px;vertical-align:middle;}
+#centre .fz-build-wrap.fz-act-wrap > a.fz-build-btn{white-space:nowrap;}
+#centre .fz-build-wrap.fz-sim-wrap{min-width:180px;}
+#centre .fz-build-wrap.fz-act-wrap.fz-recolte-wrap{min-width:140px;margin:8px 0 2px;}
+#centre .fz-build-wrap.fz-msgc-wrap{min-width:160px;margin:10px 12px 0 0!important;}
+/* Construire / Rechercher : taille fixe, en haut de la case des coûts */
+#centre .fz-build-wrap.fz-btn-fixe{width:200px;max-width:100%;}
+#centre .fz-build-wrap.fz-btn-fixe > .fz-build-btn{width:100%!important;min-width:0!important;line-height:1!important;}
+html body #centre tr.ligneAmelioration > td.cout_amelioration:has(> .fz-build-wrap){vertical-align:top!important;padding-top:12px!important;}

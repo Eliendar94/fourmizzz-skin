@@ -1,0 +1,72 @@
+/* v1.89 : variante standard — page Ressources */
+/* anneaux (terrain exploité, remplissage des entrepôts) : texte noir et piste sombre sur le fond beige, sans lueur */
+#boite_ouvriere .fz-ring{display:inline-flex;align-items:center;gap:10px;vertical-align:middle;margin:2px 12px 2px 0;}
+#boite_ouvriere .fz-rings-stock{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:8px 0 4px;}
+#boite_ouvriere .fz-ring svg text{fill:#000!important;font-family:Verdana,sans-serif!important;}
+#boite_ouvriere .fz-ring svg circle[stroke^="rgba(255,255,255"]{stroke:rgba(0,0,0,.15)!important;}
+#boite_ouvriere .fz-ring svg circle{filter:none!important;}
+#boite_ouvriere .fz-ring-lbl{font-size:12px;font-weight:bold;}
+#boite_ouvriere .fz-ring-txt{display:inline-flex;flex-direction:column;gap:2px;}
+#boite_ouvriere .fz-ring-qty{font-size:13px;font-weight:bold;color:#000;margin-left:2px;font-variant-numeric:tabular-nums;}
+#boite_ouvriere .fz-ring-ico{width:16px!important;height:16px!important;vertical-align:-3px;margin-left:5px;}
+#boite_ouvriere .fz-ring-sub{font-size:12px;color:var(--fzs-doux);}
+/* tableau Production / Pertes par jour */
+#boite_ouvriere table.fz-prod{border-collapse:collapse;margin:12px auto 6px;min-width:420px;background:var(--fzs-panneau);border:1px solid var(--fzs-bord);font-variant-numeric:tabular-nums;}
+#boite_ouvriere table.fz-prod th,#boite_ouvriere table.fz-prod td{padding:3px 12px!important;border:0;}
+#boite_ouvriere table.fz-prod thead th{background:var(--fzs-alt);font-variant:small-caps;text-align:right;border-bottom:1px solid var(--fzs-bord);white-space:nowrap;}
+#boite_ouvriere table.fz-prod thead th:first-child{text-align:left;}
+#boite_ouvriere table.fz-prod thead img{width:16px!important;height:16px!important;vertical-align:-3px;margin-right:4px;}
+#boite_ouvriere table.fz-prod tbody th{text-align:left;font-weight:normal;}
+#boite_ouvriere table.fz-prod tbody td{text-align:right;font-weight:bold;}
+#boite_ouvriere table.fz-prod tr.fz-sec th{padding-top:6px!important;font-weight:bold;font-variant:small-caps;color:var(--fzs-titre);}
+#boite_ouvriere table.fz-prod tr.fz-solde > *{border-top:1px solid var(--fzs-bord);background:var(--fzs-alt);}
+#boite_ouvriere table.fz-prod tr.fz-solde th{font-weight:bold;}
+#boite_ouvriere table.fz-prod .fz-pos{color:var(--fzs-vert)!important;}
+#boite_ouvriere table.fz-prod .fz-neg{color:var(--fzs-rouge)!important;}
+#boite_ouvriere table.fz-prod .fz-nul{color:var(--fzs-doux)!important;}
+/* « Les ouvrières rentreront dans » : au-dessus du réglage des récoltes, mis en avant */
+#boite_ouvriere .fz-retour{margin:10px 0 8px;text-align:center;font-size:14px;}
+#boite_ouvriere .fz-retour #retour_ouvrieres{font-weight:bold;color:var(--fzs-titre);}
+/* v2.04 : tableau « Remplissage » (58-ressources-tableau.js) à la place des anneaux, au style du tableau de production */
+#centre .fzs-cache{display:none!important;}
+#centre .fzs-recoltes-wrap{margin:4px 0 14px;}
+#centre table.fzs-recoltes{margin:0 auto;border-collapse:separate;border-spacing:0 2px;min-width:560px;font-variant-numeric:tabular-nums;}
+#centre table.fzs-recoltes thead th{background:var(--fzs-alt);border-bottom:1px solid var(--fzs-bord);font-variant:small-caps;text-align:left;padding:3px 10px;white-space:nowrap;}
+#centre table.fzs-recoltes tbody th{text-align:left;padding:4px 10px;white-space:nowrap;}
+#centre table.fzs-recoltes tbody td{padding:4px 10px;white-space:nowrap;}
+#centre table.fzs-recoltes tbody tr:nth-child(even) > *{background:var(--fzs-alt);}
+#centre table.fzs-recoltes td.fzs-qte img{height:16px;vertical-align:middle;}
+#centre table.fzs-recoltes .fzs-mini{display:inline-block;width:100px;height:10px;margin-right:8px;vertical-align:middle;background:var(--fzs-alt);border:1px solid var(--fzs-bord);box-shadow:inset 0 1px 2px rgba(0,0,0,.25);}
+#centre table.fzs-recoltes .fzs-mini i{display:block;height:100%;background:var(--fzs-c);}
+#centre table.fzs-recoltes td.fzs-rempl b{color:var(--fzs-c);}
+#centre table.fzs-recoltes td.fzs-plein-dans small{display:block;font-size:11px;color:var(--fzs-doux);}
+#centre table.fzs-recoltes .fzs-plein{color:var(--fzs-rouge);}
+@media screen and (max-width:41em){
+#centre table.fzs-recoltes{min-width:0;width:100%;font-size:12px;}
+#centre table.fzs-recoltes :is(th,td){padding:3px 4px!important;white-space:normal!important;}
+#centre table.fzs-recoltes .fzs-mini{width:50px;margin-right:4px;}
+}
+/* v2.06 : les trois encadrés du panneau Récoltes harmonisés (Remplissage, réglage des récoltes, Par jour) : même largeur,
+   centrés, même liseré (1px brun du jeu), même fond, en-têtes soulignés sur fond plus foncé */
+@media screen and (min-width:41.0625em){
+html body #centre table.fzs-recoltes,html body #boite_ouvriere table.fz-prod,
+html body #boite_ouvriere table:is(:has(#RecolteNourriture),:has(#nbNourriture)):not(:has(table)){width:660px!important;min-width:0!important;max-width:100%;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important;}
+}
+html body #centre table.fzs-recoltes{border-collapse:collapse!important;border:1px solid var(--fzs-bord)!important;background:var(--fzs-panneau);}
+html body #centre table.fzs-recoltes thead th{padding:3px 12px!important;}
+html body #centre table.fzs-recoltes tbody :is(th,td){padding:5px 12px!important;}
+html body #centre table.fzs-recoltes tbody th{font-weight:normal;}
+html body #boite_ouvriere table:is(:has(#RecolteNourriture),:has(#nbNourriture)):not(:has(table)){border:1px solid var(--fzs-bord)!important;border-collapse:collapse!important;background:var(--fzs-panneau)!important;box-shadow:none!important;}
+html body #boite_ouvriere table:is(:has(#RecolteNourriture),:has(#nbNourriture)):not(:has(table)) td{border:0!important;padding:4px 12px!important;}
+
+/* v2.07 : boutons ronds du réglage des récoltes (« ↑ » tout mettre sur cette ressource, « ✕ » annuler l'affectation automatique)
+   redessinés comme le bouton ▼ de la page Armée : cercle beige net au liseré brun. Seul le rendu change (content). */
+html body #boite_ouvriere img[src*="fleche_haut."]{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2222%22%20height%3D%2222%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210.2%22%20fill%3D%22%23e4d091%22%20stroke%3D%22%233a2c00%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M12%2017V8M7.8%2011.6L12%207.4l4.2%204.2%22%20fill%3D%22none%22%20stroke%3D%22%233a2c00%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")!important;}
+html body #boite_ouvriere img[src*="croix."]{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2222%22%20height%3D%2222%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210.2%22%20fill%3D%22%23e4d091%22%20stroke%3D%22%233a2c00%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M8.4%208.4l7.2%207.2M15.6%208.4l-7.2%207.2%22%20fill%3D%22none%22%20stroke%3D%22%23c5130f%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")!important;}
+html body #boite_ouvriere :is(img[src*="fleche_haut."],img[src*="croix."]){width:22px!important;height:22px!important;vertical-align:middle!important;cursor:pointer;transition:transform .12s;}
+html body #boite_ouvriere :is(img[src*="fleche_haut."],img[src*="croix."]):hover{transform:scale(1.12);}
+/* v2.08 : boutons ↑ alignés sur leur champ (le jeu les décale en position relative) */
+html body #boite_ouvriere :is(img[src*="fleche_haut."],img[src*="croix."]){position:static!important;top:auto!important;left:auto!important;margin:0 0 0 6px!important;}
+html body #boite_ouvriere td:has(> img[src*="fleche_haut."]),html body #boite_ouvriere td:has(> a > img[src*="fleche_haut."]),html body #boite_ouvriere td:has(input[id^="Recolte"]){vertical-align:middle!important;}
+html body #boite_ouvriere td:has(input[id^="Recolte"]) > :is(input,img,a){vertical-align:middle!important;}
+html body #boite_ouvriere a:has(> img[src*="fleche_haut."]){display:inline-block;vertical-align:middle;line-height:0;}
