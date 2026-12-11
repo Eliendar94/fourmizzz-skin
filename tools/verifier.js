@@ -30,7 +30,8 @@ console.log('1. Construction');
 const embed = build();
 const leger = build({ resources: 'https://exemple.invalid/assets/' });
 const standard = build({ variante: 'standard' });
-ok(`images embarquées : ${(Buffer.byteLength(embed) / 1024).toFixed(0)} Ko, @resource : ${(Buffer.byteLength(leger) / 1024).toFixed(0)} Ko, standard : ${(Buffer.byteLength(standard) / 1024).toFixed(0)} Ko`);
+const messagerie = build({ variante: 'messagerie' }); // v2.12 : script « Messagerie + »
+ok(`images embarquées : ${(Buffer.byteLength(embed) / 1024).toFixed(0)} Ko, @resource : ${(Buffer.byteLength(leger) / 1024).toFixed(0)} Ko, standard : ${(Buffer.byteLength(standard) / 1024).toFixed(0)} Ko, messagerie : ${(Buffer.byteLength(messagerie) / 1024).toFixed(0)} Ko`);
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const publie = path.join(ROOT, 'dist', 'fourmizzz-skin.leger.user.js');
@@ -45,8 +46,13 @@ fs.existsSync(publieStd) && fs.readFileSync(publieStd, 'utf8') === standard
   ? ok('dist/fourmizzz-skin.standard.user.js à jour')
   : ko('dist/fourmizzz-skin.standard.user.js absent ou pas à jour : lancer « npm run build:standard » avant de committer');
 
+const publieMsg = path.join(ROOT, 'dist', 'fourmizzz-messagerie.user.js');
+fs.existsSync(publieMsg) && fs.readFileSync(publieMsg, 'utf8') === messagerie
+  ? ok('dist/fourmizzz-messagerie.user.js à jour')
+  : ko('dist/fourmizzz-messagerie.user.js absent ou pas à jour : lancer « npm run build:messagerie » avant de committer');
+
 console.log('2. Syntaxe');
-for (const [n, code] of [['embarqué', embed], ['@resource', leger], ['standard', standard]]) {
+for (const [n, code] of [['embarqué', embed], ['@resource', leger], ['standard', standard], ['messagerie', messagerie]]) {
   try { new vm.Script(code, { filename: n }); ok(n); } catch (e) { ko(`${n} : ${e.message}`); }
 }
 
@@ -57,7 +63,7 @@ b64.length ? b64.forEach((f) => ko('base64 trouvé : ' + path.relative(ROOT, f))
 
 console.log('4. Garde-fou « aucune action de jeu »');
 const bad = [];
-for (const [n, code] of [['@resource', leger], ['standard', standard]]) code.split('\n').forEach((l, i) => {
+for (const [n, code] of [['@resource', leger], ['standard', standard], ['messagerie', messagerie]]) code.split('\n').forEach((l, i) => {
   const ligne = (m) => bad.push(`${n}, ${m}`);
   if (/\.submit\(|requestSubmit\(|method\s*:\s*['"](POST|PUT|DELETE)/i.test(l)) ligne(`ligne ${i + 1} : envoi de formulaire / requête d'écriture`);
   if (/\.click\(\)/.test(l) && !/addEventListener\('click'/.test(l)) ligne(`ligne ${i + 1} : .click() hors d'un clic du joueur`);
@@ -159,6 +165,35 @@ if (refPath) {
         else if (!touche) ko(`${page} (standard) à ${width} px : le skin ne s'est pas appliqué`);
         else ok(`${page} (standard) à ${width} px : appliqué, sans erreur`);
         await ctx.close();
+      }
+      // v2.12 : script « Messagerie + » seul : la messagerie doit être rendue exactement comme par la
+      // variante standard (DOM, styles calculés et capture de la zone #messagerie)
+      for (const page of ['messagerie.php.html']) for (const width of widths) {
+        const url = 'https://s1.fourmizzz.fr/' + page.replace(/\.html$/, '');
+        const html = `<style>${jeuCss}</style>` + fs.readFileSync(path.join(fx, page), 'utf8');
+        const rendus = [];
+        for (const code of [standard, messagerie]) {
+          const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+          await ctx.route('**/*', (r) => r.request().url() === url ? r.fulfill({ contentType: 'text/html', body: html }) : r.abort());
+          await ctx.addInitScript(() => { window.GM_getValue = (k, d) => d; window.GM_setValue = () => {}; window.GM_info = { script: { version: 'test' } }; });
+          await ctx.addInitScript({ content: `(() => { const run = () => { ${code}\n}; if (document.documentElement) run(); else new MutationObserver((m, o) => { if (document.documentElement) { o.disconnect(); run(); } }).observe(document, { childList: true }); })();` });
+          const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+          await p.goto(url); await p.waitForTimeout(2500);
+          const zone = await p.$('#messagerie');
+          const etat = zone && await zone.evaluate((z) => z.outerHTML + '\n' + [z, ...z.querySelectorAll('*')].map((el) => {
+            const cs = getComputedStyle(el), t = [];
+            for (let i = 0; i < cs.length; i++) t.push(cs[i] + ':' + cs.getPropertyValue(cs[i]));
+            return t.sort().join(';');
+          }).join('\n'));
+          if (code === messagerie && process.env.CAPTURES) await p.screenshot({ fullPage: true, path: path.join(process.env.CAPTURES, `${page}.${width}.messagerie.png`) });
+          rendus.push([errs, etat, zone && await zone.screenshot()]);
+          await ctx.close();
+        }
+        const [[, e0, c0], [errs, e1, c1]] = rendus;
+        if (errs.length) ko(`${page} (messagerie) à ${width} px : erreur JS « ${errs[0]} »`);
+        else if (!e1 || !/fz-/.test(e1)) ko(`${page} (messagerie) à ${width} px : le script ne s'est pas appliqué`);
+        else if (e1 !== e0 || !c1.equals(c0)) ko(`${page} (messagerie) à ${width} px : rendu différent de la variante standard (${e1 !== e0 ? 'DOM ou styles' : 'capture'})`);
+        else ok(`${page} (messagerie) à ${width} px : identique à la variante standard`);
       }
       await browser.close();
     }

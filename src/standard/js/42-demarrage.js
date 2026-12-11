@@ -28,7 +28,7 @@
     moveReturnTimer();
     markArmyHead(); colorArmyUnits();
     if (/alliance/i.test(location.pathname)) { fixMembers(); setInterval(fixMembers, 1000); }
-    if (document.getElementById('messagerie')) { suivreDossierMessagerie(); tagMessages(); setInterval(tagMessages, 1500); colorCombatReports(); new MutationObserver(colorCombatReports).observe(document.getElementById('messagerie'), { childList: true, subtree: true }); }
+    if (document.getElementById('messagerie')) { suivreDossierMessagerie(); tagMessages(); setInterval(tagMessages, 1500); colorCombatReports(); new MutationObserver(colorCombatReports).observe(document.getElementById('messagerie'), { childList: true, subtree: true }); messagerieOutils(); } // v2.14 : copie des rapports, réglages
     simulateurCombat(); // rapport du simulateur de combat (Compte +)
     couleursLisibles(); couleursLisiblesSuivre(); // couleurs claires posées en ligne, ramenées à une teinte lisible sur le beige (v1.94 : dès qu’elles changent)
   };

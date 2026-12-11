@@ -32,7 +32,8 @@
   /* v1.72 : grands nombres abrégés à partir de 8 chiffres (demande de l'utilisateur) :
      10 000 000 → 10.000M, 1 000 000 000 → 1.000G, 1 000 000 000 000 → 1.000T (arrondi à 3 décimales).
      Les % sont toujours calculés sur les valeurs exactes. */
-  const rcAbr = (n) => { const a = Math.abs(n); return a >= 1e12 ? (n / 1e12).toFixed(3) + 'T' : a >= 1e9 ? (n / 1e9).toFixed(3) + 'G' : a >= 1e7 ? (n / 1e6).toFixed(3) + 'M' : null; };
+  // v2.14 : abréviation désactivable dans les réglages de la messagerie (variante standard : html.fz-msg-nombres-bruts)
+  const rcAbr = (n) => { if (document.documentElement.classList.contains('fz-msg-nombres-bruts')) return null; const a = Math.abs(n); return a >= 1e12 ? (n / 1e12).toFixed(3) + 'T' : a >= 1e9 ? (n / 1e9).toFixed(3) + 'G' : a >= 1e7 ? (n / 1e6).toFixed(3) + 'M' : null; };
   const rcFmt = (n) => rcAbr(Math.round(n)) || Math.round(n).toLocaleString('fr-FR');
   /* dans le texte du jeu : le nombre d'origine reste dans la page (masqué, lisible par les autres scripts et par le bilan),
      l'abréviation est affichée par CSS (::after) et le nombre complet en infobulle */
@@ -193,7 +194,8 @@
       if (sens) { d.classList.add('fz-flood'); rcColorCm2(d, sens > 0 ? 'plus' : 'moins'); }
     });
     document.querySelectorAll('#messagerie a.intitule_message:not(.fz-flood-ok)').forEach(a => {
-      const sens = /^\s*butin\b/i.test(a.textContent) ? 'plus' : /^\s*vol\b/i.test(a.textContent) ? 'moins' : '';
+      // v2.13 : titres des chasses (« Vos chasseuses ont conquis 101 937 cm² en 3 expéditions ») : terrain gagné, en vert
+      const sens = /^\s*butin\b|chasseuses? ont conquis/i.test(a.textContent) ? 'plus' : /^\s*vol\b/i.test(a.textContent) ? 'moins' : '';
       a.classList.add('fz-flood-ok');
       if (!sens) return;
       rcColorCm2(a, sens);

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin perso
 // @namespace    fourmizzz-skin
-// @version      2.11
+// @version      2.19
 // @description  Thème personnalisable pour Fourmizzz (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -1021,7 +1021,12 @@ const MSG_TAGS = [
 [/^\s*convoi\s+livr/i, 'Convoi', '#6cc8ff', ['▼', '#ff4d4d']],
 [/^\s*convoi\s+re[çc]u/i, 'Convoi', '#6cc8ff', ['▲', '#5dff7a']],
 [/^\s*convoi/i, 'Convoi', '#6cc8ff'],
+[/coloni/i, 'Colonie', '#b89a6a'],
 ];
+const msgSysteme = (a) => {
+const tr = a.closest('tr'), td = tr && tr.querySelector('td.td_participants');
+return !!td && /^\s*fourmizzz\s*$/i.test(td.textContent);
+};
 const msgGroupe = (a) => {
 const tr = a.closest('tr'); if (!tr) return false;
 if (tr.dataset.type === 'Alliance') return true;
@@ -1034,7 +1039,8 @@ if (a.parentNode.querySelector('.fz-tag')) return;
 const title = a.textContent.trim();
 if (!title) return;
 const hit = MSG_TAGS.find(([re]) => re.test(title));
-const [, label, color, arrow] = hit || [null, msgGroupe(a) ? 'Message groupé' : 'Message', '#b77cff'];
+const [, label, color, arrow] = hit || (msgSysteme(a) ? [null, 'Système', '#9a9a9a']
+: [null, msgGroupe(a) ? 'Message groupé' : 'Message', '#b77cff']);
 const tag = document.createElement('span');
 tag.className = 'fz-tag';
 tag.textContent = label;
@@ -2158,7 +2164,7 @@ const RC_ORDRE = ['JSN', 'SN', 'NE', 'JS', 'S', 'C', 'CE', 'A', 'AE', 'SE', 'Tk'
 const rcUnite = (nom) => RC_STATS.find(([re]) => re.test(nom));
 const rcStats = (nom) => { const hit = rcUnite(nom); return hit ? hit[1] : null; };
 const rcNb = (s) => parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0;
-const rcAbr = (n) => { const a = Math.abs(n); return a >= 1e12 ? (n / 1e12).toFixed(3) + 'T' : a >= 1e9 ? (n / 1e9).toFixed(3) + 'G' : a >= 1e7 ? (n / 1e6).toFixed(3) + 'M' : null; };
+const rcAbr = (n) => { if (document.documentElement.classList.contains('fz-msg-nombres-bruts')) return null; const a = Math.abs(n); return a >= 1e12 ? (n / 1e12).toFixed(3) + 'T' : a >= 1e9 ? (n / 1e9).toFixed(3) + 'G' : a >= 1e7 ? (n / 1e6).toFixed(3) + 'M' : null; };
 const rcFmt = (n) => rcAbr(Math.round(n)) || Math.round(n).toLocaleString('fr-FR');
 const RC_GRAND = /\d{1,3}(?:[ \u00a0\u202f]\d{3}){2,}|\d{8,}/g;
 function rcAbreger(root) {
@@ -2298,7 +2304,7 @@ const sens = floodSens(d);
 if (sens) { d.classList.add('fz-flood'); rcColorCm2(d, sens > 0 ? 'plus' : 'moins'); }
 });
 document.querySelectorAll('#messagerie a.intitule_message:not(.fz-flood-ok)').forEach(a => {
-const sens = /^\s*butin\b/i.test(a.textContent) ? 'plus' : /^\s*vol\b/i.test(a.textContent) ? 'moins' : '';
+const sens = /^\s*butin\b|chasseuses? ont conquis/i.test(a.textContent) ? 'plus' : /^\s*vol\b/i.test(a.textContent) ? 'moins' : '';
 a.classList.add('fz-flood-ok');
 if (!sens) return;
 rcColorCm2(a, sens);

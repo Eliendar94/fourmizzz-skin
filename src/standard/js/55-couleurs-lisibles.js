@@ -15,10 +15,24 @@
     const [h0, a] = FZS_REPERES[i], [h1, b] = FZS_REPERES[i + 1], k = (h - h0) / (h1 - h0);
     return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(', ')})`;
   }
+  const FZS_LUM_MIN_SOMBRE = 0.40; // v2.13 : luminosité HSL minimale sur le panneau sombre des rapports de combat
+  function fzsEclaircir(el, c) {
+    const m = c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (!m) return;
+    const [r, g, b] = [m[1], m[2], m[3]].map((v) => v / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+    if (l >= FZS_LUM_MIN_SOMBRE || d === 0) return;
+    const s = d / (1 - Math.abs(2 * l - 1));
+    let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h = Math.round(h * 60 + 360) % 360;
+    el.style.setProperty('color', `hsl(${h}, ${Math.round(Math.min(s, 1) * 100)}%, ${FZS_LUM_MIN_SOMBRE * 100}%)`, el.style.getPropertyPriority('color'));
+  }
   function couleursLisibles() {
     document.querySelectorAll('#centre [style*="color"], #fz-arr-pop [style*="color"]').forEach((el) => {
       const c = el.style.color; if (!c || el.dataset.fzsCouleur === c) return;
       // v2.00 : Jeune Soldate Naine (#9FE855) un peu trop claire sur le beige : vert plus foncé, même teinte (v2.01 : d'un cran de plus)
+      // v2.13 : rapports de combat sur panneau brun foncé : couleurs d'origine des unités, sauf les plus sombres (Naines d'élite,
+      // Concierges d'élite, Soldates d'élite…) éclaircies à même teinte pour rester lisibles
+      if (el.closest('div.fz-rc')) { fzsEclaircir(el, c); el.dataset.fzsCouleur = el.style.color; return; }
       if (c === 'rgb(159, 232, 85)' && el.closest('.fz-unit, .fz-unit-qty')) { el.style.setProperty('color', '#58a618', el.style.getPropertyPriority('color')); el.dataset.fzsCouleur = el.style.color; return; }
       if (el.closest('td.fmz-mem-role, .fz-unit, .fz-unit-qty')) return; // v1.98 : unités aux couleurs d'origine du jeu (v1.99 : sans liseré)
       if (el.closest('td.fmz-mem-role')) return; // v1.95 : grades de la page Membres (fmz-moderne) laissés à leurs couleurs d'origine
