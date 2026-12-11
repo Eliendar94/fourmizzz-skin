@@ -70,16 +70,19 @@ html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_ameliorat
    (ordinateur, src/standard/js/56-reine-panneaux.js). La colonne a une largeur fixe pour que tout tombe au même endroit. */
 .fzs-infos,.fzs-tete{display:none;}
 @media screen and (min-width:61.0625em){
-html body #centre tr.ligneAmelioration:has(.fzs-infos) > td.desciption_amelioration{width:450px;min-width:450px;max-width:450px;vertical-align:middle!important;}
+html body #centre tr.ligneAmelioration:has(.fzs-infos) > td.desciption_amelioration{min-width:450px;vertical-align:middle!important;}
+/* v2.18 : même marge à droite sur toutes les unités (place du bouton de destination, même sans lui) : l'en-tête Armée et le
+   panneau Ponte finissent au même endroit sur chaque ligne */
+html body #centre tr.ligneAmelioration:has(.fzs-infos) > td.desciption_amelioration{padding-right:96px!important;}
 html body #centre tr.ligneAmelioration:has(.fzs-infos) > td.desciption_amelioration > h2{margin-top:0!important;line-height:32px;white-space:nowrap;}
 html body #centre .fzs-tete{display:block;float:right;margin:0 0 0 10px;padding:1px 9px 2px;min-height:32px;box-sizing:border-box;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-radius:5px;font-size:12px!important;line-height:1.25;}
 html body #centre .fzs-tete *{font-size:inherit;}
 #centre .fzs-tete .fzs-ligne{display:flex;align-items:baseline;gap:10px;}
-html body #centre .fzs-infos{display:flex;align-items:stretch;gap:10px;width:450px;margin:2px 0 3px;font-size:12px!important;line-height:1.3;}
+html body #centre .fzs-infos{clear:both;display:flex;align-items:stretch;justify-content:space-between;gap:10px;margin:2px 0 3px;font-size:12px!important;line-height:1.3;}
 html body #centre .fzs-infos *{font-size:inherit;}
 #centre .fzs-bloc{box-sizing:border-box;padding:3px 9px 4px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-radius:5px;}
-#centre .fzs-gauche{flex:0 0 220px;display:flex;flex-direction:column;justify-content:center;}
-#centre .fzs-ponte{flex:1 1 auto;}
+#centre .fzs-gauche{flex:none;width:max-content;min-width:var(--fzs-l,220px);display:flex;flex-direction:column;justify-content:center;}
+#centre .fzs-ponte{flex:none;width:max-content;min-width:var(--fzs-r,0px);}
 #centre .fzs-titre{display:block;font-variant:small-caps;font-size:13px!important;color:var(--fzs-titre);margin-bottom:1px;}
 #centre .fzs-total{font-size:16px!important;font-weight:bold;font-variant-numeric:tabular-nums;}
 #centre .fzs-repart{display:flex;justify-content:space-between;gap:6px;margin-top:2px;padding-top:2px;border-top:1px dotted var(--fzs-bord2);font-size:11px!important;font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -87,8 +90,13 @@ html body #centre .fzs-infos *{font-size:inherit;}
 #centre .fzs-repart b{color:#000;}
 #centre .fzs-bloc table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
 #centre .fzs-forces table{flex:1;font-size:12.5px!important;}
-#centre .fzs-forces td{padding:0;color:var(--fzs-doux);}
-#centre .fzs-forces td+td{text-align:right;font-weight:bold;color:#000;}
+#centre .fzs-forces td{padding:0;color:var(--fzs-doux);white-space:nowrap;}
+#centre .fzs-forces td.fzs-rep{padding-left:12px;border-left:1px dotted var(--fzs-bord2);}
+#centre .fzs-forces td:nth-child(2){padding-left:10px;}
+#centre .fzs-forces td.fzs-rep + td{padding-left:8px;}
+#centre .fzs-forces .fzs-tdc{color:#c5130f;} #centre .fzs-forces .fzs-dome{color:#b35c00;} #centre .fzs-forces .fzs-loge{color:#0d7405;}
+#centre .fzs-forces td.fzs-sans{text-align:center;font-weight:normal;color:var(--fzs-doux);}
+#centre .fzs-forces td+td:not(.fzs-rep){text-align:right;font-weight:bold;color:#000;}
 #centre .fzs-ponte :is(th,td){padding:0 0 0 12px;text-align:right;white-space:nowrap;}
 #centre .fzs-ponte :is(th,td):first-child{padding-left:0;text-align:left;}
 #centre .fzs-ponte th{font-weight:normal;color:var(--fzs-doux);}

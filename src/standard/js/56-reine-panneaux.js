@@ -41,11 +41,17 @@
     // ---- encart de gauche : puissance totale, ou livraisons (ouvrières) ----
     let h;
     if (!u.ouv) {
+      // v2.18 : la répartition TdC / Dôme / Loge forme une 2e colonne, à droite de Vie / Attaque / Défense (nombres entiers)
       const v = (i) => total && u.bonus ? fzCourt(total * u.bonus[i]) : '…';
-      h = `<div class="fzs-bloc fzs-gauche fzs-forces"><table><tr><td>Vie</td><td>${v(0)}</td></tr><tr><td>Attaque</td><td>${v(1)}</td></tr><tr><td>Défense</td><td>${v(2)}</td></tr></table>`;
-      if (!garn) h += `<div class="fzs-repart"><span>${fzsOuvrir('/Armee.php', 'Armée')} pour la répartition</span></div>`;
-      else h += `<div class="fzs-repart"><span class="fzs-tdc">TdC <b>${fzNb((g && g[1]) || 0)}</b></span><span class="fzs-dome">Dôme <b>${fzNb((g && g[2]) || 0)}</b></span><span class="fzs-loge">Loge <b>${fzNb((g && g[3]) || 0)}</b></span></div>`;
-      h += '</div>';
+      const rep = [['TdC', 'tdc', 1], ['Dôme', 'dome', 2], ['Loge', 'loge', 3]];
+      h = '<div class="fzs-bloc fzs-gauche fzs-forces"><table>';
+      [['Vie', 0], ['Attaque', 1], ['Défense', 2]].forEach(([nom, i], k) => {
+        h += `<tr><td>${nom}</td><td>${v(i)}</td>`;
+        if (garn) h += `<td class="fzs-rep fzs-${rep[k][1]}">${rep[k][0]}</td><td>${fzNb((g && g[rep[k][2]]) || 0)}</td>`;
+        else if (!k) h += `<td class="fzs-rep fzs-sans" rowspan="3">${fzsOuvrir('/Armee.php', 'Armée')}<br>pour la répartition</td>`;
+        h += '</tr>';
+      });
+      h += '</table></div>';
     } else {
       h = '<div class="fzs-bloc fzs-gauche fzs-livraison"><b class="fzs-titre">Livraisons</b>';
       const conv = fzsConvoi(u, niv);
@@ -90,6 +96,15 @@
       if ((b.dataset.fzsFile || '') !== v) { if (v) b.dataset.fzsFile = v; else delete b.dataset.fzsFile; }
     });
   }
+  // v2.18 : panneaux à la largeur de leur contenu (nombres entiers, même très grands), mais identique sur toutes les unités :
+  // la plus grande largeur de chaque sorte de panneau est posée sur le tableau (--fzs-l, --fzs-r) comme largeur minimale.
+  function fzsAligner() {
+    const t = document.querySelector('#centre table:has(> tbody > tr.ligneAmelioration .fzs-infos)'); if (!t) return;
+    for (const [sel, v] of [['.fzs-gauche', '--fzs-l'], ['.fzs-ponte', '--fzs-r']]) {
+      const w = Math.ceil(Math.max(0, ...[...t.querySelectorAll('.fzs-infos > ' + sel)].map((e) => e.getBoundingClientRect().width)));
+      if (w && t.style.getPropertyValue(v) !== w + 'px') t.style.setProperty(v, w + 'px');
+    }
+  }
   let fzsPanneauxDonnees = null; // [niveaux, garnisons] une fois lus
   function reinePanneaux() {
     if (FZ_MQ_CARTES.matches) return; // téléphone : cartes, pas d'encarts
@@ -117,6 +132,7 @@
       const cplus = tete.querySelector('.fzs-cplus');
       if (cplus) td.querySelectorAll('span[id^="cout_armee"], input[id^="input_cout_armee"]').forEach((el) => { if (el.parentElement !== cplus) cplus.appendChild(el); });
     });
+    fzsAligner();
     if (!fzsPanneauxDonnees && lignes.length) {
       fzsPanneauxDonnees = [fzNivLire(), null];
       Promise.all([fzNivReine(), fzLireGarnisons()]).then(([n, g]) => { fzsPanneauxDonnees = [n || {}, g]; reinePanneaux(); });
