@@ -21,3 +21,6 @@
 41-panneau-reglages.js            # panneau 🎨 (néons, image de fond)
 46-fourmiliere-megastructure.js   # mégastructure de « Ma Fourmilière »
 50-boite-info-metal.js            # jauges « métal » de la boîte d'info (celles du jeu sont gardées)
+10-alliance-ma-ligne.js           # v2.22 : page Membres laissée au jeu et à ses scripts (ma ligne, boutons, colonnes)
+37-alliance-membres.js            # v2.22 : page Membres (trajet compact, TDC encadré de ses icônes)
+54-alliance-tdc-arrivee.js        # v2.22 : page Membres (« TDC à l'arrivée » en deux colonnes)
