@@ -210,12 +210,12 @@
     });
   }
 
-  // --- v2.18 : téléphone, colonne de l'expéditeur recréée pour la vignette, expéditeur devant le titre des messages ---
+  // --- v2.18 : téléphone (v2.19 : et ordinateur), colonne de l'expéditeur recréée pour la vignette, expéditeur devant le titre des messages ---
   /* Sous 61em, la colonne des participants (masquée depuis la v1.85) revient, mais n'affiche plus qu'une copie de la vignette
      de type (la vignette d'origine, devant le titre, est masquée). Pour les messages entre joueurs (Message, Message groupé),
      le titre est précédé de l'expéditeur : « moiloic57 [NPF] : Salut ! » (participants sans « Moi » ; message groupé :
      les deux premiers noms, expéditeur d'origine et dernière réponse ; « À … » dans
-     « Envoyés »). Ajouts masqués sur ordinateur : le rendu PC ne change pas. Le texte d'origine reste dans la page. */
+     « Envoyés »). v2.19 : même présentation sur ordinateur. Le texte d'origine reste dans la page. */
   function msgColonneMobile() {
     document.querySelectorAll('#messagerie tr.en_tete_message').forEach((tr) => {
       const td = tr.querySelector('td.td_participants'), tag = tr.querySelector('td.td_objet .fz-tag');
