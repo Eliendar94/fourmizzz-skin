@@ -213,7 +213,8 @@
   // --- v2.18 : téléphone, colonne de l'expéditeur recréée pour la vignette, expéditeur devant le titre des messages ---
   /* Sous 61em, la colonne des participants (masquée depuis la v1.85) revient, mais n'affiche plus qu'une copie de la vignette
      de type (la vignette d'origine, devant le titre, est masquée). Pour les messages entre joueurs (Message, Message groupé),
-     le titre est précédé de l'expéditeur : « moiloic57 [NPF] : Salut ! » (participants sans « Moi » ; « À … » dans
+     le titre est précédé de l'expéditeur : « moiloic57 [NPF] : Salut ! » (participants sans « Moi » ; message groupé :
+     les deux premiers noms, expéditeur d'origine et dernière réponse ; « À … » dans
      « Envoyés »). Ajouts masqués sur ordinateur : le rendu PC ne change pas. Le texte d'origine reste dans la page. */
   function msgColonneMobile() {
     document.querySelectorAll('#messagerie tr.en_tete_message').forEach((tr) => {
@@ -232,9 +233,12 @@
       if (!a || !/^Message( group[ée])?$/.test(libelle) || a.parentNode.querySelector('.fz-expe-titre')) return;
       const l = td.querySelector('a:not(.fz-tag)') || td;
       const noms = l.textContent.split(',').map((x) => x.trim()).filter(Boolean);
+      // v2.19 : message groupé, le jeu liste d'abord l'expéditeur d'origine puis l'auteur de la dernière réponse : ces deux-là
+      // seulement ; message à deux, l'autre joueur (sans « Moi »)
       const autres = noms.filter((x) => !/^moi$/i.test(x));
+      const affiche = /group/i.test(libelle) ? noms.slice(0, 2) : (autres.length ? autres : noms);
       const s = document.createElement('span'); s.className = 'fz-expe-titre';
-      s.appendChild(rcSpan('fz-expe-nom', (autres.length ? autres : noms).join(', ')));
+      s.appendChild(rcSpan('fz-expe-nom', affiche.join(', ')));
       s.appendChild(document.createTextNode(' : '));
       a.before(s);
     });

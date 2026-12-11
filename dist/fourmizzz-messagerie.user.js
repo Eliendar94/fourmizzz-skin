@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz - Messagerie +
 // @namespace    fourmizzz-messagerie-plus
-// @version      1.6
+// @version      1.7
 // @description  Messagerie de Fourmizzz plus lisible : vignettes de type, rapports de combat colorés, bilan des combats (affichage uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -670,8 +670,9 @@ if (!a || !/^Message( group[ée])?$/.test(libelle) || a.parentNode.querySelector
 const l = td.querySelector('a:not(.fz-tag)') || td;
 const noms = l.textContent.split(',').map((x) => x.trim()).filter(Boolean);
 const autres = noms.filter((x) => !/^moi$/i.test(x));
+const affiche = /group/i.test(libelle) ? noms.slice(0, 2) : (autres.length ? autres : noms);
 const s = document.createElement('span'); s.className = 'fz-expe-titre';
-s.appendChild(rcSpan('fz-expe-nom', (autres.length ? autres : noms).join(', ')));
+s.appendChild(rcSpan('fz-expe-nom', affiche.join(', ')));
 s.appendChild(document.createTextNode(' : '));
 a.before(s);
 });
