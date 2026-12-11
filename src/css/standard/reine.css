@@ -71,7 +71,7 @@ html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_ameliorat
 .fzs-infos,.fzs-tete{display:none;}
 @media screen and (min-width:61.0625em){
 html body #centre tr.ligneAmelioration:has(.fzs-infos) > td.desciption_amelioration{min-width:450px;vertical-align:middle!important;}
-/* v2.18 : même marge à droite sur toutes les unités (place du bouton de destination, même sans lui) : l'en-tête Armée et le
+/* v2.19 : même marge à droite sur toutes les unités (place du bouton de destination, même sans lui) : l'en-tête Armée et le
    panneau Ponte finissent au même endroit sur chaque ligne */
 html body #centre tr.ligneAmelioration:has(.fzs-infos) > td.desciption_amelioration{padding-right:96px!important;}
 html body #centre tr.ligneAmelioration:has(.fzs-infos) > td.desciption_amelioration > h2{margin-top:0!important;line-height:32px;white-space:nowrap;}

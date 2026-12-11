@@ -41,7 +41,7 @@
     // ---- encart de gauche : puissance totale, ou livraisons (ouvrières) ----
     let h;
     if (!u.ouv) {
-      // v2.18 : la répartition TdC / Dôme / Loge forme une 2e colonne, à droite de Vie / Attaque / Défense (nombres entiers)
+      // v2.19 : la répartition TdC / Dôme / Loge forme une 2e colonne, à droite de Vie / Attaque / Défense (nombres entiers)
       const v = (i) => total && u.bonus ? fzCourt(total * u.bonus[i]) : '…';
       const rep = [['TdC', 'tdc', 1], ['Dôme', 'dome', 2], ['Loge', 'loge', 3]];
       h = '<div class="fzs-bloc fzs-gauche fzs-forces"><table>';
@@ -96,7 +96,7 @@
       if ((b.dataset.fzsFile || '') !== v) { if (v) b.dataset.fzsFile = v; else delete b.dataset.fzsFile; }
     });
   }
-  // v2.18 : panneaux à la largeur de leur contenu (nombres entiers, même très grands), mais identique sur toutes les unités :
+  // v2.19 : panneaux à la largeur de leur contenu (nombres entiers, même très grands), mais identique sur toutes les unités :
   // la plus grande largeur de chaque sorte de panneau est posée sur le tableau (--fzs-l, --fzs-r) comme largeur minimale.
   function fzsAligner() {
     const t = document.querySelector('#centre table:has(> tbody > tr.ligneAmelioration .fzs-infos)'); if (!t) return;
