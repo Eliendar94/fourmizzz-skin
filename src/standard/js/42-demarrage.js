@@ -4,7 +4,7 @@
   // Garder les deux fichiers alignés quand une fonctionnalité d'ergonomie est ajoutée.
   const onReady = () => {
     // v2.18 (CGU) : rien n'est lu en arrière-plan ; les chiffres utiles ailleurs sont relevés sur les pages que le joueur ouvre
-    fzGarnisonsNoter(); fzsConvoiNoter(); fzsCapacitesNoter(); fzsStatsUnitesNoter(); diploNoter(); // Armée, Convois, Construction, Reine, profil / Diplomatie
+    fzGarnisonsNoter(); fzsCapacitesNoter(); fzsStatsUnitesNoter(); diploNoter(); // Armée, Construction, Reine, profil / Diplomatie
     enhanceBuildButtons(); enhanceConvoyButton();
     if (/commerce\.php/i.test(location.pathname)) { convoyInfo(); setInterval(convoyInfo, 3000); }
     enhanceSimButtons(); enhanceHarvestButton(); enhanceCollectiveSend();

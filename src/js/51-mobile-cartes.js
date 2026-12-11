@@ -71,7 +71,8 @@
     : { cle: 'architecture', nom: 'Architecture', page: '/laboratoire.php', re: /^architecture$/i };
   // v1.80 : aussi les niveaux utiles à la page Reine (temps de ponte, bonus de vie du Dôme et de la Loge)
   const FZ_NIV_NOMS = [[/^architecture$/i, 'architecture'], [/salle d.analyse/i, 'analyse'], [/^couveuse/i, 'couveuse'], [/^solarium/i, 'solarium'],
-    [/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge']];
+    [/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge'],
+    [/^[ée]table [àa] pucerons/i, 'pucerons']]; // v2.18 : Étable à pucerons (capacité des convois, Reine du standard)
   const fzNivLire = () => { try { return JSON.parse(localStorage.getItem('fzNivSimu') || '{}'); } catch (e) { return {}; } };
   const fzNivNoter = (doc) => {
     const o = fzNivLire();

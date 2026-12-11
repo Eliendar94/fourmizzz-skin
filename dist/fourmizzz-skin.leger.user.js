@@ -2459,7 +2459,8 @@ return l;
 const FZ_SIMU = FZ_LABO ? { cle: 'analyse', nom: "Salle d'analyse", page: '/construction.php', re: /salle d.analyse/i }
 : { cle: 'architecture', nom: 'Architecture', page: '/laboratoire.php', re: /^architecture$/i };
 const FZ_NIV_NOMS = [[/^architecture$/i, 'architecture'], [/salle d.analyse/i, 'analyse'], [/^couveuse/i, 'couveuse'], [/^solarium/i, 'solarium'],
-[/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge']];
+[/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge'],
+[/^[ée]table [àa] pucerons/i, 'pucerons']];
 const fzNivLire = () => { try { return JSON.parse(localStorage.getItem('fzNivSimu') || '{}'); } catch (e) { return {}; } };
 const fzNivNoter = (doc) => {
 const o = fzNivLire();

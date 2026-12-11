@@ -6,32 +6,30 @@
   //  • Ponte sur 24 h : unités pondues et nourriture au TDP actuel, à TDP+1 et TDP+2 (même calcul que la fiche,
   //    src/js/52-mobile-reine.js : temps par unité = temps de base × 0,9^TDP) ;
   //  • v1.90, ouvrières seulement : Livraisons, capacité d'un convoi sans découvrir le TdC et avec 100 % des ouvrières
-  //    (même calcul que la page Convois, src/js/15-convois-capacite.js ; données lues en GET sur commerce.php, gardées 10 min).
+  //    (même calcul que la page Convois, src/js/15-convois-capacite.js ; v2.18 : voir fzsConvoi).
   // Les données viennent des fonctions de 51 / 52 (fzLireUnite, fzUniteT, fzNivReine, fzLireGarnisons). v2.18 : rien n'est lu
   // en arrière-plan (CGU) : Compte + → armée totale lue sur la page Reine ; sinon armée et répartition = troupes de la page
   // Armée, relevées quand le joueur l'ouvre. Rien n'est envoyé au jeu. Sur téléphone (cartes), rien n'est ajouté.
-  // v1.90 : ouvrières, terrain de chasse et bonus de l'Étable à pucerons, lus sur la page Convois.
-  // v2.18 : plus de lecture en arrière-plan (CGU) : noté quand le joueur ouvre lui-même la page Convois (localStorage.fzsConvoi).
-  function fzsConvoiDe(d) {
-    const v = (id) => { const e = d.getElementById(id); return e ? Math.floor(parseFloat(e.textContent)) || 0 : null; };
-    let bonus = 0; for (const sc of d.querySelectorAll('script')) { const m = sc.textContent.match(/function\s+maj_input_convoi[\s\S]*?var\s+bonus\s*=\s*(\d+(?:\.\d+)?)/); if (m) { bonus = parseFloat(m[1]); break; } }
-    const c = { t: Date.now(), tot: v('nb_ouvrieres'), tdc: v('quantite_tdc'), bonus };
-    return c.tot === null ? null : c;
-  }
-  function fzsConvoiNoter() {
-    if (!/commerce\.php/i.test(location.pathname)) return;
-    const c = fzsConvoiDe(document);
-    if (c) try { localStorage.fzsConvoi = JSON.stringify(c); } catch (e) { /* stockage plein */ }
-  }
-  function fzsLireConvoi() {
-    try { return Promise.resolve(JSON.parse(localStorage.fzsConvoi || 'null')); } catch (e) { return Promise.resolve(null); }
+  // v1.90 : Livraisons des ouvrières (même calcul que la page Convois, 15-convois-capacite.js).
+  // v2.18 (idée d'Eliendar) : plus besoin de la page Convois : nombre d'ouvrières lu sur la page Reine (ligne Ouvrière),
+  // terrain de chasse dans la boîte d'infos (#boite_info_tdc, présente sur toutes les pages), niveau de l'Étable à pucerons
+  // relevé quand le joueur ouvre la page Construction (fzNivNoter).
+  function fzsConvoi(u, niv) {
+    const e = document.querySelector('#boite_info_tdc .texte_ligne_boite_info') || document.getElementById('boite_info_tdc');
+    const m = e && e.textContent.replace(/[\s\u00a0.]/g, '').match(/\d+/);
+    let tot = u.armee;
+    if (tot === null) { // sans total sur la page : ligne des ouvrières de la boîte d'infos
+      const l = [...document.querySelectorAll('#tableau_boite_info .ligne_boite_info, #tableau_boite_info td')].find((x) => /ouvri/i.test(x.innerHTML));
+      const n = l && l.textContent.replace(/[\s\u00a0.]/g, '').match(/\d+/); tot = n ? +n[0] : null;
+    }
+    return { tot, tdc: m ? +m[0] : null, bonus: niv.pucerons ? niv.pucerons.niv : null };
   }
   // Lien vers la page à ouvrir quand une donnée n'a pas encore été relevée (simple lien : c'est le joueur qui clique)
   const fzsOuvrir = (url, nom) => `<a class="fzs-ouvrir" href="${url}" title="Les chiffres sont relevés quand tu ouvres la page ${nom}">Ouvrir ${nom}</a>`;
   // v2.18 : nouvelle disposition (maquette d'Eliendar) — « Armée totale » en en-tête, sur la ligne du nom (calé à droite) ;
   // dessous, deux encarts de même taille pour toutes les unités, alignés d'une ligne à l'autre : à gauche la puissance totale
   // (Vie / Attaque / Défense, une par ligne) ou, pour les ouvrières, les Livraisons ; à droite la Ponte sur 24 h.
-  function fzsPanneauHtml(tr, niv, garn, conv) {
+  function fzsPanneauHtml(tr, niv, garn) {
     const u = fzLireUnite(tr), r = fzUniteT.get(tr) || { t: u.t, nour: u.nour };
     // ---- en-tête : armée ----
     const g = (garn && garn.g && garn.g[u.type]) || null;
@@ -50,12 +48,14 @@
       h += '</div>';
     } else {
       h = '<div class="fzs-bloc fzs-gauche fzs-livraison"><b class="fzs-titre">Livraisons</b>';
-      if (conv) {
+      const conv = fzsConvoi(u, niv);
+      if (conv.tot !== null && conv.tdc !== null && conv.bonus !== null) {
         const cap = 10 * (1 + 0.05 * conv.bonus), dispo = Math.max(0, conv.tot - Math.min(conv.tot, conv.tdc));
         h += `<table><tr><td>Sans découvrir le TdC</td><td>${fzNb(Math.floor(dispo * cap))}</td></tr>
           <tr><td>Avec 100 % des ouvrières</td><td>${fzNb(Math.floor(conv.tot * cap))}</td></tr></table>
           <small title="${fzNb(conv.tot)} ouvrières, dont ${fzNb(Math.min(conv.tot, conv.tdc))} sur le terrain de chasse · Étable à pucerons niveau ${conv.bonus}">${fzNb(dispo)} libres · ${cap.toLocaleString('fr-FR')} par ouvrière</small>`;
-      } else h += fzsOuvrir('/commerce.php', 'Convois');
+      } else if (conv.bonus === null) h += fzsOuvrir('/construction.php', 'Construction');
+      else h += '…';
       h += '</div>';
     }
     // ---- encart de droite : ponte sur 24 h ----
@@ -90,11 +90,11 @@
       if ((b.dataset.fzsFile || '') !== v) { if (v) b.dataset.fzsFile = v; else delete b.dataset.fzsFile; }
     });
   }
-  let fzsPanneauxDonnees = null; // [niveaux, garnisons, convois] une fois lus
+  let fzsPanneauxDonnees = null; // [niveaux, garnisons] une fois lus
   function reinePanneaux() {
     if (FZ_MQ_CARTES.matches) return; // téléphone : cartes, pas d'encarts
     const lignes = [...document.querySelectorAll('#centre tr.ligneAmelioration')].filter((tr) => tr.querySelector('.photo_unite'));
-    const [niv, garn, conv] = fzsPanneauxDonnees || [fzNivLire(), null, null];
+    const [niv, garn] = fzsPanneauxDonnees || [fzNivLire(), null];
     lignes.forEach((tr) => {
       const td = tr.querySelector('td.desciption_amelioration'), h2 = td && td.querySelector('h2'); if (!h2) return;
       // en-tête « Armée » : flottant à droite, placé juste avant le nom pour être sur sa ligne (le nom n'est pas déplacé)
@@ -106,7 +106,7 @@
         const ref = td.querySelector(':scope > input[id^="input_cout_armee"]') || td.querySelector(':scope > span[id^="cout_armee"]') || h2;
         ref.after(box);
       }
-      const [ht, hb] = fzsPanneauHtml(tr, niv || {}, garn, conv);
+      const [ht, hb] = fzsPanneauHtml(tr, niv || {}, garn);
       if (tete.dataset.html !== ht) {
         tete.querySelectorAll('.fzs-cplus > *').forEach((el) => tete.after(el)); // les éléments du jeu ne doivent pas disparaître avec l'ancien contenu
         tete.innerHTML = ht; tete.dataset.html = ht;
@@ -118,7 +118,7 @@
       if (cplus) td.querySelectorAll('span[id^="cout_armee"], input[id^="input_cout_armee"]').forEach((el) => { if (el.parentElement !== cplus) cplus.appendChild(el); });
     });
     if (!fzsPanneauxDonnees && lignes.length) {
-      fzsPanneauxDonnees = [fzNivLire(), null, null];
-      Promise.all([fzNivReine(), fzLireGarnisons(), fzsLireConvoi()]).then(([n, g, c]) => { fzsPanneauxDonnees = [n || {}, g, c]; reinePanneaux(); });
+      fzsPanneauxDonnees = [fzNivLire(), null];
+      Promise.all([fzNivReine(), fzLireGarnisons()]).then(([n, g]) => { fzsPanneauxDonnees = [n || {}, g]; reinePanneaux(); });
     }
   }

@@ -767,7 +767,7 @@ style.id = 'fz-skin-standard';
 style.textContent = STD_CSS + STD_MOBILE_CSS;
 (document.head || document.documentElement).appendChild(style);
 const onReady = () => {
-fzGarnisonsNoter(); fzsConvoiNoter(); fzsCapacitesNoter(); fzsStatsUnitesNoter(); diploNoter();
+fzGarnisonsNoter(); fzsCapacitesNoter(); fzsStatsUnitesNoter(); diploNoter();
 enhanceBuildButtons(); enhanceConvoyButton();
 if (/commerce\.php/i.test(location.pathname)) { convoyInfo(); setInterval(convoyInfo, 3000); }
 enhanceSimButtons(); enhanceHarvestButton(); enhanceCollectiveSend();
@@ -1263,7 +1263,8 @@ return l;
 const FZ_SIMU = FZ_LABO ? { cle: 'analyse', nom: "Salle d'analyse", page: '/construction.php', re: /salle d.analyse/i }
 : { cle: 'architecture', nom: 'Architecture', page: '/laboratoire.php', re: /^architecture$/i };
 const FZ_NIV_NOMS = [[/^architecture$/i, 'architecture'], [/salle d.analyse/i, 'analyse'], [/^couveuse/i, 'couveuse'], [/^solarium/i, 'solarium'],
-[/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge']];
+[/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge'],
+[/^[ée]table [àa] pucerons/i, 'pucerons']];
 const fzNivLire = () => { try { return JSON.parse(localStorage.getItem('fzNivSimu') || '{}'); } catch (e) { return {}; } };
 const fzNivNoter = (doc) => {
 const o = fzNivLire();
@@ -1800,22 +1801,18 @@ const suivis = new WeakSet();
 const brancher = () => cibles().forEach((el) => { if (!suivis.has(el)) { suivis.add(el); obs.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] }); } });
 brancher(); setInterval(() => { brancher(); couleursLisibles(); }, 3000);
 }
-function fzsConvoiDe(d) {
-const v = (id) => { const e = d.getElementById(id); return e ? Math.floor(parseFloat(e.textContent)) || 0 : null; };
-let bonus = 0; for (const sc of d.querySelectorAll('script')) { const m = sc.textContent.match(/function\s+maj_input_convoi[\s\S]*?var\s+bonus\s*=\s*(\d+(?:\.\d+)?)/); if (m) { bonus = parseFloat(m[1]); break; } }
-const c = { t: Date.now(), tot: v('nb_ouvrieres'), tdc: v('quantite_tdc'), bonus };
-return c.tot === null ? null : c;
+function fzsConvoi(u, niv) {
+const e = document.querySelector('#boite_info_tdc .texte_ligne_boite_info') || document.getElementById('boite_info_tdc');
+const m = e && e.textContent.replace(/[\s\u00a0.]/g, '').match(/\d+/);
+let tot = u.armee;
+if (tot === null) {
+const l = [...document.querySelectorAll('#tableau_boite_info .ligne_boite_info, #tableau_boite_info td')].find((x) => /ouvri/i.test(x.innerHTML));
+const n = l && l.textContent.replace(/[\s\u00a0.]/g, '').match(/\d+/); tot = n ? +n[0] : null;
 }
-function fzsConvoiNoter() {
-if (!/commerce\.php/i.test(location.pathname)) return;
-const c = fzsConvoiDe(document);
-if (c) try { localStorage.fzsConvoi = JSON.stringify(c); } catch (e) {   }
-}
-function fzsLireConvoi() {
-try { return Promise.resolve(JSON.parse(localStorage.fzsConvoi || 'null')); } catch (e) { return Promise.resolve(null); }
+return { tot, tdc: m ? +m[0] : null, bonus: niv.pucerons ? niv.pucerons.niv : null };
 }
 const fzsOuvrir = (url, nom) => `<a class="fzs-ouvrir" href="${url}" title="Les chiffres sont relevés quand tu ouvres la page ${nom}">Ouvrir ${nom}</a>`;
-function fzsPanneauHtml(tr, niv, garn, conv) {
+function fzsPanneauHtml(tr, niv, garn) {
 const u = fzLireUnite(tr), r = fzUniteT.get(tr) || { t: u.t, nour: u.nour };
 const g = (garn && garn.g && garn.g[u.type]) || null;
 const somme = g ? (g[1] || 0) + (g[2] || 0) + (g[3] || 0) : 0;
@@ -1832,12 +1829,14 @@ else h += `<div class="fzs-repart"><span class="fzs-tdc">TdC <b>${fzNb((g && g[1
 h += '</div>';
 } else {
 h = '<div class="fzs-bloc fzs-gauche fzs-livraison"><b class="fzs-titre">Livraisons</b>';
-if (conv) {
+const conv = fzsConvoi(u, niv);
+if (conv.tot !== null && conv.tdc !== null && conv.bonus !== null) {
 const cap = 10 * (1 + 0.05 * conv.bonus), dispo = Math.max(0, conv.tot - Math.min(conv.tot, conv.tdc));
 h += `<table><tr><td>Sans découvrir le TdC</td><td>${fzNb(Math.floor(dispo * cap))}</td></tr>
           <tr><td>Avec 100 % des ouvrières</td><td>${fzNb(Math.floor(conv.tot * cap))}</td></tr></table>
           <small title="${fzNb(conv.tot)} ouvrières, dont ${fzNb(Math.min(conv.tot, conv.tdc))} sur le terrain de chasse · Étable à pucerons niveau ${conv.bonus}">${fzNb(dispo)} libres · ${cap.toLocaleString('fr-FR')} par ouvrière</small>`;
-} else h += fzsOuvrir('/commerce.php', 'Convois');
+} else if (conv.bonus === null) h += fzsOuvrir('/construction.php', 'Construction');
+else h += '…';
 h += '</div>';
 }
 const tdp = ['couveuse', 'solarium', 'ponte'].every((k) => niv[k]) ? niv.couveuse.niv + niv.solarium.niv + niv.ponte.niv : null;
@@ -1872,7 +1871,7 @@ let fzsPanneauxDonnees = null;
 function reinePanneaux() {
 if (FZ_MQ_CARTES.matches) return;
 const lignes = [...document.querySelectorAll('#centre tr.ligneAmelioration')].filter((tr) => tr.querySelector('.photo_unite'));
-const [niv, garn, conv] = fzsPanneauxDonnees || [fzNivLire(), null, null];
+const [niv, garn] = fzsPanneauxDonnees || [fzNivLire(), null];
 lignes.forEach((tr) => {
 const td = tr.querySelector('td.desciption_amelioration'), h2 = td && td.querySelector('h2'); if (!h2) return;
 let tete = td.querySelector(':scope > .fzs-tete');
@@ -1883,7 +1882,7 @@ box = document.createElement('div'); box.className = 'fzs-infos';
 const ref = td.querySelector(':scope > input[id^="input_cout_armee"]') || td.querySelector(':scope > span[id^="cout_armee"]') || h2;
 ref.after(box);
 }
-const [ht, hb] = fzsPanneauHtml(tr, niv || {}, garn, conv);
+const [ht, hb] = fzsPanneauHtml(tr, niv || {}, garn);
 if (tete.dataset.html !== ht) {
 tete.querySelectorAll('.fzs-cplus > *').forEach((el) => tete.after(el));
 tete.innerHTML = ht; tete.dataset.html = ht;
@@ -1893,8 +1892,8 @@ const cplus = tete.querySelector('.fzs-cplus');
 if (cplus) td.querySelectorAll('span[id^="cout_armee"], input[id^="input_cout_armee"]').forEach((el) => { if (el.parentElement !== cplus) cplus.appendChild(el); });
 });
 if (!fzsPanneauxDonnees && lignes.length) {
-fzsPanneauxDonnees = [fzNivLire(), null, null];
-Promise.all([fzNivReine(), fzLireGarnisons(), fzsLireConvoi()]).then(([n, g, c]) => { fzsPanneauxDonnees = [n || {}, g, c]; reinePanneaux(); });
+fzsPanneauxDonnees = [fzNivLire(), null];
+Promise.all([fzNivReine(), fzLireGarnisons()]).then(([n, g]) => { fzsPanneauxDonnees = [n || {}, g]; reinePanneaux(); });
 }
 }
 const MSG_REGLAGES_CLE = 'fzMessagerieReglages';
