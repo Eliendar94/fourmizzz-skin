@@ -88,6 +88,7 @@
   const fzNivSimu = () => {
     const o = fzNivLire()[FZ_SIMU.cle];
     if (o && Date.now() - o.t < 3600e3) return Promise.resolve(o);
+    if (FZ_SANS_LECTURE) return Promise.resolve(o || null); // v2.18 : standard, dernier relevé noté quand le joueur a ouvert la page
     if (!fzNivEnCours) fzNivEnCours = fetch(FZ_SIMU.page, { credentials: 'same-origin' }).then((r) => r.text())
       .then((h) => fzNivNoter(new DOMParser().parseFromString(h, 'text/html'))[FZ_SIMU.cle] || o || null).catch(() => o || null);
     return fzNivEnCours;

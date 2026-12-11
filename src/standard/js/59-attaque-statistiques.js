@@ -2,24 +2,25 @@
   // Sous le tableau des troupes (#tabChoixArmee) : pour chaque unité dont le nombre saisi est > 0, nombre envoyé, vie,
   // dégâts en attaque et en défense (statistiques avec bonus Bouclier / Armes), puis le total. Recalculé dès qu'un nombre
   // change (saisie du joueur ou flèches « › » du jeu, relues toutes les 0,7 s).
-  // Les statistiques par unité viennent de la page Reine (lue en GET, gardée 1 h) via fzLireUnite (52-mobile-reine.js).
+  // Les statistiques par unité viennent de la page Reine (v2.18 : relevées quand le joueur l'ouvre, plus lues en GET) via fzLireUnite (52-mobile-reine.js).
   // Rien n'est envoyé au jeu, aucun champ n'est modifié.
   const fzsNomCle = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').replace(/s\b/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  // v2.18 : plus de lecture en arrière-plan (CGU) : statistiques notées quand le joueur ouvre lui-même la page Reine.
   let fzsStatsP = null;
+  function fzsStatsUnitesNoter() {
+    if (!/reine\.php/i.test(location.pathname)) return;
+    const c = { t: Date.now(), u: {} };
+    document.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
+      if (!tr.querySelector('.photo_unite')) return;
+      const u = fzLireUnite(tr), s = u.bonus || u.base; if (!u.nom || !s) return;
+      c.u[fzsNomCle(u.nom)] = { nom: u.nom, s, bonus: !!u.bonus };
+    });
+    if (Object.keys(c.u).length) { try { localStorage.fzsStatsUnites = JSON.stringify(c); } catch (e) { /* stockage plein */ } }
+  }
   function fzsLireStatsUnites() {
     if (fzsStatsP) return fzsStatsP;
-    try { const c = JSON.parse(localStorage.fzsStatsUnites || 'null'); if (c && Date.now() - c.t < 3600e3) return (fzsStatsP = Promise.resolve(c)); } catch (e) { /* cache illisible */ }
-    fzsStatsP = fetch('/Reine.php', { credentials: 'same-origin' }).then((r) => r.text()).then((h) => {
-      const d = new DOMParser().parseFromString(h, 'text/html'), c = { t: Date.now(), u: {} };
-      d.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
-        if (!tr.querySelector('.photo_unite')) return;
-        const u = fzLireUnite(tr), s = u.bonus || u.base; if (!u.nom || !s) return;
-        c.u[fzsNomCle(u.nom)] = { nom: u.nom, s, bonus: !!u.bonus };
-      });
-      if (Object.keys(c.u).length) { try { localStorage.fzsStatsUnites = JSON.stringify(c); } catch (e) { /* stockage plein */ } }
-      return c;
-    }).catch(() => null);
-    return fzsStatsP;
+    let c = null; try { c = JSON.parse(localStorage.fzsStatsUnites || 'null'); } catch (e) { /* cache illisible */ }
+    return (fzsStatsP = Promise.resolve(c));
   }
   const fzsFmt = (n) => n < 1e6 ? fzNb(n) : fzCourt(n); // valeur exacte sous le million, abrégée au-delà (12 M, 1,5 G)
   let fzsStats = null;

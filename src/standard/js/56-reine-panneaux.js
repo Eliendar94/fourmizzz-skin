@@ -7,24 +7,27 @@
   //    src/js/52-mobile-reine.js : temps par unité = temps de base × 0,9^TDP) ;
   //  • v1.90, ouvrières seulement : Livraisons, capacité d'un convoi sans découvrir le TdC et avec 100 % des ouvrières
   //    (même calcul que la page Convois, src/js/15-convois-capacite.js ; données lues en GET sur commerce.php, gardées 10 min).
-  // Les données viennent des fonctions de 51 / 52 (fzLireUnite, fzUniteT, fzNivReine, fzLireGarnisons : lectures en GET,
-  // gardées une heure). Rien n'est envoyé au jeu. Sur téléphone (cartes), rien n'est ajouté.
-  // v1.90 : ouvrières, terrain de chasse et bonus de l'Étable à pucerons, lus sur la page Convois (GET, cache 10 min)
-  let fzsConvoiP = null;
-  function fzsLireConvoi() {
-    if (fzsConvoiP) return fzsConvoiP;
-    try { const c = JSON.parse(localStorage.fzsConvoi || 'null'); if (c && Date.now() - c.t < 600e3) return (fzsConvoiP = Promise.resolve(c)); } catch (e) { /* cache illisible */ }
-    fzsConvoiP = fetch('/commerce.php', { credentials: 'same-origin' }).then((r) => r.text()).then((h) => {
-      const d = new DOMParser().parseFromString(h, 'text/html');
-      const v = (id) => { const e = d.getElementById(id); return e ? Math.floor(parseFloat(e.textContent)) || 0 : null; };
-      let bonus = 0; for (const sc of d.querySelectorAll('script')) { const m = sc.textContent.match(/function\s+maj_input_convoi[\s\S]*?var\s+bonus\s*=\s*(\d+(?:\.\d+)?)/); if (m) { bonus = parseFloat(m[1]); break; } }
-      const c = { t: Date.now(), tot: v('nb_ouvrieres'), tdc: v('quantite_tdc'), bonus };
-      if (c.tot === null) return null;
-      try { localStorage.fzsConvoi = JSON.stringify(c); } catch (e) { /* stockage plein */ }
-      return c;
-    }).catch(() => null);
-    return fzsConvoiP;
+  // Les données viennent des fonctions de 51 / 52 (fzLireUnite, fzUniteT, fzNivReine, fzLireGarnisons). v2.18 : rien n'est lu
+  // en arrière-plan (CGU) : Compte + → armée totale lue sur la page Reine ; sinon armée et répartition = troupes de la page
+  // Armée, relevées quand le joueur l'ouvre. Rien n'est envoyé au jeu. Sur téléphone (cartes), rien n'est ajouté.
+  // v1.90 : ouvrières, terrain de chasse et bonus de l'Étable à pucerons, lus sur la page Convois.
+  // v2.18 : plus de lecture en arrière-plan (CGU) : noté quand le joueur ouvre lui-même la page Convois (localStorage.fzsConvoi).
+  function fzsConvoiDe(d) {
+    const v = (id) => { const e = d.getElementById(id); return e ? Math.floor(parseFloat(e.textContent)) || 0 : null; };
+    let bonus = 0; for (const sc of d.querySelectorAll('script')) { const m = sc.textContent.match(/function\s+maj_input_convoi[\s\S]*?var\s+bonus\s*=\s*(\d+(?:\.\d+)?)/); if (m) { bonus = parseFloat(m[1]); break; } }
+    const c = { t: Date.now(), tot: v('nb_ouvrieres'), tdc: v('quantite_tdc'), bonus };
+    return c.tot === null ? null : c;
   }
+  function fzsConvoiNoter() {
+    if (!/commerce\.php/i.test(location.pathname)) return;
+    const c = fzsConvoiDe(document);
+    if (c) try { localStorage.fzsConvoi = JSON.stringify(c); } catch (e) { /* stockage plein */ }
+  }
+  function fzsLireConvoi() {
+    try { return Promise.resolve(JSON.parse(localStorage.fzsConvoi || 'null')); } catch (e) { return Promise.resolve(null); }
+  }
+  // Lien vers la page à ouvrir quand une donnée n'a pas encore été relevée (simple lien : c'est le joueur qui clique)
+  const fzsOuvrir = (url, nom) => `<a class="fzs-ouvrir" href="${url}" title="Les chiffres sont relevés quand tu ouvres la page ${nom}">Ouvrir ${nom}</a>`;
   // v2.18 : nouvelle disposition (maquette d'Eliendar) — « Armée totale » en en-tête, sur la ligne du nom (calé à droite) ;
   // dessous, deux encarts de même taille pour toutes les unités, alignés d'une ligne à l'autre : à gauche la puissance totale
   // (Vie / Attaque / Défense, une par ligne) ou, pour les ouvrières, les Livraisons ; à droite la Ponte sur 24 h.
@@ -35,14 +38,15 @@
     const somme = g ? (g[1] || 0) + (g[2] || 0) + (g[3] || 0) : 0;
     const total = u.compteplus ? u.armee : garn ? somme : null;
     let tete = `<b class="fzs-titre">${u.compteplus ? 'Armée totale' : 'Armée'}</b><div class="fzs-ligne">
-      ${u.compteplus && tr.querySelector('span[id^="cout_armee"]') ? '<div class="fzs-total fzs-cplus"></div>' : `<div class="fzs-total">${total === null ? '…' : fzNb(total)}</div>`}`;
+      ${u.compteplus && tr.querySelector('span[id^="cout_armee"]') ? '<div class="fzs-total fzs-cplus"></div>' : `<div class="fzs-total">${total === null ? fzsOuvrir('/Armee.php', 'Armée') : fzNb(total)}</div>`}`;
     tete += '</div>';
     // ---- encart de gauche : puissance totale, ou livraisons (ouvrières) ----
     let h;
     if (!u.ouv) {
       const v = (i) => total && u.bonus ? fzCourt(total * u.bonus[i]) : '…';
       h = `<div class="fzs-bloc fzs-gauche fzs-forces"><table><tr><td>Vie</td><td>${v(0)}</td></tr><tr><td>Attaque</td><td>${v(1)}</td></tr><tr><td>Défense</td><td>${v(2)}</td></tr></table>`;
-      if (garn) h += `<div class="fzs-repart"><span class="fzs-tdc">TdC <b>${fzNb((g && g[1]) || 0)}</b></span><span class="fzs-dome">Dôme <b>${fzNb((g && g[2]) || 0)}</b></span><span class="fzs-loge">Loge <b>${fzNb((g && g[3]) || 0)}</b></span></div>`;
+      if (!garn) h += `<div class="fzs-repart"><span>${fzsOuvrir('/Armee.php', 'Armée')} pour la répartition</span></div>`;
+      else h += `<div class="fzs-repart"><span class="fzs-tdc">TdC <b>${fzNb((g && g[1]) || 0)}</b></span><span class="fzs-dome">Dôme <b>${fzNb((g && g[2]) || 0)}</b></span><span class="fzs-loge">Loge <b>${fzNb((g && g[3]) || 0)}</b></span></div>`;
       h += '</div>';
     } else {
       h = '<div class="fzs-bloc fzs-gauche fzs-livraison"><b class="fzs-titre">Livraisons</b>';
@@ -51,7 +55,7 @@
         h += `<table><tr><td>Sans découvrir le TdC</td><td>${fzNb(Math.floor(dispo * cap))}</td></tr>
           <tr><td>Avec 100 % des ouvrières</td><td>${fzNb(Math.floor(conv.tot * cap))}</td></tr></table>
           <small title="${fzNb(conv.tot)} ouvrières, dont ${fzNb(Math.min(conv.tot, conv.tdc))} sur le terrain de chasse · Étable à pucerons niveau ${conv.bonus}">${fzNb(dispo)} libres · ${cap.toLocaleString('fr-FR')} par ouvrière</small>`;
-      } else h += '<div class="fzs-total">…</div>';
+      } else h += fzsOuvrir('/commerce.php', 'Convois');
       h += '</div>';
     }
     // ---- encart de droite : ponte sur 24 h ----
@@ -70,6 +74,21 @@
       h += '</table></div>';
     }
     return [tete, h];
+  }
+  // v2.18 : vignette de l'image — sigle seul, et « +XX JSN en cours » quand l'unité est dans la file de ponte (somme des lignes
+  // de la file affichée sur la page, sans minuterie). Le nombre passe par data-fzs-file (CSS ::before / ::after de reine.css) :
+  // le contenu de la vignette reste celui de ponteArmyBadges (12-reine-armee.js), réécrit chaque seconde.
+  function fzsBadgesFile() {
+    const file = document.querySelector('#centre > h4 + table.tableau_leger'), n = {};
+    if (file) [...file.rows].slice(1).forEach((tr) => {
+      const m = ((tr.cells[0] || {}).textContent || '').replace(/[\s\u00a0]+/g, ' ').trim().match(/^([\d ]+)\s+(\D.*)$/); if (!m) return;
+      const k = fzsNomCle(m[2]); n[k] = (n[k] || 0) + (+m[1].replace(/\D/g, '') || 0);
+    });
+    document.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
+      const h = tr.querySelector('h2'), b = tr.querySelector('.photo_unite .fz-army-badge'); if (!h || !b) return;
+      const q = n[fzsNomCle(h.textContent)] || 0, v = q ? '+' + fmtKMGT(q) : '';
+      if ((b.dataset.fzsFile || '') !== v) { if (v) b.dataset.fzsFile = v; else delete b.dataset.fzsFile; }
+    });
   }
   let fzsPanneauxDonnees = null; // [niveaux, garnisons, convois] une fois lus
   function reinePanneaux() {

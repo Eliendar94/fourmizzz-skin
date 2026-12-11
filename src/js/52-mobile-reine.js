@@ -66,27 +66,40 @@
   const fzUniteT = new WeakMap();
 
   // Niveaux nécessaires (Couveuse, Solarium, Dôme, Loge : construction.php ; Technique de ponte : laboratoire.php)
+  // v2.18 : sans lecture en arrière-plan (FZ_SANS_LECTURE, variante standard), seulement ce qui a été noté quand le joueur
+  // a ouvert ces pages (fzNivNoter, 51-mobile-cartes.js).
   const fzNivPages = {};
   function fzNivReine() {
     const o = fzNivLire(), frais = (k) => o[k] && Date.now() - o[k].t < 3600e3;
+    if (FZ_SANS_LECTURE) return Promise.resolve(o);
     const pages = [];
     if (!['couveuse', 'solarium', 'dome', 'loge'].every(frais)) pages.push('/construction.php');
     if (!frais('ponte')) pages.push('/laboratoire.php');
     return Promise.all(pages.map((p) => fzNivPages[p] || (fzNivPages[p] = fetch(p, { credentials: 'same-origin' }).then((r) => r.text())
       .then((h) => { fzNivNoter(new DOMParser().parseFromString(h, 'text/html')); }).catch(() => null)))).then(() => fzNivLire());
   }
-  // Garnisons (page Armée, lue en GET une fois par page) : { unite1: { 1: TdC, 2: Dôme, 3: Loge } }, + niveaux Dôme / Loge
+  // Garnisons de la page Armée : { g: { unite1: { 1: TdC, 2: Dôme, 3: Loge } }, dome, loge } (+ niveaux Dôme / Loge)
+  function fzGarnisonsDe(d) {
+    const g = {};
+    d.querySelectorAll('[onclick*="remplirFormulaire"]').forEach((el) => {
+      const m = el.getAttribute('onclick').match(/remplirFormulaire\((\d+)\s*,\s*'(unite\d+)'\s*,\s*(\d)/); if (!m) return;
+      const u = g[m[2]] || (g[m[2]] = {}); u[m[3]] = (u[m[3]] || 0) + +m[1];
+    });
+    const niv = (re) => { const el = [...d.querySelectorAll('[title]')].find((x) => re.test(x.title)); const m = el && el.title.match(/niveau\s*(\d+)/i); return m ? +m[1] : null; };
+    return { g, dome: niv(/^d[oô]me/i), loge: niv(/^loge/i) };
+  }
+  // v2.18 : noté quand le joueur ouvre lui-même la page Armée (localStorage.fzGarnisons, avec l'heure du relevé)
+  function fzGarnisonsNoter() {
+    if (!/armee\.php/i.test(location.pathname)) return;
+    const o = fzGarnisonsDe(document); if (!document.querySelector('[onclick*="remplirFormulaire"]')) return;
+    try { localStorage.fzGarnisons = JSON.stringify({ ...o, t: Date.now() }); } catch (e) { /* stockage plein */ }
+  }
+  // Page Armée lue en GET une fois par page (Futuriste) ; v2.18 : dernier relevé noté seulement (variante standard)
   let fzGarnisons = null;
   function fzLireGarnisons() {
-    if (!fzGarnisons) fzGarnisons = fetch('/Armee.php', { credentials: 'same-origin' }).then((r) => r.text()).then((h) => {
-      const d = new DOMParser().parseFromString(h, 'text/html'), g = {};
-      d.querySelectorAll('[onclick*="remplirFormulaire"]').forEach((el) => {
-        const m = el.getAttribute('onclick').match(/remplirFormulaire\((\d+)\s*,\s*'(unite\d+)'\s*,\s*(\d)/); if (!m) return;
-        const u = g[m[2]] || (g[m[2]] = {}); u[m[3]] = (u[m[3]] || 0) + +m[1];
-      });
-      const niv = (re) => { const el = [...d.querySelectorAll('[title]')].find((x) => re.test(x.title)); const m = el && el.title.match(/niveau\s*(\d+)/i); return m ? +m[1] : null; };
-      return { g, dome: niv(/^d[oô]me/i), loge: niv(/^loge/i) };
-    }).catch(() => null);
+    if (FZ_SANS_LECTURE) { try { return Promise.resolve(JSON.parse(localStorage.fzGarnisons || 'null')); } catch (e) { return Promise.resolve(null); } }
+    if (!fzGarnisons) fzGarnisons = fetch('/Armee.php', { credentials: 'same-origin' }).then((r) => r.text())
+      .then((h) => fzGarnisonsDe(new DOMParser().parseFromString(h, 'text/html'))).catch(() => null);
     return fzGarnisons;
   }
 

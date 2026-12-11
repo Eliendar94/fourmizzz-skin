@@ -1,4 +1,6 @@
   // ---------- Thèmes prédéfinis ----------
+  // v2.18 : la variante standard ne lit aucune page en arrière-plan pour la Reine (src/standard/js/01-themes-config.js) ; ici, si.
+  const FZ_SANS_LECTURE = false;
   // v1.66 : seul le thème Futuriste est conservé (les autres n'étaient plus adaptés au skin)
   const PRESETS = {
     'Futuriste':{ bg:'#05070d', panel:'#0e1e34', panel2:'#0a1a2e', border:'#1d4f73', text:'#d6ecff', accent:'#39d0ff', link:'#7cffc4', danger:'#ff5470', sideDim:1, futur:true },

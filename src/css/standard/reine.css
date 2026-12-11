@@ -98,7 +98,10 @@ html body #centre .fzs-infos *{font-size:inherit;}
 #centre .fzs-livraison small{display:block;color:var(--fzs-doux);font-size:11px!important;}
 #centre .fzs-ponte small{color:var(--fzs-doux);font-size:11px!important;}
 /* v2.18 : vignette de l'image : sigle seul (le nombre d'unités est déjà dans l'en-tête Armée) */
-html body #centre .photo_unite .fz-army-badge > b{display:none;}
+html body #centre .photo_unite .fz-army-badge > :is(b,em){display:none;}
+/* v2.18 : unités dans la file de ponte : « +XX JSN en cours » (56-reine-panneaux.js, fzsBadgesFile) */
+html body #centre .photo_unite .fz-army-badge[data-fzs-file]::before{content:attr(data-fzs-file);font-weight:bold;color:var(--fzs-vert);}
+html body #centre .photo_unite .fz-army-badge[data-fzs-file]::after{content:"en cours";margin-left:3px;}
 }
 
 /* v1.90 : Compte + — total cliquable du jeu déplacé dans l'encart Armée (src/standard/js/56-reine-panneaux.js) */
@@ -114,3 +117,7 @@ html body #centre td.cout_amelioration tr:has(> td > div.slider){display:none!im
 html body #centre td.cout_amelioration table:has(div.slider){height:auto!important;}
 html body #centre td.cout_ponte{padding:4px 0 0 4px!important;}
 }
+
+/* v2.18 : donnée pas encore relevée (rien n'est lu en arrière-plan) : lien vers la page à ouvrir */
+html body #centre a.fzs-ouvrir{font-size:12px!important;font-weight:normal;color:var(--fzs-doux)!important;text-decoration:underline dotted!important;white-space:nowrap;}
+html body #centre a.fzs-ouvrir:hover{color:#000!important;}
