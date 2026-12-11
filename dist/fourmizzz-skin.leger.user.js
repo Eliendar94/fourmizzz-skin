@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin perso
 // @namespace    fourmizzz-skin
-// @version      2.19
+// @version      2.21
 // @description  Thème personnalisable pour Fourmizzz (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -66,6 +66,7 @@ const nav = performance.getEntriesByType('navigation')[0];
 console.info(`[fz-skin] script lancé à ${FZ_T0} ms (page : ${FZ_ETAT0}${FZ_BODY0 ? ', <body> déjà là' : ''}) ; premier affichage à ${fp ? Math.round(fp.startTime) + ' ms' : '?'} ; page lue à ${nav ? Math.round(nav.domContentLoadedEventEnd) + ' ms' : '?'}`
 + (!fp ? '' : FZ_T0 > fp.startTime ? ' → script lancé APRÈS le premier affichage : le gestionnaire l\'injecte en retard.' : ' → ordre correct.'));
 }, 0));
+const FZ_SANS_LECTURE = false;
 const PRESETS = {
 'Futuriste':{ bg:'#05070d', panel:'#0e1e34', panel2:'#0a1a2e', border:'#1d4f73', text:'#d6ecff', accent:'#39d0ff', link:'#7cffc4', danger:'#ff5470', sideDim:1, futur:true },
 };
@@ -437,7 +438,24 @@ const box = f.closest('.boiteMessagerie'), sm = box && box.querySelector(':scope
 if (sm && bar && sm.parentElement !== f) { sm.classList.add('fz-smiley-box'); f.insertBefore(sm, bar); }
 }
 let fzDiplo = null, fzDiploLoading = false;
+function diploNoter() {
+let c = null; try { c = JSON.parse(localStorage.getItem('fzDiplo') || 'null'); } catch (e) {}
+c = c || { tag: '', allies: [], ts: 0 };
+const me = ((document.getElementById('pseudo') || {}).textContent || '').trim(), q = new URLSearchParams(location.search);
+let change = false;
+if (me && /membre\.php/i.test(location.pathname) && (q.get('Pseudo') || '').trim() === me) {
+const a = document.querySelector('tr.monAlliance a[href*="classementAlliance"]') || document.querySelector('.boite_membre a[href*="classementAlliance"]');
+c.tag = a ? a.textContent.trim() : ''; change = true;
+}
+const l = [...document.querySelectorAll('#menu a')].find(a => /^diplomatie$/i.test(a.textContent.trim()));
+if (l && l.href.replace(/#.*/, '') === location.href.replace(/#.*/, '')) {
+c.allies = [...document.querySelectorAll('#centre a[href*="classementAlliance"]')].filter(a => /pacte/i.test((a.closest('tr') || {}).textContent || '')).map(a => a.textContent.trim()); change = true;
+}
+if (change) { c.ts = Date.now(); try { localStorage.setItem('fzDiplo', JSON.stringify(c)); } catch (e) {} }
+return c;
+}
 async function loadDiplo() {
+if (FZ_SANS_LECTURE) { fzDiplo = diploNoter(); return; }
 try { const c = JSON.parse(localStorage.getItem('fzDiplo') || 'null'); if (c && Date.now() - c.ts < 3600e3) { fzDiplo = c; return; } } catch (e) {}
 if (fzDiploLoading) return; fzDiploLoading = true;
 try {
@@ -2441,7 +2459,8 @@ return l;
 const FZ_SIMU = FZ_LABO ? { cle: 'analyse', nom: "Salle d'analyse", page: '/construction.php', re: /salle d.analyse/i }
 : { cle: 'architecture', nom: 'Architecture', page: '/laboratoire.php', re: /^architecture$/i };
 const FZ_NIV_NOMS = [[/^architecture$/i, 'architecture'], [/salle d.analyse/i, 'analyse'], [/^couveuse/i, 'couveuse'], [/^solarium/i, 'solarium'],
-[/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge']];
+[/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge'],
+[/^[ée]table [àa] pucerons/i, 'pucerons']];
 const fzNivLire = () => { try { return JSON.parse(localStorage.getItem('fzNivSimu') || '{}'); } catch (e) { return {}; } };
 const fzNivNoter = (doc) => {
 const o = fzNivLire();
@@ -2458,6 +2477,7 @@ let fzNivEnCours = null;
 const fzNivSimu = () => {
 const o = fzNivLire()[FZ_SIMU.cle];
 if (o && Date.now() - o.t < 3600e3) return Promise.resolve(o);
+if (FZ_SANS_LECTURE) return Promise.resolve(o || null);
 if (!fzNivEnCours) fzNivEnCours = fetch(FZ_SIMU.page, { credentials: 'same-origin' }).then((r) => r.text())
 .then((h) => fzNivNoter(new DOMParser().parseFromString(h, 'text/html'))[FZ_SIMU.cle] || o || null).catch(() => o || null);
 return fzNivEnCours;
@@ -2648,23 +2668,32 @@ const fzUniteT = new WeakMap();
 const fzNivPages = {};
 function fzNivReine() {
 const o = fzNivLire(), frais = (k) => o[k] && Date.now() - o[k].t < 3600e3;
+if (FZ_SANS_LECTURE) return Promise.resolve(o);
 const pages = [];
 if (!['couveuse', 'solarium', 'dome', 'loge'].every(frais)) pages.push('/construction.php');
 if (!frais('ponte')) pages.push('/laboratoire.php');
 return Promise.all(pages.map((p) => fzNivPages[p] || (fzNivPages[p] = fetch(p, { credentials: 'same-origin' }).then((r) => r.text())
 .then((h) => { fzNivNoter(new DOMParser().parseFromString(h, 'text/html')); }).catch(() => null)))).then(() => fzNivLire());
 }
-let fzGarnisons = null;
-function fzLireGarnisons() {
-if (!fzGarnisons) fzGarnisons = fetch('/Armee.php', { credentials: 'same-origin' }).then((r) => r.text()).then((h) => {
-const d = new DOMParser().parseFromString(h, 'text/html'), g = {};
+function fzGarnisonsDe(d) {
+const g = {};
 d.querySelectorAll('[onclick*="remplirFormulaire"]').forEach((el) => {
 const m = el.getAttribute('onclick').match(/remplirFormulaire\((\d+)\s*,\s*'(unite\d+)'\s*,\s*(\d)/); if (!m) return;
 const u = g[m[2]] || (g[m[2]] = {}); u[m[3]] = (u[m[3]] || 0) + +m[1];
 });
 const niv = (re) => { const el = [...d.querySelectorAll('[title]')].find((x) => re.test(x.title)); const m = el && el.title.match(/niveau\s*(\d+)/i); return m ? +m[1] : null; };
 return { g, dome: niv(/^d[oô]me/i), loge: niv(/^loge/i) };
-}).catch(() => null);
+}
+function fzGarnisonsNoter() {
+if (!/armee\.php/i.test(location.pathname)) return;
+const o = fzGarnisonsDe(document); if (!document.querySelector('[onclick*="remplirFormulaire"]')) return;
+try { localStorage.fzGarnisons = JSON.stringify({ ...o, t: Date.now() }); } catch (e) {   }
+}
+let fzGarnisons = null;
+function fzLireGarnisons() {
+if (FZ_SANS_LECTURE) { try { return Promise.resolve(JSON.parse(localStorage.fzGarnisons || 'null')); } catch (e) { return Promise.resolve(null); } }
+if (!fzGarnisons) fzGarnisons = fetch('/Armee.php', { credentials: 'same-origin' }).then((r) => r.text())
+.then((h) => fzGarnisonsDe(new DOMParser().parseFromString(h, 'text/html'))).catch(() => null);
 return fzGarnisons;
 }
 let fzReineInit = false;

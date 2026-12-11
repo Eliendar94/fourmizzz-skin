@@ -3,6 +3,8 @@
   // bannières, paysage, forum et chat sur fond sombre, jauges métal, mégastructure, compatibilité shadow DOM, voile).
   // Garder les deux fichiers alignés quand une fonctionnalité d'ergonomie est ajoutée.
   const onReady = () => {
+    // v2.18 (CGU) : rien n'est lu en arrière-plan ; les chiffres utiles ailleurs sont relevés sur les pages que le joueur ouvre
+    fzGarnisonsNoter(); fzsCapacitesNoter(); fzsStatsUnitesNoter(); diploNoter(); // Armée, Construction, Reine, profil / Diplomatie
     enhanceBuildButtons(); enhanceConvoyButton();
     if (/commerce\.php/i.test(location.pathname)) { convoyInfo(); setInterval(convoyInfo, 3000); }
     enhanceSimButtons(); enhanceHarvestButton(); enhanceCollectiveSend();
@@ -13,7 +15,7 @@
     mobileLeftBoxesButton(); // bouton des boîtes de gauche, petit écran seulement
     colorPonteNames(); colorPonteDestinations();
     if (document.getElementById('nouveauxMessages') || /chat\.php|alliance/i.test(location.pathname)) { colorChatTags(); setInterval(colorChatTags, 1000); }
-    if (/reine/i.test(location.pathname)) { ponteArmyBadges(); setInterval(ponteArmyBadges, 1000); armyCopyButton(); reineDescriptionButtons(); }
+    if (/reine/i.test(location.pathname)) { ponteArmyBadges(); fzsBadgesFile(); setInterval(() => { ponteArmyBadges(); fzsBadgesFile(); }, 1000); armyCopyButton(); reineDescriptionButtons(); }
     if (/armee/i.test(location.pathname)) { splitArmyStats(); setTimeout(() => { splitArmyStats(); syncArmyStatsCols(); }, 1500); window.addEventListener('resize', syncArmyStatsCols); }
     if (/alliance/i.test(location.pathname)) { markMeInMembers(); setInterval(() => { markMeInMembers(); placeCollectiveSmileys(); enhanceCollectiveSend(); }, 700); placeCollectiveSmileys(); }
     batimentsEffets(); setTimeout(batimentsEffets, 1500);

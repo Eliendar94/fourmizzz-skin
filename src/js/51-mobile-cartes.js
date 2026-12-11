@@ -71,7 +71,8 @@
     : { cle: 'architecture', nom: 'Architecture', page: '/laboratoire.php', re: /^architecture$/i };
   // v1.80 : aussi les niveaux utiles à la page Reine (temps de ponte, bonus de vie du Dôme et de la Loge)
   const FZ_NIV_NOMS = [[/^architecture$/i, 'architecture'], [/salle d.analyse/i, 'analyse'], [/^couveuse/i, 'couveuse'], [/^solarium/i, 'solarium'],
-    [/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge']];
+    [/^technique de ponte/i, 'ponte'], [/^d[oô]me/i, 'dome'], [/^loge/i, 'loge'],
+    [/^[ée]table [àa] pucerons/i, 'pucerons']]; // v2.18 : Étable à pucerons (capacité des convois, Reine du standard)
   const fzNivLire = () => { try { return JSON.parse(localStorage.getItem('fzNivSimu') || '{}'); } catch (e) { return {}; } };
   const fzNivNoter = (doc) => {
     const o = fzNivLire();
@@ -88,6 +89,7 @@
   const fzNivSimu = () => {
     const o = fzNivLire()[FZ_SIMU.cle];
     if (o && Date.now() - o.t < 3600e3) return Promise.resolve(o);
+    if (FZ_SANS_LECTURE) return Promise.resolve(o || null); // v2.18 : standard, dernier relevé noté quand le joueur a ouvert la page
     if (!fzNivEnCours) fzNivEnCours = fetch(FZ_SIMU.page, { credentials: 'same-origin' }).then((r) => r.text())
       .then((h) => fzNivNoter(new DOMParser().parseFromString(h, 'text/html'))[FZ_SIMU.cle] || o || null).catch(() => o || null);
     return fzNivEnCours;

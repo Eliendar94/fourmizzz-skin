@@ -6,23 +6,24 @@
   // Les textes d'origine (ligne du terrain, « (Vous ne pouvez avoir plus d'une ouvrière par cm²) », phrases « … sera plein dans … »)
   // sont masqués, pas supprimés : les scripts tiers peuvent toujours les lire.
   // v2.05 : « Plein dans » calculé quand le jeu n'affiche pas sa phrase « … sera plein dans … » : capacité actuelle des
-  // entrepôts (description de construction.php, lue en GET, gardée 10 min) − stock, divisé par le solde par jour
+  // entrepôts (description de construction.php ; v2.18 : relevée quand le joueur ouvre la page, plus lue en GET) − stock, divisé par le solde par jour
   // (récolte = ouvrières affectées × 48, + champignonnière − consommation de l'armée, même calcul que le tableau de production).
+  // v2.18 : plus de lecture en arrière-plan (CGU) : les capacités sont notées quand le joueur ouvre lui-même la page Construction.
   let fzsCapP = null, fzsCap = null;
+  function fzsCapacitesNoter() {
+    if (!/construction\.php/i.test(location.pathname)) return;
+    const c = { t: Date.now() };
+    document.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
+      const nom = ((tr.querySelector('h2') || {}).textContent || '').trim(), k = /^entrep.t de nourriture/i.test(nom) ? 'nourriture' : /^entrep.t de mat/i.test(nom) ? 'materiaux' : null;
+      const m = k && tr.textContent.replace(/\s+/g, ' ').match(/capacit[ée] actuelle\s*:\s*([\d\s\u00a0.]+)/i);
+      if (m) c[k] = +m[1].replace(/\D/g, '');
+    });
+    if (c.nourriture || c.materiaux) { try { localStorage.fzsCapacites = JSON.stringify(c); } catch (e) { /* stockage plein */ } }
+  }
   function fzsLireCapacites() {
     if (fzsCapP) return fzsCapP;
-    try { const c = JSON.parse(localStorage.fzsCapacites || 'null'); if (c && Date.now() - c.t < 600e3) { fzsCap = c; return (fzsCapP = Promise.resolve(c)); } } catch (e) { /* cache illisible */ }
-    fzsCapP = fetch('/construction.php', { credentials: 'same-origin' }).then((r) => r.text()).then((h) => {
-      const d = new DOMParser().parseFromString(h, 'text/html'), c = { t: Date.now() };
-      d.querySelectorAll('#centre tr.ligneAmelioration').forEach((tr) => {
-        const nom = ((tr.querySelector('h2') || {}).textContent || '').trim(), k = /^entrep.t de nourriture/i.test(nom) ? 'nourriture' : /^entrep.t de mat/i.test(nom) ? 'materiaux' : null;
-        const m = k && tr.textContent.replace(/\s+/g, ' ').match(/capacit[ée] actuelle\s*:\s*([\d\s\u00a0.]+)/i);
-        if (m) c[k] = +m[1].replace(/\D/g, '');
-      });
-      if (c.nourriture || c.materiaux) { try { localStorage.fzsCapacites = JSON.stringify(c); } catch (e) { /* stockage plein */ } }
-      fzsCap = c; return c;
-    }).catch(() => null);
-    return fzsCapP;
+    try { fzsCap = JSON.parse(localStorage.fzsCapacites || 'null'); } catch (e) { fzsCap = null; }
+    return (fzsCapP = Promise.resolve(fzsCap));
   }
   function fzsSoldeJour() {
     const n = (id) => { const e = document.getElementById(id); return e ? +String(e.value || e.getAttribute('value') || '').replace(/\D/g, '') || 0 : 0; };
