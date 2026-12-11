@@ -147,9 +147,9 @@
   function messagerieOutils() {
     const m = document.getElementById('messagerie');
     if (!m) return;
-    msgPanneauReglages(); msgCouleursVignettes(); rcBoutonsCopie(); convoisGras();
-    new MutationObserver(() => { msgCouleursVignettes(); rcBoutonsCopie(); convoisGras(); }).observe(m, { childList: true, subtree: true });
-    setInterval(msgCouleursVignettes, 1500); // les vignettes sont posées toutes les 1,5 s par tagMessages()
+    msgPanneauReglages(); msgCouleursVignettes(); rcBoutonsCopie(); convoisGras(); msgColonneMobile();
+    new MutationObserver(() => { msgCouleursVignettes(); rcBoutonsCopie(); convoisGras(); msgColonneMobile(); }).observe(m, { childList: true, subtree: true });
+    setInterval(() => { msgCouleursVignettes(); msgColonneMobile(); }, 1500); // les vignettes sont posées toutes les 1,5 s par tagMessages()
   }
 
   // --- v2.16 : messages de convoi, quantités livrées et pseudos en gras ---
@@ -207,5 +207,35 @@
           node.replaceWith(frag);
         });
       });
+    });
+  }
+
+  // --- v2.18 : téléphone, colonne de l'expéditeur recréée pour la vignette, expéditeur devant le titre des messages ---
+  /* Sous 61em, la colonne des participants (masquée depuis la v1.85) revient, mais n'affiche plus qu'une copie de la vignette
+     de type (la vignette d'origine, devant le titre, est masquée). Pour les messages entre joueurs (Message, Message groupé),
+     le titre est précédé de l'expéditeur : « moiloic57 [NPF] : Salut ! » (participants sans « Moi » ; « À … » dans
+     « Envoyés »). Ajouts masqués sur ordinateur : le rendu PC ne change pas. Le texte d'origine reste dans la page. */
+  function msgColonneMobile() {
+    document.querySelectorAll('#messagerie tr.en_tete_message').forEach((tr) => {
+      const td = tr.querySelector('td.td_participants'), tag = tr.querySelector('td.td_objet .fz-tag');
+      if (!td || !tag) return;
+      let copie = td.querySelector('.fz-tag-col');
+      if (!copie || copie.dataset.src !== tag.textContent + '|' + tag.style.getPropertyValue('--tag')) {
+        if (copie) copie.remove();
+        copie = tag.cloneNode(true); copie.classList.add('fz-tag-col');
+        copie.dataset.src = tag.textContent + '|' + tag.style.getPropertyValue('--tag');
+        td.appendChild(copie);
+      }
+      tr.classList.add('fz-ligne-col');
+      const libelle = tag.firstChild && tag.firstChild.textContent.trim();
+      const a = tr.querySelector('a.intitule_message');
+      if (!a || !/^Message( group[ée])?$/.test(libelle) || a.parentNode.querySelector('.fz-expe-titre')) return;
+      const l = td.querySelector('a:not(.fz-tag)') || td;
+      const noms = l.textContent.split(',').map((x) => x.trim()).filter(Boolean);
+      const autres = noms.filter((x) => !/^moi$/i.test(x));
+      const s = document.createElement('span'); s.className = 'fz-expe-titre';
+      s.appendChild(rcSpan('fz-expe-nom', (autres.length ? autres : noms).join(', ')));
+      s.appendChild(document.createTextNode(' : '));
+      a.before(s);
     });
   }

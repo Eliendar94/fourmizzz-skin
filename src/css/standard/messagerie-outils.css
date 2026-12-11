@@ -23,3 +23,16 @@ html.fz-msg-nombres-bruts .fz-abr > .fz-orig{display:inline;}
 html.fz-msg-nombres-bruts .fz-abr::after{content:none;}
 /* v2.16 : messages de convoi, quantités livrées et pseudos en gras */
 #messagerie :is(div.fz-convoi,a.intitule_message) :is(.fz-convoi-val,.fz-convoi-pseudo,.fz-msg-pseudo){font-weight:bold;}
+/* v2.18 : téléphone — colonne de gauche = vignette seule, expéditeur devant le titre des messages entre joueurs.
+   Sur ordinateur, ces ajouts sont masqués. La règle qui masquait la colonne (mobile/messagerie.css) est dépassée par
+   la classe .fz-ligne-col (spécificité plus forte). */
+#messagerie :is(.fz-tag-col,.fz-expe-titre){display:none;}
+@media screen and (max-width:61em){
+html #centre #messagerie tr.en_tete_message.fz-ligne-col.fz-ligne-col > td.td_participants{display:table-cell!important;width:1px;padding-right:6px;white-space:nowrap;}
+#messagerie tr.fz-ligne-col > td.td_participants > :not(.fz-tag-col){display:none!important;}
+#messagerie tr.fz-ligne-col > td.td_participants > .fz-tag-col{display:inline-block;min-width:58px;margin:0;padding:0 3px;font-size:9px;line-height:13px;}
+#messagerie tr.fz-ligne-col > td.td_objet .fz-tag:not(.fz-tag-col){display:none;}
+#messagerie .fz-expe-titre{display:inline;}
+#messagerie .fz-expe-nom{font-weight:bold;}
+html.fz-msg-envoyes #messagerie .fz-expe-nom::before{content:"À ";font-weight:normal;}
+}
