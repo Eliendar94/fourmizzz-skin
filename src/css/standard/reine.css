@@ -65,33 +65,44 @@ html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_ameliorat
 html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration [id^="descriptionComplete"] > :not(br){font-size:.9rem;}
 html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration :is(a[href*="fourmis.php"],[id^="ouvrirDescription"],[id^="descriptionComplete"] > br){display:none!important;}
 }
-/* encarts « Armée » et « Ponte sur 24 h » sous le nom de l'unité (ordinateur, src/standard/js/56-reine-panneaux.js) */
-.fzs-infos{display:none;}
+/* v2.18 : en-tête « Armée totale » sur la ligne du nom (calé à droite) et deux encarts de même taille dessous, alignés d'une
+   unité à l'autre : à gauche Vie / Attaque / Défense (ou Livraisons pour les ouvrières), à droite Ponte sur 24 h
+   (ordinateur, src/standard/js/56-reine-panneaux.js). La colonne a une largeur fixe pour que tout tombe au même endroit. */
+.fzs-infos,.fzs-tete{display:none;}
 @media screen and (min-width:61.0625em){
-html body #centre .fzs-infos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:6px 0 4px;font-size:12px!important;line-height:1.35;}
+html body #centre tr.ligneAmelioration:has(.fzs-infos) > td.desciption_amelioration{width:450px;min-width:450px;max-width:450px;vertical-align:middle!important;}
+html body #centre tr.ligneAmelioration:has(.fzs-infos) > td.desciption_amelioration > h2{margin-top:0!important;line-height:32px;white-space:nowrap;}
+html body #centre .fzs-tete{display:block;float:right;margin:0 0 0 10px;padding:1px 9px 2px;min-height:32px;box-sizing:border-box;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-radius:5px;font-size:12px!important;line-height:1.25;}
+html body #centre .fzs-tete *{font-size:inherit;}
+#centre .fzs-tete .fzs-ligne{display:flex;align-items:baseline;gap:10px;}
+html body #centre .fzs-infos{display:flex;align-items:stretch;gap:10px;width:450px;margin:2px 0 3px;font-size:12px!important;line-height:1.3;}
 html body #centre .fzs-infos *{font-size:inherit;}
-#centre .fzs-bloc{padding:3px 9px 4px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-radius:5px;}
+#centre .fzs-bloc{box-sizing:border-box;padding:3px 9px 4px;background:var(--fzs-clair);border:1px solid var(--fzs-bord2);border-radius:5px;}
+#centre .fzs-gauche{flex:0 0 220px;display:flex;flex-direction:column;justify-content:center;}
+#centre .fzs-ponte{flex:1 1 auto;}
 #centre .fzs-titre{display:block;font-variant:small-caps;font-size:13px!important;color:var(--fzs-titre);margin-bottom:1px;}
 #centre .fzs-total{font-size:16px!important;font-weight:bold;font-variant-numeric:tabular-nums;}
-#centre .fzs-repart{display:flex;gap:10px;font-variant-numeric:tabular-nums;}
+#centre .fzs-repart{display:flex;justify-content:space-between;gap:6px;margin-top:2px;padding-top:2px;border-top:1px dotted var(--fzs-bord2);font-size:11px!important;font-variant-numeric:tabular-nums;white-space:nowrap;}
 #centre .fzs-repart .fzs-tdc{color:#c5130f;} #centre .fzs-repart .fzs-dome{color:#b35c00;} #centre .fzs-repart .fzs-loge{color:#0d7405;}
 #centre .fzs-repart b{color:#000;}
-#centre .fzs-puiss{color:var(--fzs-doux);} #centre .fzs-puiss b{color:#000;}
-#centre .fzs-ponte table{border-collapse:collapse;font-variant-numeric:tabular-nums;}
+#centre .fzs-bloc table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+#centre .fzs-forces table{flex:1;font-size:12.5px!important;}
+#centre .fzs-forces td{padding:0;color:var(--fzs-doux);}
+#centre .fzs-forces td+td{text-align:right;font-weight:bold;color:#000;}
 #centre .fzs-ponte :is(th,td){padding:0 0 0 12px;text-align:right;white-space:nowrap;}
 #centre .fzs-ponte :is(th,td):first-child{padding-left:0;text-align:left;}
 #centre .fzs-ponte th{font-weight:normal;color:var(--fzs-doux);}
 #centre .fzs-ponte tr.fzs-actuel td{font-weight:bold;}
-/* v1.90 : encart Livraisons (ouvrières) */
-#centre .fzs-livraison table{border-collapse:collapse;font-variant-numeric:tabular-nums;}
 #centre .fzs-livraison td{padding:0;white-space:nowrap;}
-#centre .fzs-livraison td+td{padding-left:12px;text-align:right;font-weight:bold;color:var(--fzs-vert);}
+#centre .fzs-livraison td+td{padding-left:8px;text-align:right;font-weight:bold;color:var(--fzs-vert);}
 #centre .fzs-livraison small{display:block;color:var(--fzs-doux);font-size:11px!important;}
 #centre .fzs-ponte small{color:var(--fzs-doux);font-size:11px!important;}
+/* v2.18 : vignette de l'image : sigle seul (le nombre d'unités est déjà dans l'en-tête Armée) */
+html body #centre .photo_unite .fz-army-badge > b{display:none;}
 }
 
 /* v1.90 : Compte + — total cliquable du jeu déplacé dans l'encart Armée (src/standard/js/56-reine-panneaux.js) */
-html body #centre .fzs-cplus span[id^="cout_armee"]{height:auto!important;padding:0 5px;margin-left:-5px;border-radius:4px;cursor:pointer;border-bottom:1px dashed var(--fzs-bord2);}
+html body #centre .fzs-cplus span[id^="cout_armee"]{height:auto!important;font-size:16px!important;padding:0 5px;margin-left:-5px;border-radius:4px;cursor:pointer;border-bottom:1px dashed var(--fzs-bord2);}
 html body #centre .fzs-cplus span[id^="cout_armee"]:hover{background:var(--fzs-panneau);}
 html body #centre .fzs-cplus input[id^="input_cout_armee"]{width:100px!important;height:22px!important;font-size:14px!important;font-weight:bold;}
 

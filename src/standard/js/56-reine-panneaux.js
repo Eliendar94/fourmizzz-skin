@@ -25,18 +25,36 @@
     }).catch(() => null);
     return fzsConvoiP;
   }
+  // v2.18 : nouvelle disposition (maquette d'Eliendar) — « Armée totale » en en-tête, sur la ligne du nom (calé à droite) ;
+  // dessous, deux encarts de même taille pour toutes les unités, alignés d'une ligne à l'autre : à gauche la puissance totale
+  // (Vie / Attaque / Défense, une par ligne) ou, pour les ouvrières, les Livraisons ; à droite la Ponte sur 24 h.
   function fzsPanneauHtml(tr, niv, garn, conv) {
     const u = fzLireUnite(tr), r = fzUniteT.get(tr) || { t: u.t, nour: u.nour };
-    // ---- armée ----
+    // ---- en-tête : armée ----
     const g = (garn && garn.g && garn.g[u.type]) || null;
     const somme = g ? (g[1] || 0) + (g[2] || 0) + (g[3] || 0) : 0;
     const total = u.compteplus ? u.armee : garn ? somme : null;
-    let h = `<div class="fzs-bloc fzs-armee"><b class="fzs-titre">${u.compteplus ? 'Armée totale' : 'Armée'}</b>
+    let tete = `<b class="fzs-titre">${u.compteplus ? 'Armée totale' : 'Armée'}</b><div class="fzs-ligne">
       ${u.compteplus && tr.querySelector('span[id^="cout_armee"]') ? '<div class="fzs-total fzs-cplus"></div>' : `<div class="fzs-total">${total === null ? '…' : fzNb(total)}</div>`}`;
-    if (!u.ouv && garn) h += `<div class="fzs-repart"><span class="fzs-tdc">TdC <b>${fzNb((g && g[1]) || 0)}</b></span><span class="fzs-dome">Dôme <b>${fzNb((g && g[2]) || 0)}</b></span><span class="fzs-loge">Loge <b>${fzNb((g && g[3]) || 0)}</b></span></div>`;
-    if (!u.ouv && total && u.bonus) h += `<div class="fzs-puiss">Vie <b>${fzCourt(total * u.bonus[0])}</b> · Attaque <b>${fzCourt(total * u.bonus[1])}</b> · Défense <b>${fzCourt(total * u.bonus[2])}</b></div>`;
-    h += '</div>';
-    // ---- ponte sur 24 h ----
+    tete += '</div>';
+    // ---- encart de gauche : puissance totale, ou livraisons (ouvrières) ----
+    let h;
+    if (!u.ouv) {
+      const v = (i) => total && u.bonus ? fzCourt(total * u.bonus[i]) : '…';
+      h = `<div class="fzs-bloc fzs-gauche fzs-forces"><table><tr><td>Vie</td><td>${v(0)}</td></tr><tr><td>Attaque</td><td>${v(1)}</td></tr><tr><td>Défense</td><td>${v(2)}</td></tr></table>`;
+      if (garn) h += `<div class="fzs-repart"><span class="fzs-tdc">TdC <b>${fzNb((g && g[1]) || 0)}</b></span><span class="fzs-dome">Dôme <b>${fzNb((g && g[2]) || 0)}</b></span><span class="fzs-loge">Loge <b>${fzNb((g && g[3]) || 0)}</b></span></div>`;
+      h += '</div>';
+    } else {
+      h = '<div class="fzs-bloc fzs-gauche fzs-livraison"><b class="fzs-titre">Livraisons</b>';
+      if (conv) {
+        const cap = 10 * (1 + 0.05 * conv.bonus), dispo = Math.max(0, conv.tot - Math.min(conv.tot, conv.tdc));
+        h += `<table><tr><td>Sans découvrir le TdC</td><td>${fzNb(Math.floor(dispo * cap))}</td></tr>
+          <tr><td>Avec 100 % des ouvrières</td><td>${fzNb(Math.floor(conv.tot * cap))}</td></tr></table>
+          <small title="${fzNb(conv.tot)} ouvrières, dont ${fzNb(Math.min(conv.tot, conv.tdc))} sur le terrain de chasse · Étable à pucerons niveau ${conv.bonus}">${fzNb(dispo)} libres · ${cap.toLocaleString('fr-FR')} par ouvrière</small>`;
+      } else h += '<div class="fzs-total">…</div>';
+      h += '</div>';
+    }
+    // ---- encart de droite : ponte sur 24 h ----
     const tdp = ['couveuse', 'solarium', 'ponte'].every((k) => niv[k]) ? niv.couveuse.niv + niv.solarium.niv + niv.ponte.niv : null;
     let t = r.t;
     if (tdp !== null && t) { // temps de base (multiple de 10 s), le temps affiché étant arrondi au centième
@@ -51,18 +69,7 @@
       }
       h += '</table></div>';
     }
-    // ---- livraisons (ouvrières) ----
-    if (u.ouv) {
-      h += '<div class="fzs-bloc fzs-livraison"><b class="fzs-titre">Livraisons</b>';
-      if (conv) {
-        const cap = 10 * (1 + 0.05 * conv.bonus), dispo = Math.max(0, conv.tot - Math.min(conv.tot, conv.tdc));
-        h += `<table><tr><td>Sans découvrir le TdC</td><td>${fzNb(Math.floor(dispo * cap))}</td></tr>
-          <tr><td>Avec 100 % des ouvrières</td><td>${fzNb(Math.floor(conv.tot * cap))}</td></tr></table>
-          <small title="${fzNb(conv.tot)} ouvrières, dont ${fzNb(Math.min(conv.tot, conv.tdc))} sur le terrain de chasse · Étable à pucerons niveau ${conv.bonus}">${fzNb(dispo)} libres · ${cap.toLocaleString('fr-FR')} par ouvrière</small>`;
-      } else h += '<div class="fzs-total">…</div>';
-      h += '</div>';
-    }
-    return h;
+    return [tete, h];
   }
   let fzsPanneauxDonnees = null; // [niveaux, garnisons, convois] une fois lus
   function reinePanneaux() {
@@ -70,21 +77,25 @@
     const lignes = [...document.querySelectorAll('#centre tr.ligneAmelioration')].filter((tr) => tr.querySelector('.photo_unite'));
     const [niv, garn, conv] = fzsPanneauxDonnees || [fzNivLire(), null, null];
     lignes.forEach((tr) => {
-      const td = tr.querySelector('td.desciption_amelioration'); if (!td || !td.querySelector('h2')) return;
+      const td = tr.querySelector('td.desciption_amelioration'), h2 = td && td.querySelector('h2'); if (!h2) return;
+      // en-tête « Armée » : flottant à droite, placé juste avant le nom pour être sur sa ligne (le nom n'est pas déplacé)
+      let tete = td.querySelector(':scope > .fzs-tete');
+      if (!tete) { tete = document.createElement('div'); tete.className = 'fzs-tete'; h2.before(tete); }
       let box = td.querySelector(':scope > .fzs-infos');
       if (!box) {
         box = document.createElement('div'); box.className = 'fzs-infos';
-        const ref = td.querySelector(':scope > input[id^="input_cout_armee"]') || td.querySelector(':scope > span[id^="cout_armee"]') || td.querySelector('h2');
+        const ref = td.querySelector(':scope > input[id^="input_cout_armee"]') || td.querySelector(':scope > span[id^="cout_armee"]') || h2;
         ref.after(box);
       }
-      const html = fzsPanneauHtml(tr, niv || {}, garn, conv);
-      if (box.dataset.html !== html) {
-        box.querySelectorAll('.fzs-cplus > *').forEach((el) => box.before(el)); // les éléments du jeu ne doivent pas disparaître avec l'ancien contenu
-        box.innerHTML = html; box.dataset.html = html;
+      const [ht, hb] = fzsPanneauHtml(tr, niv || {}, garn, conv);
+      if (tete.dataset.html !== ht) {
+        tete.querySelectorAll('.fzs-cplus > *').forEach((el) => tete.after(el)); // les éléments du jeu ne doivent pas disparaître avec l'ancien contenu
+        tete.innerHTML = ht; tete.dataset.html = ht;
       }
+      if (box.dataset.html !== hb) { box.innerHTML = hb; box.dataset.html = hb; }
       // v1.90 : Compte + — le total cliquable du jeu (span « cout_armeeN » + son champ : le joueur y tape l'armée voulue, le jeu
-      // en déduit le nombre à pondre) est déplacé dans l'encart Armée ; ce sont les éléments d'origine, gestionnaires du jeu compris.
-      const cplus = box.querySelector('.fzs-cplus');
+      // en déduit le nombre à pondre) est déplacé dans l'en-tête Armée ; ce sont les éléments d'origine, gestionnaires du jeu compris.
+      const cplus = tete.querySelector('.fzs-cplus');
       if (cplus) td.querySelectorAll('span[id^="cout_armee"], input[id^="input_cout_armee"]').forEach((el) => { if (el.parentElement !== cplus) cplus.appendChild(el); });
     });
     if (!fzsPanneauxDonnees && lignes.length) {
