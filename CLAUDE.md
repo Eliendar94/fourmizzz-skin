@@ -85,6 +85,7 @@ vert `#0d7405`, relevés dans design7.css), sans image ni police.
   messagerie, enregistrés dans `localStorage.fzMessagerieReglages`, appliqués par des classes `html.fz-msg-…`).
 - Page Alliance > Membres (v2.22) : **plus aucune modification** dans le standard (fragments 10, 37, 54 exclus, aucun CSS,
   `couleursLisibles()` l'ignore) ; elle est laissée au jeu et au script fmz-moderne. Le Futuriste garde les siennes.
+  Seule exception (v2.23) : ma ligne en vert (`60-membres-ma-ligne.js`, classe `tr.fz-me`).
 - CSS : `src/css/standard/` (variables `--fzs-…`). Le CSS que nomment les fragments communs y vaut `` ; la version mobile reprend
   la mise en page de `src/css/mobile/` puis `standard/mobile.css` en ramène les couleurs à celles du jeu.
 - `__ASSET__` y vaut `''` (le code commun teste l'image avant de s'en servir). En-tête : `src/standard/entete.js`, avec la

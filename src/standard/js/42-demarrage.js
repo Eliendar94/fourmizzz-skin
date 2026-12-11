@@ -17,8 +17,8 @@
     if (document.getElementById('nouveauxMessages') || /chat\.php|alliance/i.test(location.pathname)) { colorChatTags(); setInterval(colorChatTags, 1000); }
     if (/reine/i.test(location.pathname)) { ponteArmyBadges(); fzsBadgesFile(); setInterval(() => { ponteArmyBadges(); fzsBadgesFile(); }, 1000); armyCopyButton(); reineDescriptionButtons(); }
     if (/armee/i.test(location.pathname)) { splitArmyStats(); setTimeout(() => { splitArmyStats(); syncArmyStatsCols(); }, 1500); window.addEventListener('resize', syncArmyStatsCols); }
-    // v2.22 : la page Membres n'est plus modifiée (le script fmz-moderne s'en charge) ; seul le message collectif est retouché
-    if (/alliance/i.test(location.pathname)) { setInterval(() => { placeCollectiveSmileys(); enhanceCollectiveSend(); }, 700); placeCollectiveSmileys(); }
+    // v2.22 : la page Membres n'est plus modifiée (le script fmz-moderne s'en charge), sauf ma ligne en vert (v2.23)
+    if (/alliance/i.test(location.pathname)) { membresMaLigne(); setInterval(() => { membresMaLigne(); placeCollectiveSmileys(); enhanceCollectiveSend(); }, 700); placeCollectiveSmileys(); }
     batimentsEffets(); setTimeout(batimentsEffets, 1500);
     if (document.querySelector('#centre span.niveau_amelioration')) { levelBadges(); setInterval(levelBadges, 1500); waitTimes(); setInterval(waitTimes, 1500); }
     if (document.querySelector('#centre :is(.photo_batiment,.photo_recherche)')) { chantiersEnCours(); setInterval(chantiersEnCours, 1000); }

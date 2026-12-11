@@ -1,5 +1,9 @@
 /* v1.89 : variante standard — Alliance (message collectif).
    v2.22 : plus aucune règle pour la page Membres (ma ligne, boutons, colonnes, TDC à l'arrivée) : laissée au jeu et à fmz-moderne. */
+/* v2.23 : seule exception, ma ligne surlignée en vert, comme au classement (membresMaLigne, src/standard/js/60-membres-ma-ligne.js) */
+html body #centre #tabMembresAlliance tr.fz-me > td{color:var(--fzs-vert)!important;font-weight:bold;background:rgba(13,116,5,.14)!important;border-block:1px solid var(--fzs-vert)!important;}
+html body #centre #tabMembresAlliance tr.fz-me > td:first-child{border-left:3px solid var(--fzs-vert)!important;}
+html body #centre #tabMembresAlliance tr.fz-me a{color:var(--fzs-vert)!important;}
 /* message collectif : boîte de smileys sous « Objet » */
 #centre form:has(#message_collectif) .tousLesSmiley.fz-smiley-box{margin:0 0 8px!important;padding:4px 6px;border:1px solid var(--fzs-bord2);background:var(--fzs-clair);}
 #centre .boiteMessagerie [id^="listeSmiley"] img{vertical-align:middle!important;}
