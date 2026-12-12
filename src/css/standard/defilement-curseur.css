@@ -1,0 +1,25 @@
+/* v2.25 : barre de défilement « Bouton du jeu » (proposition 3) et curseur « Flèche beige » (proposition A), en test.
+   Ordinateur seulement (souris) : le mobile n'est pas touché. Pas de scrollbar-color ici : dans Chrome il annulerait ::-webkit-scrollbar. */
+@media (hover:hover) and (pointer:fine){
+  ::-webkit-scrollbar{width:16px;height:16px;}
+  ::-webkit-scrollbar-track{background:#d7c384;border-left:1px solid #665832;}
+  ::-webkit-scrollbar-track:horizontal{border-left:0;border-top:1px solid #665832;}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#f0dfa6,#ccb879 55%,#a8904e);border:1px solid #665832;border-radius:3px;}
+  ::-webkit-scrollbar-thumb:horizontal{background:linear-gradient(180deg,#f0dfa6,#ccb879 55%,#a8904e);}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#f6e8b8,#d6c386 55%,#b29a58);}
+  ::-webkit-scrollbar-thumb:active{background:#a8904e;}
+  ::-webkit-scrollbar-corner{background:#d7c384;}
+  ::-webkit-scrollbar-button:single-button{display:block;width:16px;height:16px;border:1px solid #665832;background-color:#ccb879;background-position:center;background-size:9px;background-repeat:no-repeat;}
+  ::-webkit-scrollbar-button:single-button:hover{background-color:#e4d091;}
+  ::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 7L5 3 9 7z' fill='%23665832'/%3E%3C/svg%3E");}
+  ::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 3L5 7 9 3z' fill='%23665832'/%3E%3C/svg%3E");}
+  ::-webkit-scrollbar-button:single-button:horizontal:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M7 1L3 5 7 9z' fill='%23665832'/%3E%3C/svg%3E");}
+  ::-webkit-scrollbar-button:single-button:horizontal:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1L7 5 3 9z' fill='%23665832'/%3E%3C/svg%3E");}
+
+  /* curseur : flèche beige liserée brun, main assortie sur ce qui se clique ; la saisie de texte garde son curseur */
+  html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 32 32'%3E%3Cpath d='M3 2L3 24 9 18.5 13 27 17 25.2 13 17 21 17Z' fill='%23e4d091' stroke='%23665832' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 2 1,auto;}
+  :is(a[href],button,summary,select,label[for],[onclick],input:is([type=submit],[type=button],[type=image],[type=checkbox],[type=radio],[type=reset]),
+    .fz-build-btn,.fz-msg-btn,.fz-msg-option,.fz-msg-vignette,.fz-ci-fill){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 32 32'%3E%3Cpath d='M11 3.5c1.3 0 2.2 1 2.2 2.2V14l1-.1V12c0-1.2 1-2 2.1-2s2 .8 2 2v2l.9-.1c.1-1.1 1-1.8 2-1.8 1.1 0 2 .9 2 2v1.2c.4-.6 1.1-1 1.8-1 1.1 0 2 .9 2 2V22c0 4-3 7-7 7h-2.5c-2.2 0-4-1-5.3-2.7L6 20.4c-.7-.9-.5-2.2.4-2.8.8-.6 2-.5 2.7.3l.8.9V5.7c0-1.2.9-2.2 1.1-2.2z' fill='%23e4d091' stroke='%23665832' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 8 2,pointer;}
+  :is(input:not([type]),input:is([type=text],[type=number],[type=search],[type=password],[type=email]),textarea,[contenteditable=true]){cursor:text;}
+  :is(.fz-build-btn.fz-disabled,[disabled]){cursor:not-allowed;}
+}

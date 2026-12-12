@@ -182,7 +182,8 @@ if (refPath) {
           const zone = await p.$('#messagerie');
           const etat = zone && await zone.evaluate((z) => z.outerHTML + '\n' + [z, ...z.querySelectorAll('*')].map((el) => {
             const cs = getComputedStyle(el), t = [];
-            for (let i = 0; i < cs.length; i++) t.push(cs[i] + ':' + cs.getPropertyValue(cs[i]));
+            // v2.25 : le curseur de souris est un choix propre au standard (toute la page), Messagerie + ne le reprend pas
+            for (let i = 0; i < cs.length; i++) if (cs[i] !== 'cursor') t.push(cs[i] + ':' + cs.getPropertyValue(cs[i]));
             return t.sort().join(';');
           }).join('\n'));
           if (code === messagerie && process.env.CAPTURES) await p.screenshot({ fullPage: true, path: path.join(process.env.CAPTURES, `${page}.${width}.messagerie.png`) });
