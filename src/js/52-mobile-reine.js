@@ -114,7 +114,10 @@
       // v1.81 : la fiche s'ouvre aussi sur ordinateur (clic sur la case), où la mise en page d'origine est gardée
       if (!tr.dataset.fzFiche) {
         tr.dataset.fzFiche = '1';
-        tr.addEventListener('click', (e) => { if (!e.target.closest(FZ_FICHE_IGNORE) && !String(getSelection()).trim()) ficheUnite(tr); });
+        tr.addEventListener('click', (e) => {
+          if (!FZ_FICHE_REINE_PC && !FZ_MQ_CARTES.matches) return; // v2.24 : standard, ordinateur → pas de fiche (FZ_FICHE_REINE_PC)
+          if (!e.target.closest(FZ_FICHE_IGNORE) && !String(getSelection()).trim()) ficheUnite(tr);
+        });
       }
       if (!FZ_MQ_CARTES.matches) return;
       tr.classList.add('fz-carte', 'fz-carte-unite', u.ok ? 'fz-u-ok' : 'fz-u-verrou');
