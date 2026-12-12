@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fourmizzz — Skin perso
 // @namespace    fourmizzz-skin
-// @version      2.23
+// @version      2.24
 // @description  Thème personnalisable pour Fourmizzz (cosmétique uniquement)
 // @match        https://*.fourmizzz.fr/*
 // @match        https://fourmizzz.fr/*
@@ -67,6 +67,7 @@ console.info(`[fz-skin] script lancé à ${FZ_T0} ms (page : ${FZ_ETAT0}${FZ_BOD
 + (!fp ? '' : FZ_T0 > fp.startTime ? ' → script lancé APRÈS le premier affichage : le gestionnaire l\'injecte en retard.' : ' → ordre correct.'));
 }, 0));
 const FZ_SANS_LECTURE = false;
+const FZ_FICHE_REINE_PC = true;
 const PRESETS = {
 'Futuriste':{ bg:'#05070d', panel:'#0e1e34', panel2:'#0a1a2e', border:'#1d4f73', text:'#d6ecff', accent:'#39d0ff', link:'#7cffc4', danger:'#ff5470', sideDim:1, futur:true },
 };
@@ -2705,7 +2706,10 @@ const u = fzLireUnite(tr), td = tr.querySelector('td.desciption_amelioration'); 
 if (!fzUniteT.has(tr) && u.t) fzUniteT.set(tr, { t: u.t, nour: u.nour });
 if (!tr.dataset.fzFiche) {
 tr.dataset.fzFiche = '1';
-tr.addEventListener('click', (e) => { if (!e.target.closest(FZ_FICHE_IGNORE) && !String(getSelection()).trim()) ficheUnite(tr); });
+tr.addEventListener('click', (e) => {
+if (!FZ_FICHE_REINE_PC && !FZ_MQ_CARTES.matches) return;
+if (!e.target.closest(FZ_FICHE_IGNORE) && !String(getSelection()).trim()) ficheUnite(tr);
+});
 }
 if (!FZ_MQ_CARTES.matches) return;
 tr.classList.add('fz-carte', 'fz-carte-unite', u.ok ? 'fz-u-ok' : 'fz-u-verrou');

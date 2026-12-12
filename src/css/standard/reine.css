@@ -59,6 +59,8 @@ html body #centre tr.ligneAmelioration:is(.fz-u-ok,.fz-u-ouv):has(td.fz-ponte-ce
 @media screen and (min-width:61.0625em){
 html body #centre tr.ligneAmelioration:has(.photo_unite){cursor:default;}
 html body:has(#fz-fiche.fz-fiche-reine) #centre :is(#fz-fiche,#fz-fiche-voile){display:none!important;}
+/* v2.24 : fiche masquée ci-dessus = défilement rendu (fiche restée ouverte en passant du téléphone à l'ordinateur) */
+html.fz-fiche-ouverte:has(#fz-fiche.fz-fiche-reine),html.fz-fiche-ouverte:has(#fz-fiche.fz-fiche-reine) body{overflow:visible!important;}
 html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration,
 html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration [id^="descriptionComplete"]{font-size:0!important;}
 html body #centre tr.ligneAmelioration:has(.photo_unite) td.desciption_amelioration > :is(span,input,table,div:not([id^="descriptionComplete"])),
